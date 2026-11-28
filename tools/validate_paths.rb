@@ -732,6 +732,14 @@ conns.each do |a|
   conn_by_map[a[0]] << [a[3], a[4]]
   conn_by_map[a[3]] << [a[0], a[1]]
 end
+# Dive (map_metadata.dat DiveMap): surface <-> underwater, no event involved.
+dive_by_map = Hash.new { |h, k| h[k] = [] }
+(load_marshal_loose(File.join(data_dir, "map_metadata.dat")) || {}).each do |mid, md|
+  d = md.instance_variable_get(:@dive_map_id) rescue nil
+  next unless d.is_a?(Integer) && mid.is_a?(Integer)
+  dive_by_map[mid] << d
+  dive_by_map[d] << mid
+end
 done_events = Set.new
 until queue.empty?
   mid, x, y = queue.shift
@@ -772,6 +780,7 @@ until queue.empty?
             end
     tiles.each { |t| seed.call(other, *t) unless reached[other].include?(t) }
   end
+  dive_by_map[mid].each { |other| seed.call(other, nil, nil) unless whole.include?(other) }
   m.events.each do |eid, ev|
     next if done_events.include?([mid, eid])
     near = reached[mid].include?([ev.x, ev.y]) ||

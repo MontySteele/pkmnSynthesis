@@ -81,9 +81,9 @@ Koga's 1153, which made the Mansion think the player already knew about Mewtwo.
 
 | ID | Name | Set at | Answer |
 |----|------|--------|--------|
-| 1161 | `SYNTH_ERIKA_UNDERSTAND` | Erika, Map 414 E9 P0 | "I understand." |
-| 1162 | `SYNTH_ERIKA_FRONT` | Map 414 E9 P0 | "The Game Corner is a front." |
-| 1163 | `SYNTH_ERIKA_NOT_MY_BUSINESS` | Map 414 E9 P0 | "It's not my business." |
+| 1161 | `SYNTH_ERIKA_UNDERSTAND` | Erika, Map 542 E9 P0 | "I understand." |
+| 1162 | `SYNTH_ERIKA_FRONT` | Map 542 E9 P0 | "The Game Corner is a front." |
+| 1163 | `SYNTH_ERIKA_NOT_MY_BUSINESS` | Map 542 E9 P0 | "It's not my business." |
 | 1164 | `SYNTH_SABRINA_FEAR` | Sabrina, Map 152 E92 P1 (post-Silph branch) | "Fear." |
 | 1165 | `SYNTH_SABRINA_RESPONSIBILITY` | Map 152 E92 P1 | "Responsibility." |
 | 1166 | `SYNTH_SABRINA_PROTECTING` | Map 152 E92 P1 | "You were protecting it." |
@@ -131,7 +131,7 @@ the question never appeared.
 | 345 | `SYNTH_SABRINA_CHOICE` | Map 152 E92 P1 (1-3) | set only |
 | 346 | `SYNTH_KOGA_CHOICE` | Map 479 E1 P0 (1-3) | set only |
 | 347 | `SYNTH_BLAINE_CHOICE` | Map 221 E2 P0 (1-3) | set only |
-| 348 | `SYNTH_ERIKA_CHOICE` | Map 414 E9 P0 (1-3); was 344 until 2026-11-27 | set only |
+| 348 | `SYNTH_ERIKA_CHOICE` | Map 542 E9 P0 (1-3); was 344 until 2026-11-27 | set only |
 
 ---
 

@@ -59,8 +59,8 @@ Luxurious, false, uncomfortable. Everything is lovely on the surface. The discom
 
 | Map ID | Name | Events | Key Notes |
 |--------|------|--------|-----------|
-| 414 | Celadon City Gym | 9 | Erika + trainers |
-| 542 | Celadon City Gym (variant) | 9 | Alternate gym state — evaluate |
+| 542 | Celadon City Gym | 9 | Erika + trainers. The live gym: the door (Map 95 E33 P1, switch 152) leads here, and E9 P0 is the first fight. |
+| 414 | Celadon City Gym (copy) | 9 | Unreachable: no transfer leads here. Left vanilla; its Synthesis text moved to 542. |
 
 ### Department Store
 
@@ -219,7 +219,7 @@ Celadon's "choice" is experiential, not mechanical. The player sees corruption, 
 | Rocket Hideout warp tiles / elevator | Maps 45, 449, 455-457 | Preserve dungeon puzzle |
 | Silph Scope item acquisition | Hideout boss floor | Preserve item delivery |
 | All trainer battles in hideout | Multiple maps | Preserve mechanically, rework dialogue |
-| Gym badge + TM reward | Map 414 | Standard |
+| Gym badge + TM reward | Map 542 | Standard |
 | Eevee gift (if present in Celadon) | Evaluate — Condominiums? | Preserve if exists |
 
 ---

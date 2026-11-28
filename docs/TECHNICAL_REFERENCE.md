@@ -95,7 +95,7 @@ Array of `RPG::CommonEvent` objects — global event logic not tied to a specifi
 | Cerulean Cave | 322, 323, 324 |
 | Vermillion City | 019, 022-024 (gym), 037 |
 | S.S. Anne | 017, 027-031 |
-| Celadon City | 062-064, 095, 414 (gym) |
+| Celadon City | 062-064, 095, 542 (gym; 414 is an unreachable copy) |
 | Lavender Town | 050, 419, 420 |
 | Pokemon Tower | 401-403, 467-469 |
 | Saffron City | 108, 120, 141, 152 (gym), 153, 156, 180, 182-184 |

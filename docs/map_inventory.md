@@ -51,7 +51,7 @@
 | `vermilion_city.json` | 16, 19, 24, 25, 26, 27 | Ready |
 | `vermilion_fill.json` | 155, 161, 226, 394, 395, 463, 464, 546 | Ready |
 | `route8_fill.json` | 409, 410, 411 | Ready |
-| `celadon_city.json` | 95, 405, 413, 414, 432-436 | Ready |
+| `celadon_city.json` | 95, 405, 413, 542, 432-436 | Ready |
 | `saffron_city.json` | 108, 152, 191 | Ready |
 | `fuchsia_city.json` | 159, 437, 445, 472, 473, 479 | Ready |
 | `cinnabar_island.json` | 98, 173, 187, 206, 209, 221 | Ready |
@@ -423,8 +423,8 @@
 |--------|------|----------|----------|--------|
 | 095 | Celadon City (overworld) | 55 | 266 | READY |
 | 408 | Pokemon Center | 9 | 80 | READY |
-| 414 | Celadon City Gym | 9 | 104 | READY |
-| 542 | Celadon City Gym (rematch) | 9 | 118 | READY |
+| 414 | Celadon City Gym (unreachable copy, left vanilla) | 9 | 104 | - |
+| 542 | Celadon City Gym (the live gym; first fight and after) | 9 | 118 | READY |
 | 405 | Game Corner | 39 | 91 | READY |
 | 510 | Game Corner (basement) | 2 | 102 | READY |
 | 406 | Celadon Cafe | 9 | 170 | READY |
