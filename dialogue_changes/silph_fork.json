@@ -191,8 +191,10 @@
                     {"code": 101, "indent": 1, "parameters": ["Admirable. Let me show you"]},
                     {"code": 401, "indent": 1, "parameters": ["what conviction looks like."]},
 
+                    {"code": 108, "indent": 1, "parameters": ["Player fights alone: Blue stops being the battle partner (he keeps following)."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbDeregisterPartner"]},
                     {"code": 355, "indent": 1, "parameters": ["$PokemonGlobal.nextBattleBGM=\"Rocket Boss Giovanni\""]},
-                    {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(PBTrainers::ROCKETBOSS,\"Giovanni\",_I(\"...You fight like someone who believes.\"),true,4,false)"]},
+                    {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(PBTrainers::ROCKETBOSS,\"Giovanni\",_I(\"...You fight like someone who believes.\"),false,4,false)"]},
 
                     {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,1) #GIOVANNI"]},
                     {"code": 101, "indent": 2, "parameters": ["You chose to face me"]},
@@ -217,8 +219,8 @@
                     {"code": 411, "indent": 1, "parameters": []},
 
                     {"code": 108, "indent": 2, "parameters": ["Battle lost - cleanup"]},
-                    {"code": 355, "indent": 2, "parameters": ["eventID=29"]},
-                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency($game_map.events[eventID])"]},
+                    {"code": 355, "indent": 2, "parameters": ["ev = $game_map.events[29]"]},
+                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency(ev) if ev"]},
                     {"code": 355, "indent": 2, "parameters": ["pbDeregisterPartner"]},
                     {"code": 121, "indent": 2, "parameters": [629, 629, 0]},
                     {"code": 121, "indent": 2, "parameters": [628, 628, 1]},
@@ -243,8 +245,10 @@
                     {"code": 401, "indent": 1, "parameters": ["escort our guest to the"]},
                     {"code": 401, "indent": 1, "parameters": ["prototype room."]},
 
-                    {"code": 355, "indent": 1, "parameters": ["$PokemonGlobal.nextBattleBGM=\"Rocket Boss Giovanni\""]},
-                    {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(:ROCKETEXEC_Archer,\"Archer\",_I(\"You shouldn't have come here.\"),true,1,false)"]},
+                    {"code": 108, "indent": 1, "parameters": ["Player fights alone: Blue stops being the battle partner (he keeps following)."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbDeregisterPartner"]},
+                    {"code": 355, "indent": 1, "parameters": ["$PokemonGlobal.nextBattleBGM=\"Team Rocket Battle\""]},
+                    {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(:ROCKETEXEC_Archer,\"Archer\",_I(\"You shouldn't have come here.\"),false,1,false)"]},
 
                     {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
                     {"code": 101, "indent": 2, "parameters": ["Giovanni was right about"]},
@@ -263,8 +267,8 @@
                     {"code": 411, "indent": 1, "parameters": []},
 
                     {"code": 108, "indent": 2, "parameters": ["Battle lost - cleanup"]},
-                    {"code": 355, "indent": 2, "parameters": ["eventID=29"]},
-                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency($game_map.events[eventID])"]},
+                    {"code": 355, "indent": 2, "parameters": ["ev = $game_map.events[29]"]},
+                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency(ev) if ev"]},
                     {"code": 355, "indent": 2, "parameters": ["pbDeregisterPartner"]},
                     {"code": 121, "indent": 2, "parameters": [629, 629, 0]},
                     {"code": 121, "indent": 2, "parameters": [628, 628, 1]},

@@ -23,6 +23,7 @@
 #               111/412 or 102/404, indent jumps, a list not ending at indent 0
 #   script      injected scripts that do not parse, undefined PBTrainers::
 #               constants, pbTrainerBattle trainers missing from trainers.dat
+#               event ids (pbCallBub, $game_map.events[N], eventID=) the map lacks
 #   reach       story events that no transfer can reach with switch 825 ON
 #   shadow      an edited page that a higher page of the same event always beats
 #   cond        an edited page whose conditions nothing can satisfy
@@ -484,6 +485,18 @@ ctx.edited_pages.each do |m, e, p|
     end
     s.scan(/PBTrainers::(\w+)/).flatten.each do |cst|
       fail!("script", "#{key}|pbt|#{cst}", "#{where} c#{i}: PBTrainers::#{cst} is not defined (NameError when this runs)") if known_pbt && !known_pbt.include?(cst)
+    end
+    # Event references must name an event on this map (807 had no E21/E29:
+    # pbRemoveDependency(nil) crashed after the fork battle).
+    refs = s.scan(/pbCallBub(?:Up|Down)?\(\s*\d+\s*,\s*(\d+)/).flatten +
+           s.scan(/\$game_map\.events\[\s*(\d+)\s*\]/).flatten +
+           s.scan(/\beventID\s*=\s*(\d+)/).flatten +
+           s.scan(/pbAddDependency2\(\s*(\d+)/).flatten +
+           s.scan(/get_character\(\s*(\d+)\s*\)/).flatten
+    refs.map(&:to_i).uniq.each do |eid|
+      next if eid == 0 # 0 = this event / player in get_character
+      next if INJ[m].events.key?(eid)
+      fail!("script", "#{key}|evref|#{eid}", "#{where} c#{i}: refers to event #{eid}, which Map%03d does not have (nil when this runs): #{s.inspect[0, 80]}" % m)
     end
     if s =~ /pbTrainerBattle\(\s*(:\w+|PBTrainers::\w+)\s*,\s*"([^"]+)"(?:\s*,[^,]*,[^,]*,\s*(\d+))?/
       tref, tname, ver = $1, $2, ($3 || 0).to_i

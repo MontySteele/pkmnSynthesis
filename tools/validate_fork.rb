@@ -168,12 +168,18 @@ battle_calls.each do |cmd, idx|
   script = cmd.parameters[1]
   puts "    cmd#{idx}: #{script}"
 
+  # The player fights the fork battles alone: single battle, and the partner
+  # deregistered before it (Blue says he is off handling the other side).
+  args = script[/pbTrainerBattle\((.*)\)\s*\z/m, 1].to_s.split(",").map(&:strip)
+  double = args[-3]
+  prior = cmds[0...idx].reverse.find { |c| c.code == 355 && c.parameters[0].to_s =~ /pbDeregisterPartner|pbRegisterPartner/ }
+  errors << "Event 4 cmd#{idx}: fork battle is a double battle (doubleBattle=#{double}); the player fights alone" unless double == "false"
+  errors << "Event 4 cmd#{idx}: no pbDeregisterPartner before the fork battle" unless prior && prior.parameters[0].to_s.include?("pbDeregisterPartner")
   if script.include?("ROCKETBOSS") && script.include?("Giovanni")
     puts "      ^ Giovanni battle (Oak Path)"
   elsif script.include?("ROCKETEXEC_Archer") && script.include?("Archer")
     puts "      ^ Archer battle (Giovanni Path)"
-    # Verify battle index
-    if script.include?(",true,1,false")
+    if args[-2] == "1"
       puts "      ^ Battle index 1 (correct)"
     else
       errors << "Event 4: Archer battle index doesn't match version 1"
