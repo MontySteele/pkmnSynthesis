@@ -19,6 +19,7 @@
 #  12. Dir.exist?/exists?:    Dir.exist?(d)           →  File.directory?(d)                   [cross-version]
 #  13. File.write:            File.write(p, d)        →  File.open(p,'w'){|f|f.write(d)}     [1.9.3 only]
 #  14. Backslash paths:       "Graphics\\Battlers\\"  →  "Graphics/Battlers/"                [Linux/Android]
+#  15. Array#sum:             ivs.sum                 →  ivs.inject(0) { |_s, _x| _s + _x }  [2.4+]
 #
 # Note: Kernel.method() calls are handled by a polyfill (not patcher transforms)
 # because some game code uses Kernel.X inside def X to call the original.
@@ -287,6 +288,10 @@ def patch_post19_apis(line)
   line = line.gsub(/"(Graphics(?:\\\\[^"]*)+)"/) do
     '"' + $1.gsub('\\\\', '/') + '"'
   end
+
+  # 10. Array#sum (Ruby 2.4+) → inject. Only the bare form: no arguments, no
+  #     block, and not a longer name (sum_x), sum=, sum? or sum!.
+  line = line.gsub(/\.sum\b(?![\w?!=(]|\s*[{(]|\s*=(?!=)|\s+do\b)/, ".inject(0) { |_s, _x| _s + _x }")
 
   line
 end

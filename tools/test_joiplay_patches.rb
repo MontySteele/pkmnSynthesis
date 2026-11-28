@@ -258,6 +258,27 @@ FIXTURES = [
     RUBY
     /File\.open\("output\.txt", 'w'\)/  # File.write → File.open(..., 'w') { |f| f.write }
   ],
+  [
+    "array_sum_to_inject",
+    <<~'RUBY',
+      ivs = [31, 31, 31, 31, 31, 31]
+      iv_sum = ivs.sum
+      iv_factor = (iv_sum.to_f / 186) * 30 * 10
+      raise "bad sum" unless iv_sum == 186
+    RUBY
+    /iv_sum = ivs\.inject\(0\) \{ \|_s, _x\| _s \+ _x \}\n/  # GameplayUtils.rb:1414
+  ],
+  [
+    "sum_lookalikes_unchanged",
+    <<~'RUBY',
+      a = obj.sum(1)
+      b = obj.sum { |x| x }
+      c = obj.summary
+      d = obj.sum_values
+      obj.sum = 3
+    RUBY
+    /a = obj\.sum\(1\)\nb = obj\.sum \{ \|x\| x \}\nc = obj\.summary\nd = obj\.sum_values\nobj\.sum = 3/
+  ],
 ].freeze
 
 # ── Helpers ──
@@ -417,6 +438,9 @@ Dir.mktmpdir("joiplay_test") do |tmpdir|
       end
       if line =~ /File\.exists\?/
         residual_issues << "#{name}:#{lineno + 1}: residual File.exists?: #{line.strip}"
+      end
+      if line =~ /\.sum\s*$/ || line =~ /\.sum\s*\)/
+        residual_issues << "#{name}:#{lineno + 1}: residual Array#sum: #{line.strip}"
       end
       if line =~ /Dir\.exists?\?/
         residual_issues << "#{name}:#{lineno + 1}: residual Dir.exist(s)? (should be File.directory?): #{line.strip}"
