@@ -3149,6 +3149,38 @@
     },
     "106": {
       "name": "Route 4",
+      "events": {
+        "9": {
+          "name": "Cerulean Cave door",
+          "_implementation_notes": [
+            "The only way into the cave is this door, from (53,18), the tile beside Oak (E16). Played 2026-11-28: a player could land at (54,18), step to (53,18) and walk in without talking to Oak, so his scene (E16 P1) never showed and the Mewtwo fight set 1178.",
+            "Page 1 (copy of vanilla P0, on 1176): until Oak's scene has played (E16 self switch A), touching the door starts Oak's event instead of entering, so P1 plays as if the player had talked to him. After it, the door works as in vanilla. No text is added."
+          ],
+          "append_pages": [
+            {
+              "copy_from": 0,
+              "conditions": {
+                "switch1_id": 1176
+              },
+              "_comment": "Page 1: Giovanni-path epilogue. Oak speaks before the cave.",
+              "dialogue_blocks": [
+                {
+                  "start_index": 0,
+                  "type": "insert_commands",
+                  "_note": "If Oak's scene has not played, start Oak's event (his own page, his own bubble) and stop here.",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [12, "!$game_self_switches[[106,16,\"A\"]]"]},
+                    {"code": 355, "indent": 1, "parameters": ["$game_map.events[16].start"]},
+                    {"code": 115, "indent": 1, "parameters": []},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
       "new_events": {
         "16": {
           "name": "SYNTH epilogue Oak (cave)",
