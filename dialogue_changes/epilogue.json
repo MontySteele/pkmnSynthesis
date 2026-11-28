@@ -1,0 +1,4089 @@
+{
+  "_implementation_notes": [
+    "Epilogue (docs/drafts/epilogue_and_one_ball_v2.md A-F, approved 2026-11-27). Text verbatim; one bullet = one box.",
+    "Started at the Hall of Fame (elite_four_fill.json, Map 341 E2 P0 insert@4, right after vanilla sets switch 12): 1131 OFF sets 1175, ON sets 1176, unless 1179 (epilogue finished) is ON.",
+    "Oak path: Oak in the lab (A) -> rival outside the lab (B) -> Cerulean Cave (C) -> Oak's closing line in the lab (clears 1175/1177, sets 1179).",
+    "Giovanni path: Oak absent from the lab; rival by the sea (D before) -> Oak at the cave entrance (E) -> cave (F) -> closing line at the cave mouth (clears 1176, sets 1180 and 1179) -> rival by the sea (D after).",
+    "Lab scenes are pages appended to Oak (E7) in Map 77 and the four starter-region labs (551/552/593/659), which the Pallet lab door uses until 16 badges.",
+    "The Mewtwo battle is vanilla. Capture is detected the way vanilla does it: variable 1 == 4 after pbWildBattle. 1178 is only set while an epilogue is active."
+  ],
+  "maps": {
+    "77": {
+      "name": "Oak's Lab",
+      "events": {
+        "7": {
+          "name": "Oak",
+          "append_pages": [
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": null,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "\\PN. Champion."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Sit down a moment, would"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "you? I've been rehearsing"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "this since Saffron."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I made it. Then I made the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball to hold it. Then I"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "spent fifteen years making"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "sure nobody asked why."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "\\V[12] asked why. I had"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "no answer he could respect."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "He was right not to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "respect it."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I won't ask you for the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball. I held it long enough"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "to know what holding it"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "does to a person."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "So I'll ask the other"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "thing. What do you want"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "from me, \\PN?"
+                  ]
+                },
+                {
+                  "code": 102,
+                  "indent": 0,
+                  "parameters": [
+                    [
+                      "No more secrets.",
+                      "..."
+                    ],
+                    0
+                  ]
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    0,
+                    "No more secrets."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "...No. No more."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    1,
+                    "..."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "You don't have to say it."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "He said it for you, from"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "that chair. No more"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "secrets. He's right."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 404,
+                  "indent": 0,
+                  "parameters": []
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I'll write it all down."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Cinnabar, the cave, the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball. Every page, public."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "They may take the lab"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "from me. That seems fair."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "It's north of Cerulean."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "But you knew that."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Be kind to it, \\PN."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I never managed to."
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1177,
+                    1177,
+                    0
+                  ]
+                }
+              ],
+              "_note": "Epilogue A (Oak path): plays once, then sets 1177."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": 1177,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Be kind to it, \\PN."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I never managed to."
+                  ]
+                }
+              ],
+              "_note": "A re-talk: the scene's last box."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1177,
+                "switch2_id": 1178,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I spent my life trying to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "answer one question."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I think maybe the question"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "was wrong."
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1175,
+                    1175,
+                    1
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1177,
+                    1177,
+                    1
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1179,
+                    1179,
+                    0
+                  ]
+                }
+              ],
+              "_note": "Oak's closing line once Mewtwo has been fought; ends the Oak-path epilogue (vanilla Oak returns)."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1176,
+                "switch2_id": null,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "",
+                "direction": 2
+              },
+              "commands": [],
+              "_note": "Giovanni path: Oak is absent from the lab (he is at Cerulean Cave) until the closing line there."
+            }
+          ]
+        }
+      }
+    },
+    "551": {
+      "name": "Oak's Lab _Johto",
+      "events": {
+        "7": {
+          "name": "Oak",
+          "append_pages": [
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": null,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "\\PN. Champion."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Sit down a moment, would"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "you? I've been rehearsing"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "this since Saffron."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I made it. Then I made the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball to hold it. Then I"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "spent fifteen years making"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "sure nobody asked why."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "\\V[12] asked why. I had"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "no answer he could respect."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "He was right not to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "respect it."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I won't ask you for the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball. I held it long enough"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "to know what holding it"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "does to a person."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "So I'll ask the other"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "thing. What do you want"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "from me, \\PN?"
+                  ]
+                },
+                {
+                  "code": 102,
+                  "indent": 0,
+                  "parameters": [
+                    [
+                      "No more secrets.",
+                      "..."
+                    ],
+                    0
+                  ]
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    0,
+                    "No more secrets."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "...No. No more."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    1,
+                    "..."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "You don't have to say it."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "He said it for you, from"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "that chair. No more"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "secrets. He's right."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 404,
+                  "indent": 0,
+                  "parameters": []
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I'll write it all down."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Cinnabar, the cave, the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball. Every page, public."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "They may take the lab"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "from me. That seems fair."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "It's north of Cerulean."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "But you knew that."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Be kind to it, \\PN."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I never managed to."
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1177,
+                    1177,
+                    0
+                  ]
+                }
+              ],
+              "_note": "Epilogue A (Oak path): plays once, then sets 1177."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": 1177,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Be kind to it, \\PN."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I never managed to."
+                  ]
+                }
+              ],
+              "_note": "A re-talk: the scene's last box."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1177,
+                "switch2_id": 1178,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I spent my life trying to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "answer one question."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I think maybe the question"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "was wrong."
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1175,
+                    1175,
+                    1
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1177,
+                    1177,
+                    1
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1179,
+                    1179,
+                    0
+                  ]
+                }
+              ],
+              "_note": "Oak's closing line once Mewtwo has been fought; ends the Oak-path epilogue (vanilla Oak returns)."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1176,
+                "switch2_id": null,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "",
+                "direction": 2
+              },
+              "commands": [],
+              "_note": "Giovanni path: Oak is absent from the lab (he is at Cerulean Cave) until the closing line there."
+            }
+          ]
+        }
+      }
+    },
+    "552": {
+      "name": "Oak's Lab _Hoenn",
+      "events": {
+        "7": {
+          "name": "Oak",
+          "append_pages": [
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": null,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "\\PN. Champion."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Sit down a moment, would"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "you? I've been rehearsing"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "this since Saffron."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I made it. Then I made the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball to hold it. Then I"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "spent fifteen years making"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "sure nobody asked why."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "\\V[12] asked why. I had"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "no answer he could respect."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "He was right not to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "respect it."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I won't ask you for the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball. I held it long enough"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "to know what holding it"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "does to a person."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "So I'll ask the other"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "thing. What do you want"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "from me, \\PN?"
+                  ]
+                },
+                {
+                  "code": 102,
+                  "indent": 0,
+                  "parameters": [
+                    [
+                      "No more secrets.",
+                      "..."
+                    ],
+                    0
+                  ]
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    0,
+                    "No more secrets."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "...No. No more."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    1,
+                    "..."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "You don't have to say it."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "He said it for you, from"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "that chair. No more"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "secrets. He's right."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 404,
+                  "indent": 0,
+                  "parameters": []
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I'll write it all down."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Cinnabar, the cave, the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball. Every page, public."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "They may take the lab"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "from me. That seems fair."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "It's north of Cerulean."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "But you knew that."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Be kind to it, \\PN."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I never managed to."
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1177,
+                    1177,
+                    0
+                  ]
+                }
+              ],
+              "_note": "Epilogue A (Oak path): plays once, then sets 1177."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": 1177,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Be kind to it, \\PN."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I never managed to."
+                  ]
+                }
+              ],
+              "_note": "A re-talk: the scene's last box."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1177,
+                "switch2_id": 1178,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I spent my life trying to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "answer one question."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I think maybe the question"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "was wrong."
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1175,
+                    1175,
+                    1
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1177,
+                    1177,
+                    1
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1179,
+                    1179,
+                    0
+                  ]
+                }
+              ],
+              "_note": "Oak's closing line once Mewtwo has been fought; ends the Oak-path epilogue (vanilla Oak returns)."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1176,
+                "switch2_id": null,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "",
+                "direction": 2
+              },
+              "commands": [],
+              "_note": "Giovanni path: Oak is absent from the lab (he is at Cerulean Cave) until the closing line there."
+            }
+          ]
+        }
+      }
+    },
+    "593": {
+      "name": "Oak's Lab _Sinnoh",
+      "events": {
+        "7": {
+          "name": "Oak",
+          "append_pages": [
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": null,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "\\PN. Champion."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Sit down a moment, would"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "you? I've been rehearsing"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "this since Saffron."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I made it. Then I made the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball to hold it. Then I"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "spent fifteen years making"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "sure nobody asked why."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "\\V[12] asked why. I had"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "no answer he could respect."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "He was right not to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "respect it."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I won't ask you for the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball. I held it long enough"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "to know what holding it"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "does to a person."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "So I'll ask the other"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "thing. What do you want"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "from me, \\PN?"
+                  ]
+                },
+                {
+                  "code": 102,
+                  "indent": 0,
+                  "parameters": [
+                    [
+                      "No more secrets.",
+                      "..."
+                    ],
+                    0
+                  ]
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    0,
+                    "No more secrets."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "...No. No more."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    1,
+                    "..."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "You don't have to say it."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "He said it for you, from"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "that chair. No more"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "secrets. He's right."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 404,
+                  "indent": 0,
+                  "parameters": []
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I'll write it all down."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Cinnabar, the cave, the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball. Every page, public."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "They may take the lab"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "from me. That seems fair."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "It's north of Cerulean."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "But you knew that."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Be kind to it, \\PN."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I never managed to."
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1177,
+                    1177,
+                    0
+                  ]
+                }
+              ],
+              "_note": "Epilogue A (Oak path): plays once, then sets 1177."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": 1177,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Be kind to it, \\PN."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I never managed to."
+                  ]
+                }
+              ],
+              "_note": "A re-talk: the scene's last box."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1177,
+                "switch2_id": 1178,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I spent my life trying to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "answer one question."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I think maybe the question"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "was wrong."
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1175,
+                    1175,
+                    1
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1177,
+                    1177,
+                    1
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1179,
+                    1179,
+                    0
+                  ]
+                }
+              ],
+              "_note": "Oak's closing line once Mewtwo has been fought; ends the Oak-path epilogue (vanilla Oak returns)."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1176,
+                "switch2_id": null,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "",
+                "direction": 2
+              },
+              "commands": [],
+              "_note": "Giovanni path: Oak is absent from the lab (he is at Cerulean Cave) until the closing line there."
+            }
+          ]
+        }
+      }
+    },
+    "659": {
+      "name": "Oak's Lab _Custom",
+      "events": {
+        "7": {
+          "name": "Oak",
+          "append_pages": [
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": null,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "\\PN. Champion."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Sit down a moment, would"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "you? I've been rehearsing"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "this since Saffron."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I made it. Then I made the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball to hold it. Then I"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "spent fifteen years making"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "sure nobody asked why."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "\\V[12] asked why. I had"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "no answer he could respect."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "He was right not to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "respect it."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I won't ask you for the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball. I held it long enough"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "to know what holding it"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "does to a person."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "So I'll ask the other"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "thing. What do you want"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "from me, \\PN?"
+                  ]
+                },
+                {
+                  "code": 102,
+                  "indent": 0,
+                  "parameters": [
+                    [
+                      "No more secrets.",
+                      "..."
+                    ],
+                    0
+                  ]
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    0,
+                    "No more secrets."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "...No. No more."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    1,
+                    "..."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "You don't have to say it."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "He said it for you, from"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "that chair. No more"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "secrets. He's right."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 404,
+                  "indent": 0,
+                  "parameters": []
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I'll write it all down."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Cinnabar, the cave, the"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Ball. Every page, public."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "They may take the lab"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "from me. That seems fair."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "It's north of Cerulean."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "But you knew that."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Be kind to it, \\PN."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I never managed to."
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1177,
+                    1177,
+                    0
+                  ]
+                }
+              ],
+              "_note": "Epilogue A (Oak path): plays once, then sets 1177."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": 1177,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Be kind to it, \\PN."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I never managed to."
+                  ]
+                }
+              ],
+              "_note": "A re-talk: the scene's last box."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1177,
+                "switch2_id": 1178,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 2
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I spent my life trying to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "answer one question."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I think maybe the question"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "was wrong."
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1175,
+                    1175,
+                    1
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1177,
+                    1177,
+                    1
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1179,
+                    1179,
+                    0
+                  ]
+                }
+              ],
+              "_note": "Oak's closing line once Mewtwo has been fought; ends the Oak-path epilogue (vanilla Oak returns)."
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1176,
+                "switch2_id": null,
+                "variable": null,
+                "self_switch": null
+              },
+              "graphic": {
+                "character_name": "",
+                "direction": 2
+              },
+              "commands": [],
+              "_note": "Giovanni path: Oak is absent from the lab (he is at Cerulean Cave) until the closing line there."
+            }
+          ]
+        }
+      }
+    },
+    "42": {
+      "name": "Pallet Town",
+      "new_events": {
+        "45": {
+          "name": "SYNTH epilogue rival (lab)",
+          "x": 29,
+          "y": 19,
+          "pages": [
+            {
+              "trigger": 0,
+              "conditions": {},
+              "graphic": {
+                "character_name": "",
+                "direction": 2
+              },
+              "commands": []
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": 1177
+              },
+              "graphic": {
+                "character_name": "gary_oak_overworld_bw_completed_by_malice936-d5ruwuc",
+                "direction": 6
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "Hey, \\PN."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I'm not angry. I never was,"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "really. Just... scared."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Scared I was right."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Scared I was wrong."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "Gramps told me. All of it,"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "this time. Took him three"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "tries to start."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "You're going to Cerulean"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Cave, aren't you?"
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "Go. Do what he couldn't."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Do what I wanted to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "but shouldn't."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "And \\PN? When you come"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "out -- tell me what it"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "was like. Just me."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Smell ya later."
+                  ]
+                },
+                {
+                  "code": 123,
+                  "indent": 0,
+                  "parameters": [
+                    "A",
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1175,
+                "switch2_id": 1177,
+                "self_switch": "A"
+              },
+              "graphic": {
+                "character_name": "gary_oak_overworld_bw_completed_by_malice936-d5ruwuc",
+                "direction": 6
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...Smell ya later."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "46": {
+          "name": "SYNTH epilogue rival (sea)",
+          "x": 22,
+          "y": 23,
+          "pages": [
+            {
+              "trigger": 0,
+              "conditions": {},
+              "graphic": {
+                "character_name": "",
+                "direction": 2
+              },
+              "commands": []
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1176
+              },
+              "graphic": {
+                "character_name": "gary_oak_overworld_bw_completed_by_malice936-d5ruwuc",
+                "direction": 4
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "..."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I said I'd be here."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I'm not going to ask"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "where you're headed."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I know."
+                  ]
+                },
+                {
+                  "code": 123,
+                  "indent": 0,
+                  "parameters": [
+                    "A",
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1176,
+                "self_switch": "A"
+              },
+              "graphic": {
+                "character_name": "gary_oak_overworld_bw_completed_by_malice936-d5ruwuc",
+                "direction": 4
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I'm not going to ask"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "where you're headed."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I know."
+                  ]
+                }
+              ]
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1180
+              },
+              "graphic": {
+                "character_name": "gary_oak_overworld_bw_completed_by_malice936-d5ruwuc",
+                "direction": 4
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "...You came back."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I'm not going to ask."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Don't tell me. Not yet."
+                  ]
+                },
+                {
+                  "code": 123,
+                  "indent": 0,
+                  "parameters": [
+                    "B",
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1180,
+                "self_switch": "B"
+              },
+              "graphic": {
+                "character_name": "gary_oak_overworld_bw_completed_by_malice936-d5ruwuc",
+                "direction": 4
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I'm not going to ask."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "Don't tell me. Not yet."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "106": {
+      "name": "Route 4",
+      "new_events": {
+        "16": {
+          "name": "SYNTH epilogue Oak (cave)",
+          "x": 52,
+          "y": 18,
+          "pages": [
+            {
+              "trigger": 0,
+              "conditions": {},
+              "graphic": {
+                "character_name": "",
+                "direction": 2
+              },
+              "commands": []
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1176
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 6
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "\\PN."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I thought you'd come at"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "night. I don't know why."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I made Mewtwo. I know what"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "it is. It's not a weapon."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "It's not a tool."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "It's a person."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "A person I wronged."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "If you walk in there with"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "that Ball, you become me."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "You become Giovanni."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "You become everyone who"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "ever looked at something"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "they didn't understand --"
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "-- and decided the answer"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "was a cage."
+                  ]
+                },
+                {
+                  "code": 102,
+                  "indent": 0,
+                  "parameters": [
+                    [
+                      "I'm not you.",
+                      "Someone has to hold it.",
+                      "..."
+                    ],
+                    0
+                  ]
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    0,
+                    "I'm not you."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "No. You're braver than"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "I was. That is what"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "frightens me."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    1,
+                    "Someone has to hold it."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "That is exactly what I"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "said. Word for word."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "Fifteen years ago."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 402,
+                  "indent": 0,
+                  "parameters": [
+                    2,
+                    "..."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 1,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 1,
+                  "parameters": [
+                    "...He told me you'd stopped"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "answering. I'd hoped he"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 1,
+                  "parameters": [
+                    "was wrong."
+                  ]
+                },
+                {
+                  "code": 0,
+                  "indent": 1,
+                  "parameters": []
+                },
+                {
+                  "code": 404,
+                  "indent": 0,
+                  "parameters": []
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I won't stop you. I've no"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "right, and I couldn't."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I'll be here when you"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "come out."
+                  ]
+                },
+                {
+                  "code": 123,
+                  "indent": 0,
+                  "parameters": [
+                    "A",
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1176,
+                "self_switch": "A"
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 6
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I won't stop you. I've no"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "right, and I couldn't."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I'll be here when you"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "come out."
+                  ]
+                }
+              ]
+            },
+            {
+              "trigger": 0,
+              "conditions": {
+                "switch1_id": 1176,
+                "switch2_id": 1178
+              },
+              "graphic": {
+                "character_name": "BW-oak",
+                "direction": 6
+              },
+              "commands": [
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "I spent my life trying to"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "answer one question."
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "I think maybe the question"
+                  ]
+                },
+                {
+                  "code": 401,
+                  "indent": 0,
+                  "parameters": [
+                    "was wrong."
+                  ]
+                },
+                {
+                  "code": 355,
+                  "indent": 0,
+                  "parameters": [
+                    "pbCallBub(2,@event_id)"
+                  ]
+                },
+                {
+                  "code": 101,
+                  "indent": 0,
+                  "parameters": [
+                    "Go home, \\PN."
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1176,
+                    1176,
+                    1
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1180,
+                    1180,
+                    0
+                  ]
+                },
+                {
+                  "code": 121,
+                  "indent": 0,
+                  "parameters": [
+                    1179,
+                    1179,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "324": {
+      "name": "Cerulean Cave",
+      "events": {
+        "2": {
+          "name": "Mewtwo",
+          "pages": {
+            "0": {
+              "dialogue_blocks": [
+                {
+                  "start_index": 5,
+                  "type": "insert_commands",
+                  "_note": "Epilogue C/F before the battle: no bubble (narration). Self D = seen once; a retry shows the last box.",
+                  "commands": [
+                    {
+                      "code": 111,
+                      "indent": 0,
+                      "parameters": [
+                        0,
+                        1175,
+                        0
+                      ]
+                    },
+                    {
+                      "code": 111,
+                      "indent": 1,
+                      "parameters": [
+                        2,
+                        "D",
+                        0
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 2,
+                      "parameters": [
+                        "Mewtwo does not believe"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 2,
+                      "parameters": [
+                        "you. Why would it?"
+                      ]
+                    },
+                    {
+                      "code": 0,
+                      "indent": 2,
+                      "parameters": []
+                    },
+                    {
+                      "code": 411,
+                      "indent": 1,
+                      "parameters": []
+                    },
+                    {
+                      "code": 101,
+                      "indent": 2,
+                      "parameters": [
+                        "It is awake. It has been"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 2,
+                      "parameters": [
+                        "awake for a long time."
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 2,
+                      "parameters": [
+                        "It looks at the Ball in"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 2,
+                      "parameters": [
+                        "your bag before it looks"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 2,
+                      "parameters": [
+                        "at you."
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 2,
+                      "parameters": [
+                        "You hold the Ball out,"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 2,
+                      "parameters": [
+                        "open-handed."
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 2,
+                      "parameters": [
+                        "No one is coming for you."
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 2,
+                      "parameters": [
+                        "This is yours."
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 2,
+                      "parameters": [
+                        "Mewtwo does not believe"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 2,
+                      "parameters": [
+                        "you. Why would it?"
+                      ]
+                    },
+                    {
+                      "code": 123,
+                      "indent": 2,
+                      "parameters": [
+                        "D",
+                        0
+                      ]
+                    },
+                    {
+                      "code": 0,
+                      "indent": 2,
+                      "parameters": []
+                    },
+                    {
+                      "code": 412,
+                      "indent": 1,
+                      "parameters": []
+                    },
+                    {
+                      "code": 0,
+                      "indent": 1,
+                      "parameters": []
+                    },
+                    {
+                      "code": 411,
+                      "indent": 0,
+                      "parameters": []
+                    },
+                    {
+                      "code": 111,
+                      "indent": 1,
+                      "parameters": [
+                        0,
+                        1176,
+                        0
+                      ]
+                    },
+                    {
+                      "code": 111,
+                      "indent": 2,
+                      "parameters": [
+                        2,
+                        "D",
+                        0
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 3,
+                      "parameters": [
+                        "It looks at the Ball"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "in your hand."
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "It does not look afraid."
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "It looks tired."
+                      ]
+                    },
+                    {
+                      "code": 0,
+                      "indent": 3,
+                      "parameters": []
+                    },
+                    {
+                      "code": 411,
+                      "indent": 2,
+                      "parameters": []
+                    },
+                    {
+                      "code": 101,
+                      "indent": 3,
+                      "parameters": [
+                        "It is awake. It has been"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "waiting. Not for you."
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "For someone like you."
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 3,
+                      "parameters": [
+                        "It looks at the Ball"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "in your hand."
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "It does not look afraid."
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "It looks tired."
+                      ]
+                    },
+                    {
+                      "code": 123,
+                      "indent": 3,
+                      "parameters": [
+                        "D",
+                        0
+                      ]
+                    },
+                    {
+                      "code": 0,
+                      "indent": 3,
+                      "parameters": []
+                    },
+                    {
+                      "code": 412,
+                      "indent": 2,
+                      "parameters": []
+                    },
+                    {
+                      "code": 0,
+                      "indent": 2,
+                      "parameters": []
+                    },
+                    {
+                      "code": 412,
+                      "indent": 1,
+                      "parameters": []
+                    },
+                    {
+                      "code": 0,
+                      "indent": 1,
+                      "parameters": []
+                    },
+                    {
+                      "code": 412,
+                      "indent": 0,
+                      "parameters": []
+                    }
+                  ]
+                },
+                {
+                  "start_index": 9,
+                  "type": "insert_commands",
+                  "_note": "Caught (var 1 == 4): F capture lines on the Giovanni path; both paths record that Mewtwo was fought (1178).",
+                  "commands": [
+                    {
+                      "code": 111,
+                      "indent": 2,
+                      "parameters": [
+                        0,
+                        1176,
+                        0
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 3,
+                      "parameters": [
+                        "The cave is quiet."
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 3,
+                      "parameters": [
+                        "You can't tell whether you"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "caught a god, or whether"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "a god let you think so."
+                      ]
+                    },
+                    {
+                      "code": 121,
+                      "indent": 3,
+                      "parameters": [
+                        1178,
+                        1178,
+                        0
+                      ]
+                    },
+                    {
+                      "code": 0,
+                      "indent": 3,
+                      "parameters": []
+                    },
+                    {
+                      "code": 412,
+                      "indent": 2,
+                      "parameters": []
+                    },
+                    {
+                      "code": 111,
+                      "indent": 2,
+                      "parameters": [
+                        0,
+                        1175,
+                        0
+                      ]
+                    },
+                    {
+                      "code": 121,
+                      "indent": 3,
+                      "parameters": [
+                        1178,
+                        1178,
+                        0
+                      ]
+                    },
+                    {
+                      "code": 0,
+                      "indent": 3,
+                      "parameters": []
+                    },
+                    {
+                      "code": 412,
+                      "indent": 2,
+                      "parameters": []
+                    }
+                  ]
+                },
+                {
+                  "start_index": 11,
+                  "end_index": 11,
+                  "type": "replace_commands",
+                  "_note": "Not caught but won: C after (Oak path), F win-without-capture (Giovanni path), else the vanilla line.",
+                  "commands": [
+                    {
+                      "code": 111,
+                      "indent": 2,
+                      "parameters": [
+                        0,
+                        1175,
+                        0
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 3,
+                      "parameters": [
+                        "Mewtwo regards you for a"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "long moment."
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 3,
+                      "parameters": [
+                        "Then the cave is only"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 3,
+                      "parameters": [
+                        "a cave."
+                      ]
+                    },
+                    {
+                      "code": 121,
+                      "indent": 3,
+                      "parameters": [
+                        1178,
+                        1178,
+                        0
+                      ]
+                    },
+                    {
+                      "code": 0,
+                      "indent": 3,
+                      "parameters": []
+                    },
+                    {
+                      "code": 411,
+                      "indent": 2,
+                      "parameters": []
+                    },
+                    {
+                      "code": 111,
+                      "indent": 3,
+                      "parameters": [
+                        0,
+                        1176,
+                        0
+                      ]
+                    },
+                    {
+                      "code": 101,
+                      "indent": 4,
+                      "parameters": [
+                        "It is gone. The Ball in"
+                      ]
+                    },
+                    {
+                      "code": 401,
+                      "indent": 4,
+                      "parameters": [
+                        "your hand is still warm."
+                      ]
+                    },
+                    {
+                      "code": 121,
+                      "indent": 4,
+                      "parameters": [
+                        1178,
+                        1178,
+                        0
+                      ]
+                    },
+                    {
+                      "code": 0,
+                      "indent": 4,
+                      "parameters": []
+                    },
+                    {
+                      "code": 411,
+                      "indent": 3,
+                      "parameters": []
+                    },
+                    {
+                      "code": 101,
+                      "indent": 4,
+                      "parameters": [
+                        "Mewtwo vanished into thin air..."
+                      ]
+                    },
+                    {
+                      "code": 0,
+                      "indent": 4,
+                      "parameters": []
+                    },
+                    {
+                      "code": 412,
+                      "indent": 3,
+                      "parameters": []
+                    },
+                    {
+                      "code": 0,
+                      "indent": 3,
+                      "parameters": []
+                    },
+                    {
+                      "code": 412,
+                      "indent": 2,
+                      "parameters": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

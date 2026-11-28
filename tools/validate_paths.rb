@@ -25,6 +25,7 @@
 #               constants, pbTrainerBattle trainers missing from trainers.dat
 #               event ids (pbCallBub, $game_map.events[N], eventID=) the map lacks
 #   reach       story events that no transfer can reach with switch 825 ON
+#               (walking, Surf/Waterfall over water terrain tags, Dive links)
 #   shadow      an edited page that a higher page of the same event always beats
 #   cond        an edited page whose conditions nothing can satisfy
 #   registry    Synthesis switches (1126-1201) / variables (>= 334) read but never
@@ -34,6 +35,10 @@
 #   beat        a required story beat without a 1131 branch holding text on both sides
 #   masterball  a Master Ball grant outside an "if 1173 OFF, set 1173" guard, or a
 #               path (1131 ON / OFF) with no guarded grant: the game has exactly one
+#   epilogue    an epilogue page (epilogue.json) not gated on its path's switches
+#               (1175/1177 Oak, 1176/1180 Giovanni), a missing epilogue event, the
+#               Hall of Fame starting the wrong path's state, or Mewtwo narration
+#               outside a 1175/1176 branch
 #   autorun     an injected early exit (115) inside an autorun page that has not
 #               changed the page's condition first (freezes the player)
 #   escape      text with stray escapes the message box shows literally
@@ -694,6 +699,7 @@ module RPG
 end
 tilesets = load_marshal_loose(File.join(data_dir, "Tilesets.rxdata")) || []
 
+SURF_TAGS = [5, 6, 7, 8, 9, 17].freeze
 passable_cache = {}
 passable = lambda do |m, mid|
   passable_cache[mid] ||= begin
@@ -711,6 +717,14 @@ passable = lambda do |m, mid|
               break
             end
             break if ts.priorities.at(t) == 0
+          end
+          # Surf (and Waterfall): water tiles block walking but not the
+          # player, who has the field moves well before any story event that
+          # sits behind water (Cerulean Cave). Terrain tags from
+          # 011_TerrainTag.rb: DeepWater 5, WaterCurrent 6, Water 7,
+          # Waterfall 8, WaterfallCrest 9, StillWater 17.
+          if !ok && ts.terrain_tags
+            ok = [0, 1, 2].any? { |z| t = m.data.at(x, y, z); t && t > 0 && SURF_TAGS.include?(ts.terrain_tags.at(t)) }
           end
           grid[x][y] = ok
         end
@@ -1017,6 +1031,72 @@ mb_lists.each do |where, list|
 end
 mb_paths.each do |path, wh|
   fail!("masterball", "none|#{path}", "the #{path == :giovanni ? 'Giovanni' : 'Oak'} path has no guarded Master Ball grant") if wh.empty?
+end
+
+# ─── Check: the epilogue is path-gated (epilogue.json, draft v2 A-F) ──────────
+#
+# Oak-path state: 1175 (started at the Hall of Fame when 1131 is OFF) and 1177
+# (Oak's lab scene done). Giovanni-path state: 1176 (started when 1131 is ON)
+# and 1180 (after the closing line at the cave). 1178 (Mewtwo fought) and 1179
+# (epilogue closed) are shared and never gate a page on their own.
+
+EPI_OAK_SW = [1175, 1177]
+EPI_GIO_SW = [1176, 1180]
+EPI_ALL_SW = (1175..1180).to_a
+EPI_EVENTS = {
+  # [map, event] => :oak / :giovanni / :mixed (pages of both paths)
+  [77, 7] => :mixed, [551, 7] => :mixed, [552, 7] => :mixed, [593, 7] => :mixed, [659, 7] => :mixed,
+  [42, 45] => :oak, [42, 46] => :giovanni, [106, 16] => :giovanni,
+}
+EPI_NARRATION = [324, 2, 0] # Mewtwo: narration must sit inside a 1175 / 1176 branch
+
+EPI_EVENTS.each do |(m, e), want|
+  mp = final_map.call(m)
+  ev = mp && mp.events[e]
+  unless ev
+    fail!("epilogue", "#{m},#{e}", "Map%03d E%d: epilogue event missing (epilogue.json)" % [m, e])
+    next
+  end
+  ev.pages.each_with_index do |pg, p|
+    ids = cond_atoms(pg).select { |a| a[0] == :sw }.map { |a| a[1] }
+    next unless (ids & EPI_ALL_SW).any? || EPI_EVENTS[[m, e]] != :mixed
+    shown = !pg.graphic.character_name.to_s.empty? || pg.list.any? { |c| c.code == 101 }
+    oak = (ids & EPI_OAK_SW).any?
+    gio = (ids & EPI_GIO_SW).any?
+    where = "Map%03d E%d P%d" % [m, e, p]
+    if oak && gio
+      fail!("epilogue", "#{m},#{e},#{p}|both", "#{where}: page needs both an Oak-path and a Giovanni-path switch (#{cond_text(pg)})")
+    elsif shown && !oak && !gio
+      fail!("epilogue", "#{m},#{e},#{p}|ungated", "#{where}: epilogue page is not gated on a path switch (#{cond_text(pg)})") unless EPI_EVENTS[[m, e]] == :mixed && (ids & EPI_ALL_SW).empty?
+    elsif want != :mixed && shown && (want == :oak ? gio : oak)
+      fail!("epilogue", "#{m},#{e},#{p}|path", "#{where}: #{want} epilogue event shown on the other path (#{cond_text(pg)})")
+    end
+  end
+end
+
+# The Hall of Fame starts the right state on each side of the 1131 branch.
+hof = page_of.call(final_map, 341, 2, 0)
+if hof
+  starts = { 1175 => nil, 1176 => nil }
+  hof.list.each_with_index do |c, i|
+    next unless c.code == 121 && starts.key?(c.parameters[0]) && c.parameters[2] == 0
+    side = enclosing(hof.list, i).find { |ci, _| x = hof.list[ci]; x.code == 111 && x.parameters[0] == 0 && x.parameters[1] == PATH_SWITCH }
+    starts[c.parameters[0]] = side && (((side[1] == :then) == (hof.list[side[0]].parameters[2] == 0)) ? :giovanni : :oak)
+  end
+  fail!("epilogue", "hof|1175", "Map341 E2 P0: must set 1175 in the 1131 OFF branch (got #{starts[1175].inspect})") unless starts[1175] == :oak
+  fail!("epilogue", "hof|1176", "Map341 E2 P0: must set 1176 in the 1131 ON branch (got #{starts[1176].inspect})") unless starts[1176] == :giovanni
+end
+
+# Mewtwo narration: every message except the vanilla ones sits in a 1175/1176 branch.
+nm, ne, np = EPI_NARRATION
+npg = page_of.call(final_map, nm, ne, np)
+if npg
+  vanilla = (orig_map(orig_dir, nm).events[ne].pages[np].list.select { |c| c.code == 101 }.map { |c| c.parameters[0] } rescue [])
+  npg.list.each_with_index do |c, i|
+    next unless c.code == 101 && !vanilla.include?(c.parameters[0])
+    gated = enclosing(npg.list, i).any? { |ci, side| x = npg.list[ci]; x.code == 111 && x.parameters[0] == 0 && [1175, 1176].include?(x.parameters[1]) && x.parameters[2] == 0 && side == :then }
+    fail!("epilogue", "#{nm},#{ne},#{np}|#{i}", "Map%03d E%d P%d c%d: epilogue narration outside a 1175/1176 branch: %s" % [nm, ne, np, i, c.parameters[0][0, 40]]) unless gated
+  end
 end
 
 # ─── Report ───────────────────────────────────────────────────────────────────

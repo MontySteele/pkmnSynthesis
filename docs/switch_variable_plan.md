@@ -116,6 +116,13 @@ the question never appeared.
 | 1173 note | | **One Master Ball.** These are the only two grants; `validate_paths` (check `masterball`) fails on any other Master Ball grant and on a path with none. The other vanilla grants give base-game items instead (`dialogue_changes/master_ball_one.json`). | | |
 | 1160 | `SYNTH_FUCHSIA_RIVAL_SEEN` | Fuchsia rival, end of Map 472 E76 P4 | condition of Map 472 E76 P5 (empty page that retires the scene) | live |
 | 1174 | `SYNTH_FUCHSIA_RIVAL_ARMED` | Fuchsia Pokemon Center door, Map 472 E18 P0, when 1130 is ON; cleared at the end of E76 P4 | condition of Map 472 E76 P4 (the Encounter 9 scene) | live |
+| 1175 | `SYNTH_EPI_OAK` | Hall of Fame, Map 341 E2 P0 (1131 OFF, unless 1179); cleared by Oak's closing line (Map 77, Map 551, Map 552, Map 593, Map 659: Oak E7 appended page 3) | lab Oak E7 appended pages 1-2 (Maps 77/551/552/593/659); Pallet rival Map 42 E45; Mewtwo narration Map 324 E2 P0 | live |
+| 1176 | `SYNTH_EPI_GIO` | Hall of Fame, Map 341 E2 P0 (1131 ON, unless 1179); cleared by the closing line at the cave mouth (Map 106 E16 P3) | lab Oak E7 appended page 4 (Oak absent); Pallet rival Map 42 E46 P1-P2; Route 4 Oak Map 106 E16; Mewtwo narration Map 324 E2 P0 | live |
+| 1177 | `SYNTH_EPI_A_DONE` | end of Oak's lab scene (Map 77, Map 551, Map 552, Map 593, Map 659: Oak E7 appended page 1); cleared with 1175 by the closing line | lab E7 appended pages 2-3; Map 42 E45 | live |
+| 1178 | `SYNTH_EPI_MEWTWO_DONE` | Map 324 E2 P0 after the Mewtwo battle (caught or won), only while 1175 or 1176 is ON | lab E7 appended page 3 (Oak path closing); Map 106 E16 P3 (Giovanni path closing) | live |
+| 1179 | `SYNTH_EPI_CLOSED` | either closing line (Map 77, Map 551, Map 552, Map 593, Map 659: Oak E7 appended page 3; Map 106 E16 P3) | Hall of Fame Map 341 E2 P0 (the epilogue never restarts) | live |
+| 1180 | `SYNTH_EPI_GIO_AFTER` | closing line at the cave mouth, Map 106 E16 P3 | Pallet rival by the sea, Map 42 E46 P3-P4 (after-cave lines) | live |
+| 1175 note | | **Epilogue** (`dialogue_changes/epilogue.json`, draft v2 A-F). Each scene plays once; a re-talk shows its last box (self switch A/B on the new events, 1177 for the lab, self switch D on Mewtwo for the narration). | | |
 
 ---
 
@@ -163,5 +170,5 @@ SYNTH_MEWTWO_KNOWN (1153)
 
 ## Free Range
 
-Switches 1126–1129, 1158–1159 and 1175–1201, and variables 334–339 and 349 up, are free.
+Switches 1126–1129, 1158–1159 and 1181–1201, and variables 334–339 and 349 up, are free.
 Allocate here first, then use.

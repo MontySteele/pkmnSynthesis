@@ -448,6 +448,21 @@ Post-battle:
 
 ### 4. Dialogue Direction — Endings
 
+**As built** (`dialogue_changes/epilogue.json`, approved draft `docs/drafts/epilogue_and_one_ball_v2.md` A-F; this supersedes the outline below where they differ). Both paths keep the vanilla Hall of Fame -> credits -> home sequence; the epilogue is playable postgame. The Hall of Fame (Map 341 E2 P0) starts it: 1175 on the Oak path, 1176 on the Giovanni path, unless 1179 (finished) is ON. The Master Ball stays in the bag on both paths and the Mewtwo battle is vanilla.
+
+| Scene | Where | Gate | Once / re-talk |
+|---|---|---|---|
+| A Oak path, Oak | Oak E7, appended pages, in Map 77 and the starter-region labs 551/552/593/659 | 1175 | sets 1177; re-talk = last box |
+| B Oak path, rival | Map 42 E45 (29,19), outside the lab | 1175 + 1177 | self A; re-talk "...Smell ya later." |
+| C / F cave narration | Map 324 E2 P0 (Mewtwo), no bubble | 1175 / 1176 branches | self D; a retry after a loss shows the last box |
+| Oak closing, Oak path | lab Oak E7 | 1177 + 1178 | clears 1175/1177, sets 1179; vanilla Oak returns |
+| Oak absent, Giovanni path | lab Oak E7 (empty page) | 1176 | until the cave-mouth closing line |
+| D rival by the sea | Map 42 E46 (22,23) | 1176 before, 1180 after | self A / self B |
+| E Oak at the cave | Map 106 E16 (52,18), beside the Cerulean Cave door | 1176 | self A; re-talk = shared box |
+| Oak closing, Giovanni path | Map 106 E16 | 1176 + 1178 | clears 1176, sets 1180 and 1179 |
+
+1178 is set after the battle only while an epilogue is active. Capture vs win is read as vanilla does (variable 1 == 4): Giovanni path capture -> F capture lines, win without capture -> F "It is gone." line; Oak path win -> C after lines (no text on an Oak-path capture). A loss sets nothing and Mewtwo stays.
+
 #### Oak Path Ending
 
 After Champion defeat:
