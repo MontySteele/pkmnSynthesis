@@ -126,9 +126,9 @@ The root cause: JoiPlay may load **`libmkxp30.so` (Ruby 3.0)**, not just `libmkx
 | `tools/validate_conflicts.rb` | Checks for cross-file dialogue injection conflicts |
 | `tools/validate_fork.rb` | Verifies Silph Co. story fork logic (and that the fork map is the 7F pad destination) |
 | `tools/validate_paths.rb` | Story-path validator over a full in-memory injection (see Running Validators) |
-| `tools/validate_switches.rb` | Checks switch/variable collision safety |
-| `tools/validate_injection.rb` | Validates injection JSON structure |
-| `tools/pre_validate.rb` | Pre-commit validation |
+| `tools/validate_switches.rb` | Base game (originals, all maps, common events, scripts) never uses switches 1126-1201 or variables 334+ |
+| `tools/validate_injection.rb` | Per-file check of an injected map; `--all` is retired (wrong indices), use validate_paths |
+| `tools/pre_validate.rb` | Event/page/index existence; with `--game-root game_data` also runs test_inject_structure, validate_paths and validate_fork (CI does) |
 | `tools/smoke_test.rb` | Quick smoke test of core functionality |
 | `tools/reindex_dialogue.rb` | Reindexes dialogue entries |
 | `tools/add_trainer.rb` | Trainer editing utility |

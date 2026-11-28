@@ -6,11 +6,13 @@ on:
     paths:
       - 'dialogue_changes/**'
       - 'tools/**'
+      - 'docs/switch_variable_plan.md'
       - '.github/workflows/validate.yml'
   pull_request:
     paths:
       - 'dialogue_changes/**'
       - 'tools/**'
+      - 'docs/switch_variable_plan.md'
       - '.github/workflows/validate.yml'
 
 jobs:
@@ -56,8 +58,13 @@ jobs:
           git -C game_data checkout -q FETCH_HEAD
         timeout-minutes: 10
 
-      - name: Pre-validate (event/page/index existence)
-        run: ruby tools/pre_validate.rb game_data/Data dialogue_changes/*.json
+      - name: Keep originals (as the build does)
+        run: |
+          mkdir -p game_data/.originals
+          cp game_data/Data/Map[0-9]*.rxdata game_data/Data/CommonEvents.rxdata game_data/Data/trainers.dat game_data/.originals/
+
+      - name: Pre-validate + structural validators (paths, fork, injector)
+        run: ruby tools/pre_validate.rb game_data/.originals dialogue_changes/*.json --game-root game_data
 
       - name: Inject dialogue (dry run)
         run: |
@@ -66,7 +73,7 @@ jobs:
             ruby tools/inject_dialogue.rb game_data/Data "$f" --dry-run || exit 1
           done
 
-      - name: Switch collision check
+      - name: Switch/variable collision check (Synthesis ranges, originals)
         run: ruby tools/validate_switches.rb game_data
 
   # ── Mobile build validation (patcher + Ruby 1.8 compat) ──

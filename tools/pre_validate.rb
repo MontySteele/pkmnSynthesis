@@ -3,11 +3,23 @@
 # pre_validate.rb - Check that event IDs, page indices, and start_indices
 # referenced in dialogue JSONs actually exist in the real game data.
 #
-# Usage: ruby tools/pre_validate.rb <data_dir> <json_file> [<json_file> ...]
+# Usage: ruby tools/pre_validate.rb <data_dir> <json_file> [<json_file> ...] [--game-root DIR]
+#
+# With --game-root (a game folder holding .originals/, as the build keeps it),
+# it then runs the structural validators and fails if any of them fails:
+#   tools/test_inject_structure.rb  (injector page features, self-contained)
+#   tools/validate_paths.rb DIR     (every file injected from the originals:
+#                                    paths, reachability, ids, text, one Master Ball)
+#   tools/validate_fork.rb DIR      (the Silph fork scene)
 
 require "json"
 require_relative "rpgmaker_stubs"
 
+game_root = nil
+if (gi = ARGV.index("--game-root"))
+  game_root = ARGV[gi + 1] || abort("--game-root needs a directory")
+  ARGV.slice!(gi, 2)
+end
 data_dir = ARGV.shift
 json_files = ARGV
 
@@ -84,4 +96,14 @@ puts "  FAIL:  #{total_fail}  (missing map/event/page)"
 puts "  TOTAL: #{total_ok + total_warn + total_fail}"
 puts "=" * 60
 
-exit(total_fail > 0 ? 1 : 0)
+validators_failed = []
+if game_root
+  [["test_inject_structure.rb"], ["validate_paths.rb", game_root], ["validate_fork.rb", game_root]].each do |tool, *args|
+    puts "\n--- #{tool} ---"
+    ok = system(RbConfig.ruby, File.join(__dir__, tool), *args)
+    validators_failed << tool unless ok
+  end
+  puts "\nValidators failed: #{validators_failed.join(', ')}" unless validators_failed.empty?
+end
+
+exit((total_fail > 0 || !validators_failed.empty?) ? 1 : 0)
