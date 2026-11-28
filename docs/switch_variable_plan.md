@@ -1,83 +1,131 @@
 # Pokemon: Synthesis — Switch & Variable Plan
 
-All Synthesis switches start at ID 1130 to avoid collision with the base game (last used: 1125).
-All Synthesis variables start at ID 340 to avoid collision (last used: 333).
+The base game uses switches up to 1125 and variables up to 333. Synthesis owns
+**switches 1126–1201** and **variables 334 and up**. Nothing in the base game's maps or
+common events touches these IDs.
+
+This file is the registry. Every Synthesis ID that a JSON file sets or reads must be
+listed here, and `tools/validate_paths.rb` checks the injected maps against the tables
+below (read-never-set, an ID not listed here, an ID the maps use differently).
+
+"Set at" / "Read at" give the map, event and page. Status: **live** (set and read),
+**set only** (recorded for later dialogue, nothing reads it yet), **planned** (allocated,
+nothing sets it yet), **retired** (do not reuse without updating this file).
 
 ---
 
-## Path Switch (The Fork)
+## Path Switches (The Fork)
 
-| ID | Name | Description |
-|----|------|-------------|
-| Switch 1130 | `SYNTH_FORK_CHOSEN` | ON after the Silph Co. fork decision is made |
-| Switch 1131 | `SYNTH_GIOVANNI_PATH` | ON = Giovanni Path (player chased Master Ball). OFF = Oak Path (player fought Giovanni). Only meaningful when 1130 is ON. |
+| ID | Name | Set at | Read at | Status |
+|----|------|--------|---------|--------|
+| 1130 | `SYNTH_FORK_CHOSEN` | Silph 11F, Map 757 E4 P0 (both battle-won branches) | Map 152 E92 P1 (Sabrina post-Silph branch) | live |
+| 1131 | `SYNTH_GIOVANNI_PATH` | Map 757 E4 P0: ON in the "I'll go for the Master Ball." branch, OFF in "I'll fight Giovanni." | Map 757 E10, Map 221 E2 (Blaine gym) and the path-branched story beats | live |
 
-**Logic:** Check `1130 ON + 1131 OFF` = Oak Path. Check `1130 ON + 1131 ON` = Giovanni Path.
+**Logic:** `1130 ON + 1131 OFF` = Oak Path (player fought Giovanni). `1130 ON + 1131 ON` =
+Giovanni Path (player fought Archer and took the Master Ball). Story beats after Silph
+branch in-page with `111 [0, 1131, 0]` (the third parameter is mandatory: 0 = "is ON").
+
+The fork is on **Map 757**, the 11F the 7F warp pad (Map 665 E4) sends the player to.
+Map 807 is a sealed copy of 11F and is left vanilla.
 
 ---
 
 ## Positional Choice Switches
 
-These record the player's stance on key narrative questions. They affect NPC dialogue downstream.
+| ID | Name | Set at | Read at | Status |
+|----|------|--------|---------|--------|
+| 1132 | `SYNTH_MISTY_REFORMIST` | Map 4 E3 P0 ("You're right -- reform needed") | - | set only |
+| 1133 | `SYNTH_MISTY_CAUTIOUS` | Map 4 E3 P0 ("The League knows best") | - | set only |
+| 1134 | `SYNTH_NUGGET_JOINED` | Map 8 E12 P1, Map 8 E16 P0 (Nugget Bridge) | - | set only |
+| 1135 | `SYNTH_FUJI_BAN` | not built (Fuji choice, Lavender) | Map 187 E13 P0 (Mansion Blaine) | planned |
+| 1136 | `SYNTH_FUJI_FREE` | not built | Map 187 E13 P0 | planned |
+| 1137 | `SYNTH_FUJI_OVERSIGHT` | not built | Map 187 E13 P0 | planned |
+| 1138 | `SYNTH_FUJI_UNSURE` | not built | Map 187 E13 P0 | planned |
+| 1139 | `SYNTH_ARIANA_ALLY` | not built | - | planned |
 
-| ID | Name | Set Where | Description |
-|----|------|-----------|-------------|
-| Switch 1132 | `SYNTH_MISTY_REFORMIST` | Cerulean Gym | Player agreed with Misty's reform stance |
-| Switch 1133 | `SYNTH_MISTY_CAUTIOUS` | Cerulean Gym | Player sided with League caution |
-| Switch 1134 | `SYNTH_NUGGET_JOINED` | Nugget Bridge | Player showed interest in Rocket recruiter's pitch |
-| Switch 1135 | `SYNTH_FUJI_BAN` | Lavender Town | Player told Fuji fusion should be banned |
-| Switch 1136 | `SYNTH_FUJI_FREE` | Lavender Town | Player told Fuji fusion should be available to everyone |
-| Switch 1137 | `SYNTH_FUJI_OVERSIGHT` | Lavender Town | Player told Fuji fusion needs better oversight |
-| Switch 1138 | `SYNTH_FUJI_UNSURE` | Lavender Town | Player told Fuji "I don't know anymore" |
-| Switch 1139 | `SYNTH_ARIANA_ALLY` | Silph Co. | Ariana stood down (requires 1134 ON or specific Fuji choice) |
+The Mansion reads 1135–1138 before anything sets them, so today it always takes its
+"no Fuji answer" fallback. This is expected until the Fuji choice is written.
 
 ---
 
 ## Flavor Choice Switches
 
-Quick flags that modify immediate or nearby dialogue but don't affect major story beats.
+| ID | Name | Set at | Read at | Status |
+|----|------|--------|---------|--------|
+| 1140 | `SYNTH_OAK_WHY_PROTECT` | not built (`pallet_town.json` notes describe it; no block sets it) | - | planned |
+| 1141 | `SYNTH_OAK_WHY_EXPLORE` | not built | - | planned |
+| 1142 | `SYNTH_OAK_WHY_STRENGTH` | not built | - | planned |
+| 1143 | `SYNTH_OAK_WHY_UNSURE` | not built | - | planned |
+| 1144 | `SYNTH_SURGE_AGREED` | Map 24 E2 P0 ("Yes, sir.") | - | set only |
+| 1145 | `SYNTH_SURGE_DISAGREED` | Map 24 E2 P0 ("No. I don't.") | - | set only |
+| 1146 | `SYNTH_SURGE_COMPLICATED` | Map 24 E2 P0 ("It's more complicated than that.") | - | set only |
+| 1147 | `SYNTH_VROAD_TRUST` | Route 22 rival, Map 171 E7 P0 | - | planned |
+| 1148 | `SYNTH_VROAD_CHALLENGE` | Map 171 E7 P0 | - | planned |
+| 1149 | `SYNTH_VROAD_MIRROR` | Map 171 E7 P0 | - | planned |
 
-| ID | Name | Set Where | Description |
-|----|------|-----------|-------------|
-| Switch 1140 | `SYNTH_OAK_WHY_PROTECT` | Pallet Town (Oak's Lab) | "To protect people" |
-| Switch 1141 | `SYNTH_OAK_WHY_EXPLORE` | Pallet Town (Oak's Lab) | "To see the world" |
-| Switch 1142 | `SYNTH_OAK_WHY_STRENGTH` | Pallet Town (Oak's Lab) | "To get stronger" |
-| Switch 1143 | `SYNTH_OAK_WHY_UNSURE` | Pallet Town (Oak's Lab) | "I don't know yet" |
-| Switch 1144 | `SYNTH_SURGE_AGREED` | Vermilion Gym | Player agreed with Surge's militarism |
-| Switch 1145 | `SYNTH_SURGE_DISAGREED` | Vermilion Gym | Player disagreed with Surge |
-| Switch 1146 | `SYNTH_SURGE_COMPLICATED` | Vermilion Gym | Player said "it's complicated" |
-| Switch 1147 | `SYNTH_VROAD_TRUST` | Victory Road | Player said "I trust you" (Oak Path) or "Maybe you're right" (Giovanni Path) |
-| Switch 1148 | `SYNTH_VROAD_CHALLENGE` | Victory Road | Player said "I'll come take it" / "You can't stop me" |
-| Switch 1149 | `SYNTH_VROAD_MIRROR` | Victory Road | Player said "You sound like him" / "This is different" |
+The "Victory Road" conversation (Encounter 10 in `docs/blue_dialogue_track.md`) is carried
+by the Route 22 rival event, Map 171 E7, because the injector cannot add an event inside
+Victory Road.
+
+---
+
+## Gym Leader Answer Switches
+
+Each of these gym leaders asks one question after the badge. The variable records the
+answer (1–3); the switches mirror it. They were first allocated on top of story switches
+(1147–1158, var 344) and were moved here on 2026-11-27. Nothing read the old IDs except
+Koga's 1153, which made the Mansion think the player already knew about Mewtwo.
+
+| ID | Name | Set at | Answer |
+|----|------|--------|--------|
+| 1161 | `SYNTH_ERIKA_UNDERSTAND` | Erika, Map 414 E9 P0 | "I understand." |
+| 1162 | `SYNTH_ERIKA_FRONT` | Map 414 E9 P0 | "The Game Corner is a front." |
+| 1163 | `SYNTH_ERIKA_NOT_MY_BUSINESS` | Map 414 E9 P0 | "It's not my business." |
+| 1164 | `SYNTH_SABRINA_FEAR` | Sabrina, Map 152 E92 P1 (post-Silph branch) | "Fear." |
+| 1165 | `SYNTH_SABRINA_RESPONSIBILITY` | Map 152 E92 P1 | "Responsibility." |
+| 1166 | `SYNTH_SABRINA_PROTECTING` | Map 152 E92 P1 | "You were protecting it." |
+| 1167 | `SYNTH_KOGA_STRENGTH` | Koga, Map 479 E1 P0 | "Yes. Strength is what matters." |
+| 1168 | `SYNTH_KOGA_PRINCIPLES` | Map 479 E1 P0 | "No. Principles matter more." |
+| 1169 | `SYNTH_KOGA_NOT_SIMPLE` | Map 479 E1 P0 | "It's not that simple." |
+| 1170 | `SYNTH_BLAINE_CAPTURE` | Blaine, Map 221 E2 P0 | "It should be captured." |
+| 1171 | `SYNTH_BLAINE_LEAVE` | Map 221 E2 P0 | "It should be left alone." |
+| 1172 | `SYNTH_BLAINE_UNSURE` | Map 221 E2 P0 | "I don't know yet." |
+
+All twelve are **set only**. Sabrina's question sits inside `if 1130 ON`; before the
+renumbering it sat inside `if 1152 ON`, a switch only her own third answer could set, so
+the question never appeared.
 
 ---
 
 ## Story Progression Switches
 
-Track which key events the player has completed.
-
-| ID | Name | Description |
-|----|------|-------------|
-| Switch 1150 | `SYNTH_VISITED_LAVENDER` | Player has entered Lavender Town |
-| Switch 1151 | `SYNTH_TOWER_COMPLETE` | Pokemon Tower cleared |
-| Switch 1152 | `SYNTH_SILPH_COMPLETE` | Silph Co. event completed (either path) |
-| Switch 1153 | `SYNTH_MEWTWO_KNOWN` | Player has learned about Mewtwo (from Ariana, Giovanni, or Oak) |
-| Switch 1154 | `SYNTH_OAK_CONFESSION` | Player has heard Oak's full Mewtwo revelation |
-| Switch 1155 | `SYNTH_MANSION_JOURNALS` | Player has read the key Cinnabar Mansion journal entries |
-| Switch 1156 | `SYNTH_CHAMPION_DEFEATED` | Player defeated the rival Champion |
-| Switch 1157 | `SYNTH_CAVE_ENTERED` | Player entered Cerulean Cave for the ending |
+| ID | Name | Set at | Read at | Status |
+|----|------|--------|---------|--------|
+| 1150 | `SYNTH_VISITED_LAVENDER` | - | - | planned |
+| 1151 | `SYNTH_TOWER_COMPLETE` | - | - | planned |
+| 1152 | `SYNTH_SILPH_COMPLETE` | - | - | **retired**: use 1130, which both fork branches set |
+| 1153 | `SYNTH_MEWTWO_KNOWN` | Map 187 E13 P0 (Mansion Blaine) | Map 187 E13 P0 | live |
+| 1154 | `SYNTH_OAK_CONFESSION` | - | - | planned |
+| 1155 | `SYNTH_MANSION_JOURNALS` | Map 187 E13 P0 | - | set only |
+| 1156 | `SYNTH_CHAMPION_DEFEATED` | - | - | **retired**: base switches 425 (Champion beaten) and 12 (Hall of Fame) record it |
+| 1157 | `SYNTH_CAVE_ENTERED` | - | - | planned |
+| 1160 | `SYNTH_FUCHSIA_RIVAL_SEEN` | Fuchsia rival, Map 472 | - | planned (see `docs/city_plans/08_fuchsia_city.md`) |
 
 ---
 
 ## Variables
 
-| ID | Name | Description |
-|----|------|-------------|
-| Variable 340 | `SYNTH_OAK_CHOICE` | Oak's "why be a trainer" choice (1=protect, 2=explore, 3=strength, 4=unsure). Redundant with switches but useful for conditional branches with 4+ options. |
-| Variable 341 | `SYNTH_FUJI_CHOICE` | Fuji's fusion stance choice (1=ban, 2=free, 3=oversight, 4=unsure) |
-| Variable 342 | `SYNTH_MISTY_CHOICE` | Misty's regulation stance (1=reform, 2=caution, 3=undecided) |
-| Variable 343 | `SYNTH_SURGE_CHOICE` | Surge response (1=agree, 2=disagree, 3=complicated) |
-| Variable 344 | `SYNTH_VROAD_CHOICE` | Victory Road response (1-4, varies by path) |
+| ID | Name | Set at | Status |
+|----|------|--------|--------|
+| 340 | `SYNTH_OAK_CHOICE` | not built | planned |
+| 341 | `SYNTH_FUJI_CHOICE` | not built (1=ban, 2=free, 3=oversight, 4=unsure) | planned |
+| 342 | `SYNTH_MISTY_CHOICE` | Map 4 E3 P0 (1=reform, 2=caution, 3=undecided) | set only |
+| 343 | `SYNTH_SURGE_CHOICE` | Map 24 E2 P0 (1=agree, 2=disagree, 3=complicated) | set only |
+| 344 | `SYNTH_VROAD_CHOICE` | Map 171 E7 P0 (1-4, varies by path) | planned |
+| 345 | `SYNTH_SABRINA_CHOICE` | Map 152 E92 P1 (1-3) | set only |
+| 346 | `SYNTH_KOGA_CHOICE` | Map 479 E1 P0 (1-3) | set only |
+| 347 | `SYNTH_BLAINE_CHOICE` | Map 221 E2 P0 (1-3) | set only |
+| 348 | `SYNTH_ERIKA_CHOICE` | Map 414 E9 P0 (1-3); was 344 until 2026-11-27 | set only |
 
 ---
 
@@ -85,32 +133,29 @@ Track which key events the player has completed.
 
 ```
 SYNTH_FORK_CHOSEN (1130)
-├── Required for: All path-variant dialogue
+├── Required for: Sabrina's post-Silph branch
 └── SYNTH_GIOVANNI_PATH (1131)
     ├── OFF (Oak Path) → Giovanni fight aftermath, rival has Ball
     │   ├── Fuchsia rival: "hope" vs "action" conversation
     │   ├── Viridian Giovanni: sneers, hopes rival succeeds
-    │   ├── Victory Road: rival explains reform plan
+    │   ├── Route 22 (Victory Road conversation): rival explains reform plan
     │   └── Champion: rival holds Ball, idealist-gone-far
     └── ON (Giovanni Path) → Archer fight, player has Ball
         ├── Fuchsia rival: wary of player, Giovanni mirror
         ├── Viridian Giovanni: furious player took "his" Ball
-        ├── Victory Road: rival will stop player
+        ├── Route 22 (Victory Road conversation): rival will stop player
         └── Champion: rival as last line of defense
 
 SYNTH_NUGGET_JOINED (1134) + SYNTH_FUJI_* (1135-1138)
-└── Determines: SYNTH_ARIANA_ALLY (1139) at Silph Co.
-    └── Ariana ally: Mewtwo named early, smoother Silph progression
+└── Determines: SYNTH_ARIANA_ALLY (1139) at Silph Co. (not built)
 
 SYNTH_MEWTWO_KNOWN (1153)
-└── Gates: NPC dialogue changes after Mewtwo reveal
-    ├── Cerulean Cave guard dialogue changes
-    ├── Cinnabar NPCs reference it
-    └── Sabrina dialogue unlocked
+└── Gates: Mansion Blaine's dialogue (Map 187 E13)
 ```
 
 ---
 
-## Reserved Range
+## Free Range
 
-Switches 1158–1175 and Variables 345–360 are reserved for future use (additional flavor flags, quest tracking, etc.)
+Switches 1126–1129, 1158–1159 and 1173–1201, and variables 334–339 and 349 up, are free.
+Allocate here first, then use.

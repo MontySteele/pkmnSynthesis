@@ -7,10 +7,10 @@
     "Map 479 EV001 (Koga): Full pre-battle rewrite with SYNTH_SILPH_COMPLETE variant.",
     "Post-battle includes choice block via insert_commands at index 50.",
     "THE CHOICE: Koga asks about survival vs. ideology. Sets Variable 346",
-    "(SYNTH_KOGA_CHOICE) and Switches 1153-1155.",
+    "(SYNTH_KOGA_CHOICE) and Switches 1167-1169.",
     "Lance post-gym scene conditionally suppressed if SYNTH_SILPH_COMPLETE is ON.",
     "",
-    "Map 472 Events 76/77 (Blue): Rival encounter gated by SYNTH_SILPH_COMPLETE (1152).",
+    "Map 472 Events 76/77 (Blue): Rival encounter gated by SYNTH_FORK_CHOSEN (1130).",
     "Two dialogue variants: Oak Path vs Giovanni Path. Battle + Johto starter preserved.",
     "Sets SYNTH_FUCHSIA_RIVAL_SEEN (Switch 1160) on completion.",
     "",
@@ -107,7 +107,7 @@
           "name": "Gary (Rival Encounter -- Event 76)",
           "_implementation_notes": [
             "This event fires when switch1_id 8 and switch2_id 584 are ON.",
-            "For Synthesis: additionally gate on SYNTH_SILPH_COMPLETE (1152) ON",
+            "For Synthesis: additionally gate on SYNTH_FORK_CHOSEN (1130) ON",
             "and SYNTH_FUCHSIA_RIVAL_SEEN (1160) OFF.",
             "Dialogue is path-variant. Battle and Johto starter gift preserved.",
             "Canonical dialogue from docs/blue_dialogue_track.md Encounter 9."
@@ -120,7 +120,7 @@
               },
               "_synth_conditions": {
                 "require_on": [
-                  1152
+                  1130
                 ],
                 "require_off": [
                   1160
@@ -277,7 +277,7 @@
               },
               "_synth_conditions": {
                 "require_on": [
-                  1152
+                  1130
                 ],
                 "require_off": [
                   1160
@@ -436,7 +436,7 @@
               "dialogue_blocks": [
                 {
                   "_variant": "DEFAULT",
-                  "_condition": "Switch 1152 OFF",
+                  "_condition": "Switch 1130 OFF",
                   "start_index": 10,
                   "type": "text",
                   "lines": [
@@ -523,7 +523,7 @@
                 {
                   "start_index": 50,
                   "type": "insert_commands",
-                  "_comment": "Koga asks about survival philosophy. Sets Var 346 (SYNTH_KOGA_CHOICE) and Switches 1153-1155.",
+                  "_comment": "Koga asks about survival philosophy. Sets Var 346 (SYNTH_KOGA_CHOICE) and Switches 1167-1169.",
                   "commands": [
                     {
                       "code": 101,
@@ -595,8 +595,8 @@
                       "code": 121,
                       "indent": 2,
                       "parameters": [
-                        1153,
-                        1153,
+                        1167,
+                        1167,
                         0
                       ]
                     },
@@ -651,8 +651,8 @@
                       "code": 121,
                       "indent": 2,
                       "parameters": [
-                        1154,
-                        1154,
+                        1168,
+                        1168,
                         0
                       ]
                     },
@@ -735,8 +735,8 @@
                       "code": 121,
                       "indent": 2,
                       "parameters": [
-                        1155,
-                        1155,
+                        1169,
+                        1169,
                         0
                       ]
                     },
@@ -946,11 +946,11 @@
               "_branch_notes": [
                 {
                   "at_index": 10,
-                  "note": "Branch on SYNTH_SILPH_COMPLETE (1152). If ON: Post-Saffron variant. If OFF: Default variant."
+                  "note": "Branch on SYNTH_FORK_CHOSEN (1130). If ON: Post-Saffron variant. If OFF: Default variant."
                 },
                 {
                   "at_index": 60,
-                  "note": "Lance post-gym scene. Only fires if SYNTH_SILPH_COMPLETE (1152) is OFF."
+                  "note": "Lance post-gym scene. Only fires if SYNTH_FORK_CHOSEN (1130) is OFF."
                 }
               ]
             },

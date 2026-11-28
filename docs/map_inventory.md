@@ -847,8 +847,8 @@ Maps: 033, 067-071, 073, 094, 100, 118, 129, 131, 134, 139, 150, 157, 160,
 
 | Area | Maps | Scripting Needed |
 |------|------|-----------------|
-| Pokemon Tower | 400-403, 467-469 | Mr. Fuji choice (Switch 1150), Project M journal event |
-| Rival Path-Variants | Fuchsia (472), Victory Road (306), Champion (328) | Page conditions on path switch (1200/1201) |
+| Pokemon Tower | 400-403, 467-469 | Mr. Fuji choice (Switches 1135-1138, Var 341), Project M journal event |
+| Rival Path-Variants | Fuchsia (472), Victory Road (306), Champion (328) | In-page branch on path switch 1131 |
 | Giovanni's Gym | 085 | Two pages, path switch |
 | Blaine's Gym | 221 | Two pages, path switch |
 
