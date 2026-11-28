@@ -119,21 +119,20 @@ Array of `RPG::CommonEvent` objects — global event logic not tied to a specifi
 
 The switch/variable arrays can be extended simply by adding new entries — there's no hard limit.
 
-### Planned Synthesis Switches (tentative IDs starting at 1130)
+### Synthesis Switches
+
+The registry is `docs/switch_variable_plan.md` (checked by `tools/validate_paths.rb`).
+An earlier provisional table here gave other IDs (for example 1135 as a single
+"Fuji choice made" flag and 1137 as Mewtwo-known); they were never used. Key IDs:
+
 | Switch ID | Name | Purpose |
 |-----------|------|---------|
-| 1130 | SYNTHESIS_PATH_FORK | 0=not yet chosen, ON=Oak Path |
-| 1131 | SYNTHESIS_GIOVANNI_PATH | ON=Giovanni Path |
-| 1132 | SYNTHESIS_SILPH_COMPLETE | Silph Co. event completed |
-| 1133 | SYNTHESIS_POSITIONAL_MISTY | Sided with Misty |
-| 1134 | SYNTHESIS_POSITIONAL_BROCK | Chose courier/Brock option |
-| 1135 | SYNTHESIS_POSITIONAL_FUJI | Mr. Fuji positional choice made |
-| 1136 | SYNTHESIS_NUGGET_JOINED | Player joined Rocket at Nugget Bridge |
-| 1137 | SYNTHESIS_MEWTWO_KNOWN | Player has learned about Mewtwo |
-| 1138 | SYNTHESIS_VISITED_LAVENDER | Player visited Lavender Town |
-| 1139-1149 | Reserved | Future story flags |
-
-*(These IDs are provisional — verify against the game before implementation.)*
+| 1130 | SYNTH_FORK_CHOSEN | Silph fork done (either path) |
+| 1131 | SYNTH_GIOVANNI_PATH | ON = Giovanni Path, OFF = Oak Path |
+| 1134 | SYNTH_NUGGET_JOINED | Player joined Rocket at Nugget Bridge |
+| 1135-1138 | SYNTH_FUJI_BAN / FREE / OVERSIGHT / UNSURE | Fuji's answer (Tower F7, Map 469 E6); variable 341 holds 1-4 |
+| 1153 | SYNTH_MEWTWO_KNOWN | Player has learned about Mewtwo |
+| 1173 | SYNTH_MASTERBALL_RECEIVED | The one Master Ball has been given |
 
 ---
 

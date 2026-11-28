@@ -37,14 +37,17 @@ Map 807 is a sealed copy of 11F and is left vanilla.
 | 1132 | `SYNTH_MISTY_REFORMIST` | Map 4 E3 P0 ("You're right -- reform needed") | - | set only |
 | 1133 | `SYNTH_MISTY_CAUTIOUS` | Map 4 E3 P0 ("The League knows best") | - | set only |
 | 1134 | `SYNTH_NUGGET_JOINED` | Map 8 E12 P1, Map 8 E16 P0 (Nugget Bridge) | - | set only |
-| 1135 | `SYNTH_FUJI_BAN` | not built (Fuji choice, Lavender) | Map 187 E13 P0 (Mansion Blaine) | planned |
-| 1136 | `SYNTH_FUJI_FREE` | not built | Map 187 E13 P0 | planned |
-| 1137 | `SYNTH_FUJI_OVERSIGHT` | not built | Map 187 E13 P0 | planned |
-| 1138 | `SYNTH_FUJI_UNSURE` | not built | Map 187 E13 P0 | planned |
+| 1135 | `SYNTH_FUJI_BAN` | Fuji's question, Pokemon Tower F7, Map 469 E6 P0 ("Ban it.") | Map 187 E13 P0 (Mansion Blaine) | live |
+| 1136 | `SYNTH_FUJI_FREE` | Map 469 E6 P0 ("Free for everyone.") | Map 187 E13 P0 | live |
+| 1137 | `SYNTH_FUJI_OVERSIGHT` | Map 469 E6 P0 ("Better oversight.") | Map 187 E13 P0 | live |
+| 1138 | `SYNTH_FUJI_UNSURE` | Map 469 E6 P0 ("I don't know anymore.") | Map 187 E13 P0 | live |
 | 1139 | `SYNTH_ARIANA_ALLY` | not built | - | planned |
 
-The Mansion reads 1135–1138 before anything sets them, so today it always takes its
-"no Fuji answer" fallback. This is expected until the Fuji choice is written.
+Fuji asks his question once, in the Pokemon Tower F7 rescue (Map 469 E6 P0, the page that
+gives the Poke Flute; it then sets its self switch A, so the re-talk page P1 takes over).
+The Tower F2 Fuji/rival cutscene (Map 401 E10/E12) is not the carrier: both pages need a
+self switch A that nothing sets in 6.x. A player who skips the Tower sees the Mansion's
+"no Fuji answer" fallback.
 
 ---
 
@@ -121,7 +124,7 @@ the question never appeared.
 | ID | Name | Set at | Status |
 |----|------|--------|--------|
 | 340 | `SYNTH_OAK_CHOICE` | not built | planned |
-| 341 | `SYNTH_FUJI_CHOICE` | not built (1=ban, 2=free, 3=oversight, 4=unsure) | planned |
+| 341 | `SYNTH_FUJI_CHOICE` | Map 469 E6 P0 (1=ban, 2=free, 3=oversight, 4=unsure) | set only |
 | 342 | `SYNTH_MISTY_CHOICE` | Map 4 E3 P0 (1=reform, 2=caution, 3=undecided) | set only |
 | 343 | `SYNTH_SURGE_CHOICE` | Map 24 E2 P0 (1=agree, 2=disagree, 3=complicated) | set only |
 | 344 | `SYNTH_VROAD_CHOICE` | Map 171 E7 P0 (the option number, 1-4, on either path) | set only |
