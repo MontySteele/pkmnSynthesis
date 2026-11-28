@@ -121,7 +121,8 @@ The root cause: JoiPlay may load **`libmkxp30.so` (Ruby 3.0)**, not just `libmkx
 | `tools/validate_ruby18_compat.rb` | Validates patched scripts for Ruby 1.9 compatibility |
 | `tools/test_joiplay_patches.rb` | Unit tests for the JoiPlay patcher transforms |
 | `tools/validate_conflicts.rb` | Checks for cross-file dialogue injection conflicts |
-| `tools/validate_fork.rb` | Verifies Silph Co. story fork logic |
+| `tools/validate_fork.rb` | Verifies Silph Co. story fork logic (and that the fork map is the 7F pad destination) |
+| `tools/validate_paths.rb` | Story-path validator over a full in-memory injection (see Running Validators) |
 | `tools/validate_switches.rb` | Checks switch/variable collision safety |
 | `tools/validate_injection.rb` | Validates injection JSON structure |
 | `tools/pre_validate.rb` | Pre-commit validation |
@@ -147,6 +148,13 @@ ruby tools/validate_fork.rb game_data
 
 # Switch collision safety
 ruby tools/validate_switches.rb game_data
+
+# Story paths: injects ALL JSON into an in-memory copy of game_data/.originals and
+# checks block landing (no fuzzy hits, no collisions), reachability with switch 825 ON,
+# page shadowing, unsatisfiable conditions, scripts/trainers, the switch registry in
+# docs/switch_variable_plan.md, _variant blocks, required 1131 beats, autorun exits and
+# stray message escapes. Read-only; known-open items are listed in KNOWN_OPEN.
+ruby tools/validate_paths.rb game_data [--verbose]
 
 # Full dry-run injection
 ./build_and_launch.sh --dry-run

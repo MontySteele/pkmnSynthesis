@@ -239,6 +239,7 @@ def apply_text_block(command_list, block)
   when :pb_message
     apply_pb_message(command_list, actual_idx, new_lines)
   end
+  actual_idx
 end
 
 def apply_choice_block(command_list, block)
@@ -259,7 +260,7 @@ def apply_choice_block(command_list, block)
   cmd = command_list[actual_idx]
   cmd.parameters[0] = new_choices
   cmd.parameters[1] = new_cancel if new_cancel
-  true
+  actual_idx
 end
 
 def apply_script_message_block(command_list, block)
@@ -314,7 +315,7 @@ def apply_script_message_block(command_list, block)
     end
   end
 
-  true
+  actual_idx
 end
 
 def apply_insert_commands(command_list, block)
@@ -395,19 +396,189 @@ def apply_replace_commands(command_list, block)
   true
 end
 
+# ─── Change processing (shared by the CLI and the validators) ─────────────────
+
+BLOCK_SORT = lambda do |b|
+  [-(b["start_index"] || 0), ["insert_commands", "replace_commands"].include?(b["type"]) ? 1 : 0]
+end
+
+# Loads and caches maps/common events from a data directory, and collects
+# errors. Validators subclass it to observe where each block lands.
+class InjectContext
+  attr_reader :data_dir, :maps, :errors
+  attr_accessor :strict
+
+  def initialize(data_dir, strict = false)
+    @data_dir = data_dir
+    @maps = {}
+    @common_events = nil
+    @errors = []
+    @strict = strict
+  end
+
+  def map_file(map_id)
+    File.join(@data_dir, "Map%03d.rxdata" % map_id)
+  end
+
+  def map(map_id)
+    return @maps[map_id] if @maps.key?(map_id)
+    f = map_file(map_id)
+    @maps[map_id] = File.exist?(f) ? Marshal.load(File.binread(f)) : nil
+  end
+
+  def common_events
+    return @common_events if @common_events
+    f = File.join(@data_dir, "CommonEvents.rxdata")
+    @common_events = File.exist?(f) ? Marshal.load(File.binread(f)) : nil
+  end
+
+  def log(msg)
+    $stderr.puts msg
+  end
+
+  # A result that differs from what the JSON asks for.
+  def error(loc, msg)
+    @errors << [loc, msg]
+    log "    ERROR: #{msg}"
+  end
+
+  # Hooks for validators. loc = [file, map_id or :ce, event_id, page_idx].
+  def before_page(loc, list, blocks); end
+  def before_block(loc, block, list); end
+  def text_landed(loc, block, list, actual_idx); end
+  def after_page(loc, list); end
+end
+
+def describe_loc(loc)
+  loc[1] == :ce ? "CommonEvent #{loc[2]}" : format("Map%03d E%s P%s", loc[1], loc[2], loc[3])
+end
+
+# Applies the dialogue_blocks of one page. Returns [applied, failed].
+def apply_page_blocks(list, blocks, loc, ctx)
+  applied = 0
+  failed = 0
+  hit = {}.compare_by_identity # command object -> start_index of the block that edited it
+  ctx.before_page(loc, list, blocks)
+  blocks.sort_by(&BLOCK_SORT).each do |block|
+    ctx.before_block(loc, block, list)
+    result = case block["type"]
+             when "text" then apply_text_block(list, block)
+             when "choices" then apply_choice_block(list, block)
+             when "script_message"
+               # The pbMessage-in-a-script path has no users and does not escape
+               # quotes; refuse it rather than write something half-right.
+               $stderr.puts "    Error: script_message blocks are not supported (start_index #{block["start_index"]})."
+               false
+             when "insert_commands" then apply_insert_commands(list, block)
+             when "replace_commands" then apply_replace_commands(list, block)
+             else
+               $stderr.puts "  Warning: Unknown block type '#{block["type"]}'"
+               false
+             end
+    if result.is_a?(Integer) # text/choices: the index the block really edited
+      target = list[result]
+      if result != block["start_index"] && ctx.strict
+        ctx.error(loc, "#{describe_loc(loc)}: #{block["type"]} block @#{block["start_index"]} did not land on its exact index (landed on #{result})")
+      end
+      if hit.key?(target)
+        ctx.error(loc, "#{describe_loc(loc)}: blocks @#{hit[target]} and @#{block["start_index"]} edit the same command; one overwrites the other") if ctx.strict
+      end
+      hit[target] = block["start_index"]
+      ctx.text_landed(loc, block, list, result)
+    end
+    if result
+      applied += 1
+    else
+      failed += 1
+    end
+  end
+  ctx.after_page(loc, list)
+  [applied, failed]
+end
+
+# Applies a whole changes hash (one JSON file). Returns a stats hash.
+def apply_changes(changes, ctx, file_label = "")
+  stats = { :modifications => 0, :failures => 0, :maps_modified => [], :ce_modified => false }
+
+  (changes["maps"] || {}).each do |map_id_str, map_changes|
+    next if map_id_str.start_with?("_")
+    map_id = map_id_str.to_i
+    map = ctx.map(map_id)
+    unless map
+      ctx.log "Warning: #{ctx.map_file(map_id)} not found, skipping map #{map_id}"
+      stats[:failures] += 1
+      next
+    end
+    ctx.log "Processing Map#{"%03d" % map_id} (#{map_changes["name"] || "?"})..."
+    modified = false
+
+    (map_changes["events"] || {}).each do |event_id_str, event_changes|
+      event_id = event_id_str.to_i
+      event = map.events[event_id]
+      unless event
+        ctx.log "  Warning: Event #{event_id} not found in map #{map_id}"
+        stats[:failures] += 1
+        next
+      end
+
+      (event_changes["pages"] || {}).each do |page_idx_str, page_changes|
+        page_idx = page_idx_str.to_i
+        page = event.pages[page_idx]
+        unless page
+          ctx.log "  Warning: Page #{page_idx} not found for event #{event_id}"
+          stats[:failures] += 1
+          next
+        end
+        ok, bad = apply_page_blocks(page.list, page_changes["dialogue_blocks"] || [], [file_label, map_id, event_id, page_idx], ctx)
+        stats[:modifications] += ok
+        stats[:failures] += bad
+        modified = true if ok > 0
+      end
+    end
+    stats[:maps_modified] << map_id if modified
+  end
+
+  ce_changes = changes["common_events"] || {}
+  if ce_changes.any?
+    ces = ctx.common_events
+    if ces
+      ctx.log "Processing CommonEvents..."
+      ce_changes.each do |ce_id_str, ce_change|
+        ce_id = ce_id_str.to_i
+        ce = ces.find { |c| c && c.id == ce_id }
+        unless ce
+          ctx.log "  Warning: Common event #{ce_id} not found"
+          stats[:failures] += 1
+          next
+        end
+        ok, bad = apply_page_blocks(ce.list, ce_change["dialogue_blocks"] || [], [file_label, :ce, ce_id, 0], ctx)
+        stats[:modifications] += ok
+        stats[:failures] += bad
+        stats[:ce_modified] = true if ok > 0
+      end
+    else
+      ctx.log "Warning: CommonEvents.rxdata not found"
+      stats[:failures] += ce_changes.length
+    end
+  end
+  stats
+end
+
 # ─── Main ────────────────────────────────────────────────────────────────────
 
 def main
-  data_dir = ARGV[0]
-  changes_file = ARGV[1]
+  args = ARGV.reject { |a| a.start_with?("--") }
+  data_dir = args[0]
+  changes_file = args[1]
   dry_run = ARGV.include?("--dry-run")
+  strict = ARGV.include?("--strict")
 
   unless data_dir && changes_file
-    $stderr.puts "Usage: ruby inject_dialogue.rb <data_dir> <changes.json> [--dry-run]"
+    $stderr.puts "Usage: ruby inject_dialogue.rb <data_dir> <changes.json> [--dry-run] [--strict]"
     exit 1
   end
 
-  unless Dir.exist?(data_dir)
+  unless File.directory?(data_dir)
     $stderr.puts "Error: Data directory not found: #{data_dir}"
     exit 1
   end
@@ -418,172 +589,33 @@ def main
   end
 
   changes = JSON.parse(File.read(changes_file))
-  maps_changed = changes["maps"] || {}
-  common_events_changed = changes["common_events"] || {}
+  # A dry run resolves every block against an in-memory copy exactly as a real
+  # run would, and only skips writing the files.
+  ctx = InjectContext.new(data_dir, strict)
+  stats = apply_changes(changes, ctx, File.basename(changes_file))
 
-  total_modifications = 0
-  total_failures = 0
-  total_adjusted = 0
   files_written = 0
-
-  # Process map changes
-  maps_changed.each do |map_id_str, map_changes|
-    map_id = map_id_str.to_i
-    map_file = File.join(data_dir, "Map%03d.rxdata" % map_id)
-
-    unless File.exist?(map_file)
-      $stderr.puts "Warning: #{map_file} not found, skipping map #{map_id}"
-      next
-    end
-
-    $stderr.puts "Processing Map#{"%03d" % map_id} (#{map_changes["name"] || "?"})..."
-    map = Marshal.load(File.binread(map_file))
-    modified = false
-
-    (map_changes["events"] || {}).each do |event_id_str, event_changes|
-      event_id = event_id_str.to_i
-      event = map.events[event_id]
-
-      unless event
-        $stderr.puts "  Warning: Event #{event_id} not found in map #{map_id}"
-        next
-      end
-
-      (event_changes["pages"] || {}).each do |page_idx_str, page_changes|
-        page_idx = page_idx_str.to_i
-        page = event.pages[page_idx]
-
-        unless page
-          $stderr.puts "  Warning: Page #{page_idx} not found for event #{event_id}"
-          next
-        end
-
-        # Process blocks in reverse order of start_index to avoid
-        # index shifts when inserting/removing continuation lines.
-        # Tiebreaker: at the same index, process modifications (text/choices)
-        # before insertions, so insertions see the already-modified command.
-        sorted_blocks = (page_changes["dialogue_blocks"] || []).sort_by do |b|
-          [-(b["start_index"] || 0), ["insert_commands", "replace_commands"].include?(b["type"]) ? 1 : 0]
-        end
-        sorted_blocks.each do |block|
-          success = case block["type"]
-                    when "text"
-                      if dry_run
-                        $stderr.puts "  [DRY RUN] Would modify text at event #{event_id}, page #{page_idx}, index #{block["start_index"]}"
-                        $stderr.puts "    New text: #{block["lines"].first(2).join(" / ")}..."
-                        true
-                      else
-                        apply_text_block(page.list, block)
-                      end
-                    when "choices"
-                      if dry_run
-                        $stderr.puts "  [DRY RUN] Would modify choices at event #{event_id}, page #{page_idx}, index #{block["start_index"]}"
-                        $stderr.puts "    New choices: #{block["choices"].inspect}"
-                        true
-                      else
-                        apply_choice_block(page.list, block)
-                      end
-                    when "script_message"
-                      if dry_run
-                        $stderr.puts "  [DRY RUN] Would modify script message at event #{event_id}, page #{page_idx}, index #{block["start_index"]}"
-                        true
-                      else
-                        apply_script_message_block(page.list, block)
-                      end
-                    when "insert_commands"
-                      if dry_run
-                        $stderr.puts "  [DRY RUN] Would insert #{block["commands"]&.length || 0} commands before index #{block["start_index"]} at event #{event_id}, page #{page_idx}"
-                        true
-                      else
-                        apply_insert_commands(page.list, block)
-                      end
-                    when "replace_commands"
-                      if dry_run
-                        $stderr.puts "  [DRY RUN] Would replace commands #{block["start_index"]}..#{block["end_index"]} with #{block["commands"]&.length || 0} new commands at event #{event_id}, page #{page_idx}"
-                        true
-                      else
-                        apply_replace_commands(page.list, block)
-                      end
-                    else
-                      $stderr.puts "  Warning: Unknown block type '#{block["type"]}'"
-                      false
-                    end
-
-          if success
-            total_modifications += 1
-            modified = true
-          else
-            total_failures += 1
-          end
-        end
-      end
-    end
-
-    if modified && !dry_run
-      File.binwrite(map_file, Marshal.dump(map))
+  unless dry_run
+    stats[:maps_modified].each do |map_id|
+      File.binwrite(ctx.map_file(map_id), Marshal.dump(ctx.map(map_id)))
       files_written += 1
-      $stderr.puts "  Written: #{map_file}"
+      $stderr.puts "  Written: #{ctx.map_file(map_id)}"
+    end
+    if stats[:ce_modified]
+      path = File.join(data_dir, "CommonEvents.rxdata")
+      File.binwrite(path, Marshal.dump(ctx.common_events))
+      files_written += 1
+      $stderr.puts "  Written: #{path}"
     end
   end
 
-  # Process common event changes
-  if common_events_changed.any?
-    common_events_path = File.join(data_dir, "CommonEvents.rxdata")
-    if File.exist?(common_events_path)
-      $stderr.puts "Processing CommonEvents..."
-      common_events = Marshal.load(File.binread(common_events_path))
-      ce_modified = false
-
-      common_events_changed.each do |ce_id_str, ce_changes|
-        ce_id = ce_id_str.to_i
-        ce = common_events.find { |c| c && c.id == ce_id }
-
-        unless ce
-          $stderr.puts "  Warning: Common event #{ce_id} not found"
-          next
-        end
-
-        sorted_ce_blocks = (ce_changes["dialogue_blocks"] || []).sort_by do |b|
-          [-(b["start_index"] || 0), ["insert_commands", "replace_commands"].include?(b["type"]) ? 1 : 0]
-        end
-        sorted_ce_blocks.each do |block|
-          success = case block["type"]
-                    when "text"
-                      dry_run ? true : apply_text_block(ce.list, block)
-                    when "choices"
-                      dry_run ? true : apply_choice_block(ce.list, block)
-                    when "script_message"
-                      dry_run ? true : apply_script_message_block(ce.list, block)
-                    when "insert_commands"
-                      dry_run ? true : apply_insert_commands(ce.list, block)
-                    when "replace_commands"
-                      dry_run ? true : apply_replace_commands(ce.list, block)
-                    else
-                      false
-                    end
-
-          if success
-            total_modifications += 1
-            ce_modified = true
-          else
-            total_failures += 1
-          end
-        end
-      end
-
-      if ce_modified && !dry_run
-        File.binwrite(common_events_path, Marshal.dump(common_events))
-        files_written += 1
-        $stderr.puts "  Written: #{common_events_path}"
-      end
-    end
-  end
-
+  failures = stats[:failures] + ctx.errors.length
   $stderr.puts ""
   $stderr.puts "=== Injection #{dry_run ? "(DRY RUN) " : ""}Complete ==="
-  $stderr.puts "Modifications applied: #{total_modifications}"
-  $stderr.puts "Failures:              #{total_failures}"
+  $stderr.puts "Modifications applied: #{stats[:modifications]}"
+  $stderr.puts "Failures:              #{failures}"
   $stderr.puts "Files written:         #{files_written}" unless dry_run
+  exit(failures > 0 ? 1 : 0)
 end
 
-main
+main if $0 == __FILE__
