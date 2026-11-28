@@ -2,8 +2,11 @@
 # the player a real run would bring to Silph Co. 7F-11F. Six Pokemon at level
 # 52-55, six badges, some money, Hyper Potions, sound muted.
 
-[[:VENUSAUR, 55], [:PIDGEOT, 53], [:ALAKAZAM, 53],
- [:LAPRAS, 52], [:ARCANINE, 54], [:SNORLAX, 52]].each do |sp, lv|
+# --param weak=1: one level-5 Magikarp instead, to lose the fork battle cheaply.
+party = [[:VENUSAUR, 55], [:PIDGEOT, 53], [:ALAKAZAM, 53],
+         [:LAPRAS, 52], [:ARCANINE, 54], [:SNORLAX, 52]]
+party = [[:MAGIKARP, 5]] if SynthBridge.param(:weak, false)
+party.each do |sp, lv|
   pbAddPokemonSilent(sp, lv)
 end
 $Trainer.party.each { |pk| pk.heal }

@@ -4,7 +4,7 @@
 #   ruby tools/harness/synth.rb embark --scenario silph_fork [--lane N] [--param map=757 ...]
 #   ruby tools/harness/synth.rb observe            [--lane N] [--json]
 #   ruby tools/harness/synth.rb act press C        [--lane N] [--json]
-#   ruby tools/harness/synth.rb act walk 18 20 | act face up | act choose 1
+#   ruby tools/harness/synth.rb act walk 18 20 | act face up | act hold up 20 | act choose 1
 #   ruby tools/harness/synth.rb act wait 60 | act speed 60
 #   ruby tools/harness/synth.rb shot               [--lane N]
 #   ruby tools/harness/synth.rb eval '<ruby>'      [--lane N]   (admin only)
@@ -342,7 +342,7 @@ module Synth
       body = send_cmd(lane, "observe", "", timeout: timeout)
     when "act"
       verb = args.shift
-      raise Failure, "act needs a verb: press, wait, walk, face, choose, speed" unless verb
+      raise Failure, "act needs a verb: press, wait, walk, face, hold, choose, speed" unless verb
       raise Failure, "use the eval command, not act eval" if verb == "eval"
       body = send_cmd(lane, verb, args.join(" "), timeout: timeout)
     when "shot"

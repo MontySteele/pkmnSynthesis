@@ -478,6 +478,14 @@ module SynthBridge
         d = DIRS[args.strip.upcase]
         raise "unknown direction #{args}" unless d
         @queue << [:face, d]
+      when "hold"
+        # Hold a direction for N frames (default 20). The engine only moves,
+        # or bumps into a player-touch event such as a door, once a direction
+        # has been held for more than frame_rate/20 frames; `press` is one frame.
+        name, n = args.split
+        d = DIRS[name.to_s.upcase]
+        raise "unknown direction #{name}" unless d
+        @queue << [:hold, d, [[(n || 20).to_i, 1].max, 400].min]
       when "choose"
         n = args.to_i
         if @battle_menu
@@ -562,6 +570,15 @@ module SynthBridge
       when :wait
         @current[1] -= 1
         @current = nil if @current[1] <= 0
+      when :hold
+        if interpreter_running? || $game_temp.message_window_showing || @battle
+          @current = nil          # an event started: let go, as a player would
+        else
+          @vdir = @current[1]
+          @vpress = [nil, nil, Input::DOWN, nil, Input::LEFT, nil, Input::RIGHT, nil, Input::UP][@current[1]]
+          @current[2] -= 1
+          @current = nil if @current[2] <= 0
+        end
       when :face
         if $game_player.moving?
           # wait

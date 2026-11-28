@@ -22,6 +22,7 @@ ruby tools/harness/synth.rb observe
 ruby tools/harness/synth.rb act press C            # buttons: C/USE, B/BACK, A/ACTION, UP DOWN LEFT RIGHT; "DOWNx3 C"
 ruby tools/harness/synth.rb act walk 19 21         # BFS path on the current map, stops if an event starts
 ruby tools/harness/synth.rb act face up
+ruby tools/harness/synth.rb act hold up 20         # hold a direction N frames: bumps doors and other touch events
 ruby tools/harness/synth.rb act choose 1           # message choice, or battle menu / fight / target index
 ruby tools/harness/synth.rb act wait 60            # frames (40 per second)
 ruby tools/harness/synth.rb act speed 80           # frame rate 20..240
