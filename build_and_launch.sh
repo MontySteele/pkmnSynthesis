@@ -450,6 +450,8 @@ package_mobile() {
   cp -r "$GAME_DIR/Graphics"  "$mobile_dir/Graphics"  2>/dev/null || true
   cp -r "$GAME_DIR/Audio"     "$mobile_dir/Audio"      2>/dev/null || true
   cp -r "$GAME_DIR/Fonts"     "$mobile_dir/Fonts"      2>/dev/null || true
+  # Never ship the play-harness bridge (tools/harness) if a run left it behind
+  [ -d "$mobile_dir/Data/Scripts/998_SynthBridge" ] && rm -rf "$mobile_dir/Data/Scripts/998_SynthBridge"
 
   # Copy Game.ini (required by JoiPlay to identify the game)
   [ -f "$GAME_DIR/Game.ini" ] && cp "$GAME_DIR/Game.ini" "$mobile_dir/"
