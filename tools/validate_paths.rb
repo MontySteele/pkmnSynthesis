@@ -549,12 +549,36 @@ end
 # Replays the substitutions pbMessageDisplay makes (Data/Scripts/007_Objects and
 # windows/011_Messages.rb), in its order. Any backslash left afterwards is shown
 # on screen as-is (e.g. a JSON "\\u2014" that should have been a dash).
-MESSAGE_CODES = [
+FALLBACK_MESSAGE_CODES = [
   /\\sign\[[^\]]*\]/i, /\\\\/, /\\1/, /\\n\[[1-8]\]/i, /\\pn/i, /\\pm/i, /\\n/i,
   /\\\[[0-9a-f]{8}\]/i, /\\pg/i, /\\pog/i, /\\b/i, /\\r/i, /\\[Ww]\[[^\]]*\]/,
   /\\[Cc]\[[0-9]+\]/, /\\v\[[0-9]+\]/i, /\\l\[[0-9]+\]/i,
   /\\(?:f|ff|ts|cl|me|se|wt|wtnp|ch)\[[^\]]*\]|\\(?:g|cn|pt|ft|hs|wd|wm|op|cl|wu|\.|\||!|\^)/i,
 ]
+# The game's own tokenizer: every regex pbMessageDisplay substitutes, and the
+# control-code splitter, read from the game scripts in order. Falls back to the
+# copy above (with a warning) if the file has moved or changed shape.
+def game_message_codes(scripts_dir)
+  f = Dir.glob(File.join(scripts_dir.tr("\\", "/"), "**", "*Messages.rb")).find { |x| File.read(x, :encoding => "UTF-8").include?("def pbMessageDisplay(") }
+  return nil unless f
+  src = File.read(f, :encoding => "UTF-8").scrub
+  body = src[/def pbMessageDisplay\(.*?\n  textchunks\.push\(text\)/m]
+  return nil unless body
+  rxs = []
+  body.each_line do |l|
+    if l =~ /\btext\.gsub!\((\/(?:\\.|[^\/\\])*\/[imx]*)/
+      rxs << $1
+    elsif l =~ /\bwhile text\[(\/(?:\\.|[^\/\\])*\/[imx]*)\]/
+      rxs << $1
+    end
+  end
+  codes = rxs.map { |lit| eval(lit) rescue nil }.compact # literals from the game's own source
+  codes.length >= 15 ? codes : nil
+end
+MESSAGE_CODES = game_message_codes(scripts_dir) || begin
+  warn!("could not read pbMessageDisplay's escapes from the game scripts; using the built-in copy")
+  FALLBACK_MESSAGE_CODES
+end
 message_leftover = lambda do |t|
   r = t.dup
   MESSAGE_CODES.each { |rx| r = r.gsub(rx, "") }
