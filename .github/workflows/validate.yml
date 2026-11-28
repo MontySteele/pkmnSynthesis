@@ -47,9 +47,13 @@ jobs:
         with:
           ruby-version: '3.1'
 
-      - name: Clone game data (shallow)
+      - name: Clone game data (pinned; keep in sync with build_and_launch.sh)
         run: |
-          git clone --depth 1 https://github.com/infinitefusion/infinitefusion-e18.git game_data
+          mkdir game_data
+          git -C game_data init -q
+          git -C game_data remote add origin https://github.com/infinitefusion/infinitefusion-e18.git
+          git -C game_data fetch --depth 1 origin 064a09664aca2e83e28dff436fa37fff72236481
+          git -C game_data checkout -q FETCH_HEAD
         timeout-minutes: 10
 
       - name: Pre-validate (event/page/index existence)
@@ -77,9 +81,13 @@ jobs:
         with:
           ruby-version: '3.1'
 
-      - name: Clone game data (shallow)
+      - name: Clone game data (pinned; keep in sync with build_and_launch.sh)
         run: |
-          git clone --depth 1 https://github.com/infinitefusion/infinitefusion-e18.git game_data
+          mkdir game_data
+          git -C game_data init -q
+          git -C game_data remote add origin https://github.com/infinitefusion/infinitefusion-e18.git
+          git -C game_data fetch --depth 1 origin 064a09664aca2e83e28dff436fa37fff72236481
+          git -C game_data checkout -q FETCH_HEAD
         timeout-minutes: 10
 
       - name: Extract and patch scripts

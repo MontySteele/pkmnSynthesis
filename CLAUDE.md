@@ -38,7 +38,9 @@ dialogue_changes/       # 59 JSON files defining dialogue modifications per map/
 tools/                  # Ruby scripts for injection, validation, patching, and testing
 docs/                   # Story bible, city plans, roadmap, technical reference
 game_data/              # CLONED AT BUILD TIME — the original Pokemon Infinite Fusion repo
-                        #   (git clone --depth 1 from infinitefusion/infinitefusion-e18)
+                        #   (infinitefusion/infinitefusion-e18, pinned to commit 064a0966 and
+                        #   fetched by sha; .originals/ holds every map, CommonEvents and
+                        #   trainers.dat as shipped, and injected data is never backed up)
                         #   This is the working copy that gets modified by injection.
 build_and_launch.sh     # Main entry point: clone game, build mkxp-z, inject dialogue, launch
 play.bat                # Windows: auto-installs deps + runs build_and_launch.sh
@@ -53,7 +55,7 @@ play.bat                # Windows: auto-installs deps + runs build_and_launch.sh
 4. **Inject** all dialogue from `dialogue_changes/*.json` into `game_data/Data/`
 5. **Launch** the game
 
-Key flags: `--inject` (re-inject only), `--launch` (launch only), `--build-only`, `--dry-run`, `--mobile`
+Key flags: `--inject` (re-inject only; clones the pinned game first if `game_data/` is missing), `--launch` (launch only), `--build-only`, `--dry-run`, `--mobile`
 
 ## Mobile Build (JoiPlay / Android)
 

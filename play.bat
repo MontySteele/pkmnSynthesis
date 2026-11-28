@@ -8,6 +8,10 @@ set "PROJECT_DIR=%~dp0"
 set "GAME_DIR=%PROJECT_DIR%game_data"
 set "DATA_DIR=%GAME_DIR%\Data"
 set "CHANGES_DIR=%PROJECT_DIR%dialogue_changes"
+REM The mod is written against this exact upstream commit; keep in sync with
+REM build_and_launch.sh and .github/workflows/validate.yml.
+set "GAME_REPO=https://github.com/infinitefusion/infinitefusion-e18"
+set "GAME_COMMIT=064a09664aca2e83e28dff436fa37fff72236481"
 
 echo ===============================================
 echo   Pokemon: Synthesis - Windows Launcher
@@ -53,11 +57,20 @@ REM -- Clone game data if needed --
 if exist "%DATA_DIR%" (
     echo [OK] Game data already present.
 ) else (
-    echo [INFO] Cloning Pokemon Infinite Fusion game data...
+    echo [INFO] Cloning Pokemon Infinite Fusion game data at the pinned commit...
     echo        This is a large download and may take a while.
-    git clone --depth 1 https://github.com/infinitefusion/infinitefusion-e18 "%GAME_DIR%"
+    if not exist "%GAME_DIR%" mkdir "%GAME_DIR%"
+    git -C "%GAME_DIR%" init -q
+    git -C "%GAME_DIR%" remote add origin "%GAME_REPO%"
+    git -C "%GAME_DIR%" fetch --depth 1 origin %GAME_COMMIT%
     if errorlevel 1 (
-        echo [ERROR] Failed to clone game data.
+        echo [ERROR] Failed to fetch game data commit %GAME_COMMIT%.
+        pause
+        exit /b 1
+    )
+    git -C "%GAME_DIR%" checkout -q FETCH_HEAD
+    if errorlevel 1 (
+        echo [ERROR] Failed to check out game data commit %GAME_COMMIT%.
         pause
         exit /b 1
     )
@@ -83,23 +96,26 @@ if exist "%GAME_DIR%\Game.rgss3a" (
     rename "%GAME_DIR%\Game.rgss3a" "Game.rgss3a.bak"
 )
 
-REM -- Back up originals on first run --
-if not exist "%GAME_DIR%\.originals" (
-    echo [INFO] Backing up original game files...
-    mkdir "%GAME_DIR%\.originals"
-    for %%f in ("%DATA_DIR%\Map*.rxdata") do (
-        if not exist "%GAME_DIR%\.originals\%%~nxf" copy "%%f" "%GAME_DIR%\.originals\%%~nxf" >nul
-    )
-    if exist "%DATA_DIR%\trainers.dat" (
-        if not exist "%GAME_DIR%\.originals\trainers.dat" copy "%DATA_DIR%\trainers.dat" "%GAME_DIR%\.originals\trainers.dat" >nul
-    )
-    echo [OK] Originals backed up.
+REM -- Back up originals (every map, CommonEvents, trainers.dat) --
+REM A file is only backed up if it is unmodified: injected data is never an original.
+if not exist "%GAME_DIR%\.originals" mkdir "%GAME_DIR%\.originals"
+set "REFUSED=0"
+for %%f in ("%DATA_DIR%\Map*.rxdata" "%DATA_DIR%\CommonEvents.rxdata" "%DATA_DIR%\trainers.dat") do (
+    if exist "%%~f" if not exist "%GAME_DIR%\.originals\%%~nxf" call :backup_one "%%~nxf"
+)
+if not "!REFUSED!"=="0" (
+    echo [ERROR] !REFUSED! file^(s^) in %DATA_DIR% are already modified and have no original backup.
+    echo         Restore them first:  git -C "%GAME_DIR%" checkout -- Data
+    pause
+    exit /b 1
 )
 
 REM -- Restore originals before injection --
 echo [INFO] Restoring original files before injection...
-for %%f in ("%GAME_DIR%\.originals\*.rxdata") do copy "%%f" "%DATA_DIR%\%%~nxf" >nul
-if exist "%GAME_DIR%\.originals\trainers.dat" copy "%GAME_DIR%\.originals\trainers.dat" "%DATA_DIR%\trainers.dat" >nul
+for %%f in ("%GAME_DIR%\.originals\*.rxdata") do copy /y "%%f" "%DATA_DIR%\%%~nxf" >nul
+if exist "%GAME_DIR%\.originals\trainers.dat" copy /y "%GAME_DIR%\.originals\trainers.dat" "%DATA_DIR%\trainers.dat" >nul
+REM Marker: Data now holds (or is about to hold) injected files.
+type nul > "%DATA_DIR%\.synthesis_injected"
 
 REM -- Add Synthesis trainer entries --
 if exist "%PROJECT_DIR%tools\add_trainer.rb" (
@@ -146,3 +162,22 @@ if exist "%GAME_DIR%\Game.exe" (
     pause
     exit /b 1
 )
+
+exit /b 0
+
+:backup_one
+REM %1 = file name in Data. Copies it to .originals only if it is unmodified.
+set "PRISTINE=1"
+if exist "%GAME_DIR%\.git" (
+    git -C "%GAME_DIR%" diff --quiet HEAD -- "Data/%~1"
+    if errorlevel 1 set "PRISTINE=0"
+) else (
+    if exist "%DATA_DIR%\.synthesis_injected" set "PRISTINE=0"
+)
+if "%PRISTINE%"=="1" (
+    copy "%DATA_DIR%\%~1" "%GAME_DIR%\.originals\%~1" >nul
+) else (
+    echo [WARN] Not backing up %~1: it is already modified.
+    set /a REFUSED+=1
+)
+goto :eof

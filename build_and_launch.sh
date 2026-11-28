@@ -3,7 +3,7 @@
 #
 # Usage:
 #   ./build_and_launch.sh              # Full setup + launch
-#   ./build_and_launch.sh --inject     # Re-inject dialogue only (skip clone/build)
+#   ./build_and_launch.sh --inject     # Re-inject dialogue only (clones the pinned game first if missing; no mkxp build)
 #   ./build_and_launch.sh --launch     # Launch only (skip clone/build/inject)
 #   ./build_and_launch.sh --build-only # Clone + get mkxp-z, don't launch
 #   ./build_and_launch.sh --dry-run    # Preview injection without modifying files
@@ -47,15 +47,33 @@ error() { echo -e "${RED}[ERROR]${NC} $1"; exit 1; }
 
 # ─── Step 1: Clone game data ─────────────────────────────────────────────────
 
+# The mod's map indices are written against this exact upstream commit. A newer
+# upstream moves event commands and breaks injection, so the clone is pinned and
+# fetched by sha. Keep in sync with play.bat and .github/workflows/validate.yml.
+GAME_REPO="https://github.com/infinitefusion/infinitefusion-e18"
+GAME_COMMIT="064a09664aca2e83e28dff436fa37fff72236481"
+
 clone_game() {
   if [ -d "$GAME_DIR/Data" ]; then
+    if [ -d "$GAME_DIR/.git" ]; then
+      local have
+      have=$(git -C "$GAME_DIR" rev-parse HEAD)
+      if [ "$have" != "$GAME_COMMIT" ]; then
+        warn "game_data is at ${have:0:8}, not the pinned ${GAME_COMMIT:0:8}; injection may fail."
+        warn "To re-pin: git -C game_data fetch --depth 1 origin $GAME_COMMIT && git -C game_data checkout $GAME_COMMIT"
+      fi
+    fi
     ok "Game data already present at $GAME_DIR"
     return
   fi
 
-  info "Cloning Pokemon Infinite Fusion game data..."
-  git clone --depth 1 https://github.com/infinitefusion/infinitefusion-e18 "$GAME_DIR"
-  ok "Game data cloned."
+  info "Cloning Pokemon Infinite Fusion game data at ${GAME_COMMIT:0:8}..."
+  mkdir -p "$GAME_DIR"
+  git -C "$GAME_DIR" init -q
+  git -C "$GAME_DIR" remote add origin "$GAME_REPO"
+  git -C "$GAME_DIR" fetch --depth 1 origin "$GAME_COMMIT" || error "Could not fetch $GAME_COMMIT from $GAME_REPO."
+  git -C "$GAME_DIR" checkout -q FETCH_HEAD || error "Could not check out $GAME_COMMIT."
+  ok "Game data cloned at ${GAME_COMMIT:0:8}."
 }
 
 # ─── Step 2: Build mkxp-z ────────────────────────────────────────────────────
@@ -246,7 +264,8 @@ find_mkxp_binary() {
 
 inject_dialogue() {
   if [ ! -d "$DATA_DIR" ]; then
-    error "Game data not found at $DATA_DIR. Run without --inject first."
+    info "Game data not found at $DATA_DIR; cloning the pinned upstream first."
+    clone_game
   fi
 
   # Remove encrypted archive so game reads loose Data/ files.
@@ -267,52 +286,86 @@ inject_dialogue() {
     return
   fi
 
-  # Back up original files on first injection
-  local backup_dir="$GAME_DIR/.originals"
-  if [ ! -d "$backup_dir" ]; then
-    info "Creating backup of original Data/ files..."
-    mkdir -p "$backup_dir"
-    # Only back up map files that will be modified
-    for changes_file in "${changes_files[@]}"; do
-      # Extract map IDs from JSON keys
-      local map_ids
-      map_ids=$(ruby -rjson -e '
-        data = JSON.parse(File.read(ARGV[0]))
-        (data["maps"] || {}).keys.each { |id| puts "Map%03d.rxdata" % id.to_i }
-      ' "$changes_file" 2>/dev/null || true)
-
-      for mapfile in $map_ids; do
-        if [ -f "$DATA_DIR/$mapfile" ] && [ ! -f "$backup_dir/$mapfile" ]; then
-          cp "$DATA_DIR/$mapfile" "$backup_dir/$mapfile"
-        fi
-      done
-    done
-    # Also back up trainers.dat for trainer modifications
-    if [ -f "$DATA_DIR/trainers.dat" ] && [ ! -f "$backup_dir/trainers.dat" ]; then
-      cp "$DATA_DIR/trainers.dat" "$backup_dir/trainers.dat"
-    fi
-    ok "Originals backed up to $backup_dir"
-  fi
-
-  # Restore from backups before injecting (ensures clean injection)
-  info "Restoring original files before injection..."
-  for bak in "$backup_dir"/*.rxdata "$backup_dir"/trainers.dat; do
-    [ -f "$bak" ] && cp "$bak" "$DATA_DIR/$(basename "$bak")"
-  done
+  backup_originals
+  restore_originals
 
   # Add Synthesis trainer entries (e.g., Archer v1 for Silph fork)
   if [ -f "$PROJECT_DIR/tools/add_trainer.rb" ]; then
     info "Adding Synthesis trainer entries..."
-    ruby "$PROJECT_DIR/tools/add_trainer.rb" "$GAME_DIR"
+    ruby "$PROJECT_DIR/tools/add_trainer.rb" "$GAME_DIR" || error "add_trainer.rb failed."
   fi
 
-  # Inject each changes file
+  # Inject each changes file; any failure stops the build. The marker is set
+  # first, so a half-injected Data/ is never mistaken for originals later.
+  touch "$DATA_DIR/$INJECTED_MARKER"
+  local failed=0
   for changes_file in "${changes_files[@]}"; do
     info "Injecting: $(basename "$changes_file")"
-    ruby "$PROJECT_DIR/tools/inject_dialogue.rb" "$DATA_DIR" "$changes_file"
+    if ! ruby "$PROJECT_DIR/tools/inject_dialogue.rb" "$DATA_DIR" "$changes_file"; then
+      warn "Injection failed: $(basename "$changes_file")"
+      failed=$((failed + 1))
+    fi
   done
+  [ "$failed" -eq 0 ] || error "$failed dialogue file(s) failed to inject. The game was not left in a playable state; fix the JSON and run --inject again."
 
   ok "Dialogue injection complete."
+}
+
+# ─── Originals: back up once, refuse injected data, restore before injecting ──
+#
+# Everything injection or add_trainer.rb writes is backed up: every map, the
+# common events and trainers.dat. A file is only accepted as an original if it
+# is unmodified (git checkout of the pinned commit) and no injection marker is
+# present; injected data is never copied into .originals.
+
+INJECTED_MARKER=".synthesis_injected"
+BACKUP_FILES_GLOB=("Map[0-9]*.rxdata" "CommonEvents.rxdata" "trainers.dat")
+
+is_pristine() {
+  # $1 = file name inside Data/
+  if [ -d "$GAME_DIR/.git" ]; then
+    git -C "$GAME_DIR" diff --quiet HEAD -- "Data/$1"
+  else
+    [ ! -f "$DATA_DIR/$INJECTED_MARKER" ]
+  fi
+}
+
+backup_originals() {
+  local backup_dir="$GAME_DIR/.originals"
+  mkdir -p "$backup_dir"
+  local added=0 refused=0 f name
+  for pat in "${BACKUP_FILES_GLOB[@]}"; do
+    for f in "$DATA_DIR"/$pat; do
+      [ -f "$f" ] || continue
+      name=$(basename "$f")
+      [ -f "$backup_dir/$name" ] && continue
+      if is_pristine "$name"; then
+        cp "$f" "$backup_dir/$name" || error "Could not back up $name."
+        added=$((added + 1))
+      else
+        warn "Not backing up $name: it is already modified (injected data is not an original)."
+        refused=$((refused + 1))
+      fi
+    done
+  done
+  if [ "$refused" -gt 0 ]; then
+    error "$refused file(s) in $DATA_DIR are modified and have no original in $backup_dir. Restore them first: git -C game_data checkout -- Data   (then run --inject again)."
+  fi
+  [ "$added" -gt 0 ] && ok "Backed up $added original file(s) to $backup_dir"
+  return 0
+}
+
+restore_originals() {
+  local backup_dir="$GAME_DIR/.originals"
+  info "Restoring original files before injection..."
+  local bak n=0
+  for bak in "$backup_dir"/*.rxdata "$backup_dir"/trainers.dat; do
+    [ -f "$bak" ] || continue
+    cp "$bak" "$DATA_DIR/$(basename "$bak")" || error "Could not restore $(basename "$bak")."
+    n=$((n + 1))
+  done
+  [ "$n" -gt 0 ] || error "No originals in $backup_dir; cannot inject safely."
+  rm -f "$DATA_DIR/$INJECTED_MARKER"
 }
 
 # ─── Step 4: Generate mkxp.json config ───────────────────────────────────────
@@ -447,9 +500,12 @@ package_mobile() {
   # (Game.rgssad would override our injected dialogue).
   info "Copying game data..."
   cp -r "$GAME_DIR/Data"      "$mobile_dir/Data"
-  cp -r "$GAME_DIR/Graphics"  "$mobile_dir/Graphics"  2>/dev/null || true
-  cp -r "$GAME_DIR/Audio"     "$mobile_dir/Audio"      2>/dev/null || true
+  cp -r "$GAME_DIR/Graphics"  "$mobile_dir/Graphics"  || error "Could not copy Graphics/ into the mobile package."
+  cp -r "$GAME_DIR/Audio"     "$mobile_dir/Audio"     || error "Could not copy Audio/ into the mobile package."
   cp -r "$GAME_DIR/Fonts"     "$mobile_dir/Fonts"      2>/dev/null || true
+  # Never ship the play-harness bridge (tools/harness) if a run left it behind
+  [ -d "$mobile_dir/Data/Scripts/998_SynthBridge" ] && rm -rf "$mobile_dir/Data/Scripts/998_SynthBridge"
+  rm -f "$mobile_dir/Data/$INJECTED_MARKER"
 
   # Copy Game.ini (required by JoiPlay to identify the game)
   [ -f "$GAME_DIR/Game.ini" ] && cp "$GAME_DIR/Game.ini" "$mobile_dir/"
@@ -805,10 +861,19 @@ main() {
       ;;
     --dry-run)
       clone_game
-      info "Dry-run injection preview:"
+      info "Dry-run injection preview (against the originals, nothing is written):"
+      backup_originals
+      local tmp_data failed=0
+      tmp_data=$(mktemp -d "${TMPDIR:-/tmp}/synthesis_dry.XXXXXX")
+      cp "$DATA_DIR"/*.rxdata "$tmp_data"/
+      cp "$GAME_DIR/.originals"/*.rxdata "$tmp_data"/
       for f in "$PROJECT_DIR/dialogue_changes"/*.json; do
-        [ -f "$f" ] && ruby "$PROJECT_DIR/tools/inject_dialogue.rb" "$DATA_DIR" "$f" --dry-run
+        [ -f "$f" ] || continue
+        ruby "$PROJECT_DIR/tools/inject_dialogue.rb" "$tmp_data" "$f" --dry-run || failed=$((failed + 1))
       done
+      rm -rf "$tmp_data"
+      [ "$failed" -eq 0 ] || error "$failed dialogue file(s) would fail to inject."
+      ok "All dialogue files resolve cleanly."
       ;;
     --mobile)
       clone_game
