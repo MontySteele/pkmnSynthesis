@@ -115,6 +115,11 @@ Canon: Rocket steals an unfinished prototype from Fuji in the Tower; Silph's fab
 | Silph 11F Blue, Oak path | I grabbed the Master Ball prototype. Only three were made. The chairman says it's safer with us. | I grabbed the Master Ball. The only one. The chairman says it's safer with me. |
 | Silph 6F | They only managed three before we... slowed things down | They only finished one before we... slowed things down |
 | Silph 6F fabricator gift ("A fourth Master Ball...") | | waits on the replacement reward the fix agent picks |
+| Map 757 E2 chairman (P0 c24, P1 c8) | ...they were only able to make a few of them. | ...they were only able to finish the one. |
+| Map 757 E8 c2 Giovanni | produced three Master Balls... You promised hundreds. | produced one Master Ball... You promised hundreds. (not wired: the line reads "before it seized. Three." in the middle; needs a decision on "Three.") |
+| Map 758 E21 P2 fabricator NPC (reward is 5 Ultra Balls) | A fourth Master Ball came out of the fabricator after Rocket left. We have no use for it here. Take it. Please. | These came out of the fabricator after Rocket left. Ultra Balls. We have no use for them here. Take them. Please. |
+| Map 665 E17 P2 | used the Master Balls to capture the legendary birds | meant to use the Master Ball on the legendary birds |
+| Map 755 E26 P2 c91 (Exec) | don't have any more Master Balls | don't have the Master Ball anymore |
 
 ## H. Champion rematch, Oak path (after the hand-over)
 
