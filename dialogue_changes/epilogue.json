@@ -7,6 +7,20 @@
     "Lab scenes are pages appended to Oak (E7) in Map 77 and the four starter-region labs (551/552/593/659), which the Pallet lab door uses until 16 badges.",
     "The Mewtwo battle is vanilla. Capture is detected the way vanilla does it: variable 1 == 4 after pbWildBattle. 1178 is only set while an epilogue is active."
   ],
+  "common_events": {
+    "50": {
+      "name": "oak - postgame",
+      "dialogue_blocks": [
+        {
+          "start_index": 11,
+          "end_index": 22,
+          "type": "replace_commands",
+          "_note": "Oak's first postgame talk in every lab. Removes three base-game boxes that contradict the story (Mewtwo 'fled the mansion', Elm has news of its whereabouts). No new wording: 'He also mentionned something else...' now leads straight into 'He says he'd need the assistance of a strong trainer'. Found in the 2026-11-28 continuous run.",
+          "commands": [{"code": 355, "indent": 0, "parameters": ["pbCallBub(2,@event_id) "]}, {"code": 101, "indent": 0, "parameters": ["He also mentionned something else..."]}]
+        }
+      ]
+    }
+  },
   "maps": {
     "77": {
       "name": "Oak's Lab",

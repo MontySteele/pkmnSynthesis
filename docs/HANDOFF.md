@@ -1,4 +1,4 @@
-# Handoff: fix/story-paths (2026-11-27)
+# Handoff: fix/story-paths (2026-11-28)
 
 State of the branch for whoever picks it up next, including a Mac-side session.
 Nothing here is merged to `main`. No release or mobile package has been built from it.
@@ -40,21 +40,37 @@ real input. Scenarios are in `tools/harness/scenarios/`.
 | Erika (after a fix) | pass |
 | New-game lab scene, Kanto set and custom set | pass |
 
-Not played: a continuous playthrough from a new game to the credits; the naming and
-outfit screens; the Johto, Hoenn, Sinnoh and Kalos labs; the Champion rematch
-post-battle pages; the three one-Ball lines on Maps 757, 665 and 755 (checked in the
-injected data only).
+### Continuous story run (2026-11-28)
+
+One running game per path, from Fuji's question to the end of the epilogue, through the
+`story_continuous` scenario. No Synthesis switch or variable was set by hand: each scene
+inherited its state from the scene before it. Travel, party levels, two badges and the
+Viridian Gym door switch (287) were set by hand between scenes.
+
+Both paths finished with the right lines and exactly one Master Ball. The run found one
+bug, now fixed: Blaine's gym post-battle branch read the path switch inverted.
+
+Not played in that run:
+
+- Giovanni path: Oak's scene at the cave mouth before Mewtwo (Map 106 E16 page 1). The
+  run skipped past it; the earlier scene-by-scene pass did play it. Whether the player
+  must pass Oak on foot, or can walk around him, is untested.
+- Oak-path Blaine gym after the fix, and Oak's shortened first postgame talk (Common
+  Event 50): both checked in the injected data only.
+
+Never played: a run from a new game to Fuji; the naming and outfit screens; the Johto,
+Hoenn, Sinnoh and Kalos labs; the Champion rematch post-battle pages.
 
 ## Known gaps
 
 - **Alternate starter labs show a mix** of mod and base-game lines. Oak's opening and
   his fusion speech have no counterpart there. The Kanto starter set gives the full intro.
-- **Oak after the Oak-path epilogue** falls back to base-game postgame lines that do not
-  fit the story.
-- **Silph 6F fabricator NPC**: the first page says "take it" but gives nothing; the Ultra
-  Balls are the item ball beside it.
-- **Long boxes**: some Route 22, Lance and Elite Four boxes run past four lines.
-- **Map 77**: one Oak line ("...I think that one's been ready...") shows in Blue's bubble.
+- **Long boxes**: 172 were split. 20 still run to four rows (listed as known-open by the
+  `boxlen` check in validate_paths), and a few Mansion and Fuchsia boxes break mid-sentence.
+- **Lance** says "My Normals are not simply strong" and then "My dragons gave everything."
+- **Blaine's post-battle boxes** have no speech bubble.
+- **Silph 6F worker**: his second line repeats the item ball's text.
+- **Giovanni path, losing to Archer**: switch 1131 stays on.
 - **validate_paths** lists Maps 469 and 77 as unreachable. That is a false report: its
   model ignores the Silph Scope switch.
 
@@ -82,6 +98,6 @@ the Mac again. Empo needs iOS 17 or later; the game is about 2 GB.
 ## Before a release build
 
 - Decide the open wording items above.
-- Play one continuous run, or accept the scene-by-scene coverage.
+- Play the Giovanni-path cave-mouth scene on foot.
 - Build the package only after that (`--mobile` is the JoiPlay/Android package; Empo
   takes the plain `game_data/` folder without `.git` and `.originals`).
