@@ -1099,6 +1099,72 @@ if npg
   end
 end
 
+# ─── Check: Map 77 lab text is ported to the alternate starter labs ──────────
+#
+# Johto/Hoenn/Sinnoh/custom-starter players see labs 551/552/593/659 instead of
+# Map 77. A Map 77 text block whose original text has an exact whole-block twin
+# in one of those labs must have a text block at every twin (any JSON), unless
+# pallet_town_labs.json lists it in "_unported" (ambiguous: left to the owner).
+
+LAB_ALTS = [551, 552, 593, 659]
+lab_text = lambda do |list, i|
+  c = list[i]
+  next nil unless c && c.code == 101
+  t = [c.parameters[0].to_s]
+  j = i + 1
+  while list[j] && list[j].code == 401
+    t << list[j].parameters[0].to_s
+    j += 1
+  end
+  t
+end
+lab_json = json_files.to_h { |f| [f, (JSON.parse(File.read(f, encoding: "UTF-8")) rescue {})] }
+covered = Hash.new { |h, k| h[k] = {} }
+open_ports = {}
+lab_json.each do |f, d|
+  (d["_unported"] || []).each { |u| open_ports[[u["from"], u["lab"].to_i]] = true }
+  LAB_ALTS.each do |lab|
+    ((d["maps"] || {})[lab.to_s] || {}).fetch("events", {}).each do |e, ev|
+      (ev["pages"] || {}).each do |p, pg|
+        (pg["dialogue_blocks"] || []).each { |b| covered[lab][[e.to_i, p.to_i, b["start_index"]]] = true if b["type"] == "text" }
+      end
+    end
+  end
+end
+m77 = orig_map(orig_dir, 77)
+lab_maps = LAB_ALTS.to_h { |l| [l, orig_map(orig_dir, l)] }
+lab_index = LAB_ALTS.to_h do |l|
+  idx = Hash.new { |h, k| h[k] = [] }
+  (lab_maps[l] ? lab_maps[l].events : {}).each do |e, ev|
+    ev.pages.each_with_index { |pg, p| pg.list.each_index { |i| t = lab_text.call(pg.list, i); idx[t] << [e, p, i] if t } }
+  end
+  [l, idx]
+end
+lab_json.each_value do |d|
+  ((d["maps"] || {})["77"] || {}).fetch("events", {}).each do |e, ev|
+    (ev["pages"] || {}).each do |p, pg|
+      (pg["dialogue_blocks"] || []).each do |b|
+        next unless b["type"] == "text" && m77
+        page = m77.events[e.to_i] && m77.events[e.to_i].pages[p.to_i]
+        t = page && lab_text.call(page.list, b["start_index"])
+        next unless t
+        src = "Map 77 E#{e} P#{p} @#{b["start_index"]}"
+        LAB_ALTS.each do |lab|
+          twins = lab_index[lab][t]
+          missing = twins.reject { |k| covered[lab][k] }
+          next if missing.empty? || open_ports[[src, lab]]
+          where = missing.map { |x| "E%d P%d @%d" % x }.join(', ')
+          if missing.size == twins.size
+            fail!("labs", "#{src}|#{lab}", "#{src}: original text has an exact twin in Map #{lab} (#{where}) with no ported block: #{t.join(' ')[0, 50]}")
+          else # ported to some twins; the other copies (flavour objects) still show vanilla text
+            warn!("labs: Map #{lab} #{where} still vanilla (\"#{t.join(' ')[0, 40]}\"); Map 77 has several mod texts for it")
+          end
+        end
+      end
+    end
+  end
+end
+
 # ─── Report ───────────────────────────────────────────────────────────────────
 
 puts "=== validate_paths: #{json_files.length} JSON files, #{ctx.block_count} blocks, #{ctx.edited_pages.length} pages, originals from #{orig_dir} ==="
