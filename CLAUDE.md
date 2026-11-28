@@ -115,7 +115,8 @@ The root cause: JoiPlay may load **`libmkxp30.so` (Ruby 3.0)**, not just `libmkx
 
 | Tool | Purpose |
 |------|---------|
-| `tools/inject_dialogue.rb` | Injects dialogue JSON into .rxdata map files |
+| `tools/inject_dialogue.rb` | Injects dialogue JSON into .rxdata map files; also set_condition, append_pages, new_events (see its header) |
+| `tools/test_inject_structure.rb` | Unit tests for the injector page-structure features |
 | `tools/extract_dialogue.rb` | Extracts all dialogue from .rxdata to JSON |
 | `tools/patch_scripts_for_joiplay.rb` | Patches Ruby 2.0+ syntax → Ruby 1.9 for JoiPlay |
 | `tools/validate_ruby18_compat.rb` | Validates patched scripts for Ruby 1.9 compatibility |
@@ -139,6 +140,9 @@ ruby tools/validate_ruby18_compat.rb game_data/Data/Scripts
 
 # JoiPlay patcher unit tests
 ruby tools/test_joiplay_patches.rb
+
+# Injector page-structure unit tests
+ruby tools/test_inject_structure.rb
 
 # Dialogue conflict check
 ruby tools/validate_conflicts.rb

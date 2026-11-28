@@ -110,7 +110,8 @@ the question never appeared.
 | 1156 | `SYNTH_CHAMPION_DEFEATED` | - | - | **retired**: base switches 425 (Champion beaten) and 12 (Hall of Fame) record it |
 | 1157 | `SYNTH_CAVE_ENTERED` | - | - | planned |
 | 1173 | `SYNTH_MASTERBALL_RECEIVED` | Champion, Map 328 E2 P5-P8 (Oak-path hand-over) | Map 328 E2 P5-P8 (guards the hand-over) | live |
-| 1160 | `SYNTH_FUCHSIA_RIVAL_SEEN` | Fuchsia rival, Map 472 | - | planned (see `docs/city_plans/08_fuchsia_city.md`) |
+| 1160 | `SYNTH_FUCHSIA_RIVAL_SEEN` | Fuchsia rival, end of Map 472 E76 P4 | condition of Map 472 E76 P5 (empty page that retires the scene) | live |
+| 1174 | `SYNTH_FUCHSIA_RIVAL_ARMED` | Fuchsia Pokemon Center door, Map 472 E18 P0, when 1130 is ON; cleared at the end of E76 P4 | condition of Map 472 E76 P4 (the Encounter 9 scene) | live |
 
 ---
 
@@ -158,5 +159,5 @@ SYNTH_MEWTWO_KNOWN (1153)
 
 ## Free Range
 
-Switches 1126–1129, 1158–1159 and 1174–1201, and variables 334–339 and 349 up, are free.
+Switches 1126–1129, 1158–1159 and 1175–1201, and variables 334–339 and 349 up, are free.
 Allocate here first, then use.

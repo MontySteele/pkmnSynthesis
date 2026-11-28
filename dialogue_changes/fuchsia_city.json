@@ -56,6 +56,26 @@
             }
           }
         },
+        "18": {
+          "name": "Pokemon Center door",
+          "pages": {
+            "0": {
+              "dialogue_blocks": [
+                {
+                  "start_index": 33,
+                  "type": "insert_commands",
+                  "_note": "Arm the Fuchsia rival scene (Map 472 E76 page 4) once the fork is done; it plays when the player walks back out.",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1130, 0]},
+                    {"code": 121, "indent": 1, "parameters": [1174, 1174, 0]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
+                  ]
+                }
+              ]
+            }
+          }
+        },
         "29": {
           "name": "EV029 (Dodrio Exhibit)",
           "pages": {
@@ -106,105 +126,107 @@
         "76": {
           "name": "Gary (Rival Encounter -- Event 76)",
           "_implementation_notes": [
-            "This event fires when switch1_id 8 and switch2_id 584 are ON.",
-            "For Synthesis: additionally gate on SYNTH_FORK_CHOSEN (1130) ON",
-            "and SYNTH_FUCHSIA_RIVAL_SEEN (1160) OFF.",
-            "Dialogue is path-variant. Battle and Johto starter gift preserved.",
-            "Canonical dialogue from docs/blue_dialogue_track.md Encounter 9."
+            "Vanilla P0 never runs in 6.x: P3 needs only switch 825, which is always ON. So the scene is an appended copy of P0 (page 4, highest), gated on SYNTH_FUCHSIA_RIVAL_ARMED (1174).",
+            "1174 is set by the Pokemon Center door (E18 P0) once the fork is done (1130 ON), so the scene plays as the player walks out of the Pokemon Center, as vanilla's did (vanilla armed it with 584 after the Soul Badge).",
+            "Page 5 (copy of the empty P1, on 1160) retires the event after one showing: 1160 is set at the end of page 4.",
+            "Path branch in-page on 1131. Text: docs/blue_dialogue_track.md Encounter 9. Battle, CE52 rival-starter evolution and the Johto starter gift are vanilla.",
+            "Indices in dialogue_blocks are those of vanilla P0, which page 4 is copied from."
           ],
-          "pages": {
-            "0": {
+          "append_pages": [
+            {
+              "copy_from": 0,
               "conditions": {
-                "switch1_id": 8,
-                "switch2_id": 584
+                "switch1_id": 1174,
+                "switch2_id": null
               },
-              "_synth_conditions": {
-                "require_on": [
-                  1130
-                ],
-                "require_off": [
-                  1160
-                ]
-              },
+              "_comment": "Page 4: the Encounter 9 scene.",
               "dialogue_blocks": [
                 {
-                  "_variant": "GIOVANNI_PATH",
-                  "_condition": "Switch 1131 ON",
-                  "start_index": 11,
-                  "type": "text",
-                  "lines": [
-                    "\\PN. We need to talk."
+                  "start_index": 10,
+                  "end_index": 11,
+                  "type": "replace_commands",
+                  "_note": "Opening box per path (Encounter 9, docs/blue_dialogue_track.md).",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\PN. We need to talk."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\PN. I've been thinking. About"]},
+                    {"code": 401, "indent": 1, "parameters": ["Saffron. About what Oak told"]},
+                    {"code": 401, "indent": 1, "parameters": ["us."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
                   ]
                 },
                 {
-                  "_variant": "GIOVANNI_PATH",
-                  "start_index": 15,
-                  "type": "text",
-                  "lines": [
-                    "After I beat Giovanni... he",
-                    "didn't leave quietly. He sat",
-                    "there. In the wreckage.",
-                    "Still arguing. Still certain."
-                  ]
-                },
-                {
-                  "_variant": "OAK_PATH",
-                  "start_index": 17,
-                  "type": "text",
-                  "lines": [
-                    "Mewtwo, and you know what?",
-                    "They weren't wrong to be."
-                  ]
-                },
-                {
-                  "_variant": "GIOVANNI_PATH",
-                  "start_index": 18,
-                  "type": "text",
-                  "lines": [
-                    "He couldn't stop, \\PN. Even",
-                    "at the end, he was convinced",
-                    "he was the only person who",
-                    "saw the world clearly."
-                  ]
-                },
-                {
-                  "_variant": "GIOVANNI_PATH",
-                  "start_index": 19,
-                  "type": "text",
-                  "lines": [
-                    "And then you walked toward me",
-                    "holding that Ball. And you had",
-                    "the exact same look on",
-                    "your face."
-                  ]
-                },
-                {
-                  "_variant": "GIOVANNI_PATH",
-                  "start_index": 20,
-                  "type": "text",
-                  "lines": [
-                    "I need you to tell me that's",
-                    "not the same thing. I need you",
-                    "to tell me you're not him."
-                  ]
-                },
-                {
-                  "_variant": "GIOVANNI_PATH",
-                  "start_index": 21,
-                  "type": "text",
-                  "lines": [
-                    "..."
-                  ]
-                },
-                {
-                  "_variant": "GIOVANNI_PATH",
-                  "_pre_battle_closer": true,
-                  "start_index": 22,
-                  "type": "text",
-                  "lines": [
-                    "I'm going to the Plateau.",
-                    "I need to be strong enough.",
-                    "Just in case."
+                  "start_index": 14,
+                  "end_index": 21,
+                  "type": "replace_commands",
+                  "_note": "Rest of Encounter 9 per path, replacing the vanilla Soul Badge / Safari Zone lines.",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["After I beat Giovanni... he"]},
+                    {"code": 401, "indent": 1, "parameters": ["didn't leave quietly. He sat"]},
+                    {"code": 401, "indent": 1, "parameters": ["there. In the wreckage. Still"]},
+                    {"code": 401, "indent": 1, "parameters": ["arguing. Still certain."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["He couldn't stop, \\PN. Even at"]},
+                    {"code": 401, "indent": 1, "parameters": ["the end, he was convinced he"]},
+                    {"code": 401, "indent": 1, "parameters": ["was the only person who saw"]},
+                    {"code": 401, "indent": 1, "parameters": ["the world clearly."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["And then you walked toward me"]},
+                    {"code": 401, "indent": 1, "parameters": ["holding that Ball. And you had"]},
+                    {"code": 401, "indent": 1, "parameters": ["the exact same look on your"]},
+                    {"code": 401, "indent": 1, "parameters": ["face."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I need you to tell me that's"]},
+                    {"code": 401, "indent": 1, "parameters": ["not the same thing. I need you"]},
+                    {"code": 401, "indent": 1, "parameters": ["to tell me you're not him."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["..."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I'm going to the Plateau. I"]},
+                    {"code": 401, "indent": 1, "parameters": ["need to be strong enough. Just"]},
+                    {"code": 401, "indent": 1, "parameters": ["in case."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Fifteen years. He had fifteen"]},
+                    {"code": 401, "indent": 1, "parameters": ["years and his plan was hope."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Every Rocket grunt in that"]},
+                    {"code": 401, "indent": 1, "parameters": ["building was terrified of"]},
+                    {"code": 401, "indent": 1, "parameters": ["Mewtwo, and you know what?"]},
+                    {"code": 401, "indent": 1, "parameters": ["They weren't wrong to be."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["The only people who weren't"]},
+                    {"code": 401, "indent": 1, "parameters": ["scared were the people"]},
+                    {"code": 401, "indent": 1, "parameters": ["pretending it didn't exist."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I have the Ball. I know that"]},
+                    {"code": 401, "indent": 1, "parameters": ["bothers you."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["But I didn't take it to be"]},
+                    {"code": 401, "indent": 1, "parameters": ["powerful -- I took it because"]},
+                    {"code": 401, "indent": 1, "parameters": ["everyone who had it before me"]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["either hid it or tried to"]},
+                    {"code": 401, "indent": 1, "parameters": ["steal it."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I want to be the person who"]},
+                    {"code": 401, "indent": 1, "parameters": ["actually decides. Openly."]},
+                    {"code": 401, "indent": 1, "parameters": ["Honestly. Not behind closed"]},
+                    {"code": 401, "indent": 1, "parameters": ["doors."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id,true)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I'm heading for the Plateau,"]},
+                    {"code": 401, "indent": 1, "parameters": ["\\PN. I'm going to earn the"]},
+                    {"code": 401, "indent": 1, "parameters": ["right to make this call."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
                   ]
                 },
                 {
@@ -244,25 +266,37 @@
                   "cancel_type": 0
                 },
                 {
-                  "_comment": "Set SYNTH_FUCHSIA_RIVAL_SEEN (1160) ON here.",
                   "start_index": 88,
                   "type": "text",
                   "lines": [
                     "Take care of yourself, \\PN.",
                     "I mean it."
                   ]
-                }
-              ],
-              "_branch_notes": [
+                },
                 {
-                  "at_index": 11,
-                  "note": "Branch on SYNTH_GIOVANNI_PATH (1131). If ON: Giovanni Path. If OFF: Oak Path."
+                  "start_index": 120,
+                  "type": "insert_commands",
+                  "_note": "Seen: 1160 ON retires the scene (appended page 5); 1174 is the arming switch.",
+                  "commands": [
+                    {"code": 121, "indent": 0, "parameters": [1160, 1160, 0]},
+                    {"code": 121, "indent": 0, "parameters": [1174, 1174, 1]}
+                  ]
                 }
               ]
+            },
+            {
+              "copy_from": 1,
+              "conditions": {
+                "switch1_id": 1160
+              },
+              "_comment": "Page 5: empty page after the scene (copy of vanilla P1)."
             }
-          }
-        },
-        "77": {
+          ]
+        }
+      },
+      "_unused_event_77": {
+        "_comment": "Not injected. E77 P0 needs self switch D of E77, which nothing sets, so it never runs; Encounter 9 is carried by E76 page 4. Kept for its heal-before-battle variant lines.",
+        "event": {
           "name": "Gary (Rival Encounter -- Event 77, alternate position)",
           "_implementation_notes": [
             "Mirrors Event 76 with different position. Same Synthesis gates.",
@@ -525,275 +559,41 @@
                   "type": "insert_commands",
                   "_comment": "Koga asks about survival philosophy. Sets Var 346 (SYNTH_KOGA_CHOICE) and Switches 1167-1169.",
                   "commands": [
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "A piece of advice. Everyone in"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "Kanto has an opinion."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "Opinions don't stop a fused"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "Beedrill on Route 15."
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "Do you understand that?"
-                      ]
-                    },
-                    {
-                      "code": 102,
-                      "indent": 1,
-                      "parameters": [
-                        [
-                          "Yes. Strength is what matters.",
-                          "No. Principles matter more.",
-                          "It's not that simple."
-                        ],
-                        0
-                      ]
-                    },
-                    {
-                      "code": 402,
-                      "indent": 1,
-                      "parameters": [
-                        0,
-                        "Yes. Strength is what matters."
-                      ]
-                    },
-                    {
-                      "code": 122,
-                      "indent": 2,
-                      "parameters": [
-                        346,
-                        346,
-                        0,
-                        0,
-                        1
-                      ]
-                    },
-                    {
-                      "code": 121,
-                      "indent": 2,
-                      "parameters": [
-                        1167,
-                        1167,
-                        0
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "Good. Then you'll survive."
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "Watch what people do, not"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "what they say. That's the"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "only credential I recognize."
-                      ]
-                    },
-                    {
-                      "code": 402,
-                      "indent": 1,
-                      "parameters": [
-                        1,
-                        "No. Principles matter more."
-                      ]
-                    },
-                    {
-                      "code": 122,
-                      "indent": 2,
-                      "parameters": [
-                        346,
-                        346,
-                        0,
-                        0,
-                        2
-                      ]
-                    },
-                    {
-                      "code": 121,
-                      "indent": 2,
-                      "parameters": [
-                        1168,
-                        1168,
-                        0
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "Principles. I've buried"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "trainers with principles."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "Ren had principles. Wouldn't"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "use Antidotes on his team."
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "Said it was unnatural. Found"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "him on Route 15."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "Keep your principles. But"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "stay alive to hold them."
-                      ]
-                    },
-                    {
-                      "code": 402,
-                      "indent": 1,
-                      "parameters": [
-                        2,
-                        "It's not that simple."
-                      ]
-                    },
-                    {
-                      "code": 122,
-                      "indent": 2,
-                      "parameters": [
-                        346,
-                        346,
-                        0,
-                        0,
-                        3
-                      ]
-                    },
-                    {
-                      "code": 121,
-                      "indent": 2,
-                      "parameters": [
-                        1169,
-                        1169,
-                        0
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "Simple. No, it never is."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "But when a fused Beedrill is"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "tearing through your team,"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "complexity won't save you."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "Decide fast. Act faster."
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "That's the only advice I"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "have."
-                      ]
-                    },
-                    {
-                      "code": 404,
-                      "indent": 1,
-                      "parameters": []
-                    }
+                    {"code": 101, "indent": 1, "parameters": ["A piece of advice. Everyone in"]},
+                    {"code": 401, "indent": 1, "parameters": ["Kanto has an opinion."]},
+                    {"code": 101, "indent": 1, "parameters": ["Opinions don't stop a fused"]},
+                    {"code": 401, "indent": 1, "parameters": ["Beedrill on Route 15."]},
+                    {"code": 401, "indent": 1, "parameters": ["Do you understand that?"]},
+                    {"code": 102, "indent": 1, "parameters": [["Yes. Strength is what matters.", "No. Principles matter more.", "It's not that simple."], 0]},
+                    {"code": 402, "indent": 1, "parameters": [0, "Yes. Strength is what matters."]},
+                    {"code": 122, "indent": 2, "parameters": [346, 346, 0, 0, 1]},
+                    {"code": 121, "indent": 2, "parameters": [1167, 1167, 0]},
+                    {"code": 101, "indent": 2, "parameters": ["Good. Then you'll survive."]},
+                    {"code": 401, "indent": 2, "parameters": ["Watch what people do, not"]},
+                    {"code": 401, "indent": 2, "parameters": ["what they say. That's the"]},
+                    {"code": 401, "indent": 2, "parameters": ["only credential I recognize."]},
+                    {"code": 402, "indent": 1, "parameters": [1, "No. Principles matter more."]},
+                    {"code": 122, "indent": 2, "parameters": [346, 346, 0, 0, 2]},
+                    {"code": 121, "indent": 2, "parameters": [1168, 1168, 0]},
+                    {"code": 101, "indent": 2, "parameters": ["Principles. I've buried"]},
+                    {"code": 401, "indent": 2, "parameters": ["trainers with principles."]},
+                    {"code": 101, "indent": 2, "parameters": ["Ren had principles. Wouldn't"]},
+                    {"code": 401, "indent": 2, "parameters": ["use Antidotes on his team."]},
+                    {"code": 401, "indent": 2, "parameters": ["Said it was unnatural. Found"]},
+                    {"code": 401, "indent": 2, "parameters": ["him on Route 15."]},
+                    {"code": 101, "indent": 2, "parameters": ["Keep your principles. But"]},
+                    {"code": 401, "indent": 2, "parameters": ["stay alive to hold them."]},
+                    {"code": 402, "indent": 1, "parameters": [2, "It's not that simple."]},
+                    {"code": 122, "indent": 2, "parameters": [346, 346, 0, 0, 3]},
+                    {"code": 121, "indent": 2, "parameters": [1169, 1169, 0]},
+                    {"code": 101, "indent": 2, "parameters": ["Simple. No, it never is."]},
+                    {"code": 101, "indent": 2, "parameters": ["But when a fused Beedrill is"]},
+                    {"code": 401, "indent": 2, "parameters": ["tearing through your team,"]},
+                    {"code": 401, "indent": 2, "parameters": ["complexity won't save you."]},
+                    {"code": 101, "indent": 2, "parameters": ["Decide fast. Act faster."]},
+                    {"code": 401, "indent": 2, "parameters": ["That's the only advice I"]},
+                    {"code": 401, "indent": 2, "parameters": ["have."]},
+                    {"code": 404, "indent": 1, "parameters": []}
                   ]
                 },
                 {

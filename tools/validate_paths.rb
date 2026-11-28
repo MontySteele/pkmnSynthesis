@@ -176,6 +176,13 @@ class TrackCtx < InjectContext
 
   def log(msg); end
 
+  # Copied pages keep their source page's original indices for the landing checks.
+  def page_added(loc, page, source)
+    return unless source
+    _, m, e, p = loc
+    page.list.each_with_index { |cmd, i| @orig_index[cmd] = [m, e, p, i] }
+  end
+
   def before_page(loc, list, blocks)
     file, m, e, p = loc
     key = [m, e, p]
@@ -250,6 +257,17 @@ INJ = ctx.maps
 $orig_cache = {}
 def orig_map(dir, id)
   $orig_cache[id] ||= load_marshal(File.join(dir, "Map%03d.rxdata" % id))
+end
+
+# The vanilla page an edited page started from: itself, the page an appended
+# page was copied from, or an empty page for one built from scratch.
+EMPTY_PAGE = Struct.new(:list).new([])
+def orig_page(dir, ctx, m, e, p)
+  if ctx.page_sources.key?([m, e, p])
+    src = ctx.page_sources[[m, e, p]]
+    return src ? orig_map(dir, m).events[src[0]].pages[src[1]] : EMPTY_PAGE
+  end
+  orig_map(dir, m).events[e].pages[p]
 end
 
 # ─── Helpers over command lists ──────────────────────────────────────────────
@@ -465,7 +483,7 @@ page_of = lambda { |maps, m, e, p| (mm = maps.call(m)) && mm.events[e] && mm.eve
 ctx.edited_pages.each do |m, e, p|
   next if m == :ce
   pg = INJ[m].events[e].pages[p]
-  opg = orig_map(orig_dir, m).events[e].pages[p]
+  opg = orig_page(orig_dir, ctx, m, e, p)
   key = "#{m},#{e},#{p}"
   where = "Map%03d E%d P%d (%s)" % [m, e, p, ctx.page_files[[m, e, p]].join(", ")]
   orig_probs = shape_problems(opg.list).map { |x| x.sub(/\Ac\d+: /, "") }
@@ -543,7 +561,7 @@ end
 ctx.edited_pages.each do |m, e, p|
   next if m == :ce
   pg = INJ[m].events[e].pages[p]
-  opg = orig_map(orig_dir, m).events[e].pages[p]
+  opg = orig_page(orig_dir, ctx, m, e, p)
   orig_texts = opg.list.select { |c| [101, 401, 102].include?(c.code) }.map { |c| c.parameters[0] }.flatten.map(&:to_s).to_set
   pg.list.each_with_index do |c, i|
     next unless [101, 401, 102].include?(c.code)

@@ -149,9 +149,9 @@ See Section 6 for full details. This is the primary new narrative content in the
 
 ### Rival Encounter — Blue (Encounter 9)
 
-This encounter is the emotional core of the Fuchsia section. It fires ONLY if `SYNTH_SILPH_COMPLETE` (Switch 1152) is ON. If the player reaches Fuchsia before completing Silph Co., the rival simply is not present on the map.
+This encounter is the emotional core of the Fuchsia section. It fires ONLY after the Silph fork (`SYNTH_FORK_CHOSEN`, switch 1130; 1152 is retired). If the player reaches Fuchsia before completing Silph Co., the rival simply is not present on the map.
 
-The encounter uses the existing rival event slots (Events 76/77 on Map 472). The battle and Johto starter gift are preserved mechanically. The pre-battle and post-battle dialogue are completely rewritten with two variants.
+**As built:** vanilla E76 P0 never runs in 6.x (its P3 needs only switch 825, which is always ON), and E77 P0 needs a self switch nothing sets. The scene is an appended copy of E76 P0 (page 4) gated on `SYNTH_FUCHSIA_RIVAL_ARMED` (1174). The Pokemon Center door (E18 P0) sets 1174 when 1130 is ON, so the scene plays as the player walks out of the Pokemon Center, where vanilla's played. Page 5 (empty, on 1160) retires it; 1160 is set at the end of page 4. E77 is not injected. Vanilla used the existing rival event slots (Events 76/77 on Map 472). The battle and Johto starter gift are preserved mechanically. The pre-battle and post-battle dialogue are completely rewritten with two variants.
 
 **Existing Blue dialogue track (from `/docs/blue_dialogue_track.md`, Encounter 9) is the canonical source.** The city plan defers to that document for final line-by-line dialogue. Summary of each variant:
 
@@ -259,8 +259,8 @@ These gameplay-critical elements must remain functional. Dialogue around them ca
 ### Conditional Logic Summary
 
 ```
-Rival Encounter (Map 472, Events 76/77):
-  IF SYNTH_SILPH_COMPLETE (1152) == ON
+Rival Encounter (Map 472, Event 76 page 4; armed by the Pokemon Center door, E18):
+  IF SYNTH_FORK_CHOSEN (1130) == ON
     AND SYNTH_FUCHSIA_RIVAL_SEEN (1160) == OFF
   THEN:
     IF SYNTH_GIOVANNI_PATH (1131) == ON
