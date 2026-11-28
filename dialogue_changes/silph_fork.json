@@ -191,8 +191,11 @@
                     {"code": 101, "indent": 1, "parameters": ["Admirable. Let me show you"]},
                     {"code": 401, "indent": 1, "parameters": ["what conviction looks like."]},
 
-                    {"code": 108, "indent": 1, "parameters": ["Player fights alone: Blue stops being the battle partner (he keeps following)."]},
+                    {"code": 108, "indent": 1, "parameters": ["Player fights alone: Blue leaves before the battle (follower removed, partner deregistered, 628 OFF), the calls vanilla 757 E10/E16 use when he leaves."]},
+                    {"code": 355, "indent": 1, "parameters": ["ev = $game_map.events[29]"]},
+                    {"code": 655, "indent": 1, "parameters": ["pbRemoveDependency(ev) if ev && pbGetDependency(\"Blue\")"]},
                     {"code": 355, "indent": 1, "parameters": ["pbDeregisterPartner"]},
+                    {"code": 121, "indent": 1, "parameters": [628, 628, 1]},
                     {"code": 355, "indent": 1, "parameters": ["$PokemonGlobal.nextBattleBGM=\"Rocket Boss Giovanni\""]},
                     {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(PBTrainers::ROCKETBOSS,\"Giovanni\",_I(\"...You fight like someone who believes.\"),false,4,false)"]},
 
@@ -218,7 +221,7 @@
 
                     {"code": 108, "indent": 2, "parameters": ["Battle lost - cleanup"]},
                     {"code": 355, "indent": 2, "parameters": ["ev = $game_map.events[29]"]},
-                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency(ev) if ev"]},
+                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency(ev) if ev && pbGetDependency(\"Blue\")"]},
                     {"code": 355, "indent": 2, "parameters": ["pbDeregisterPartner"]},
                     {"code": 121, "indent": 2, "parameters": [629, 629, 0]},
                     {"code": 121, "indent": 2, "parameters": [628, 628, 1]},
@@ -243,8 +246,11 @@
                     {"code": 401, "indent": 1, "parameters": ["escort our guest to the"]},
                     {"code": 401, "indent": 1, "parameters": ["prototype room."]},
 
-                    {"code": 108, "indent": 1, "parameters": ["Player fights alone: Blue stops being the battle partner (he keeps following)."]},
+                    {"code": 108, "indent": 1, "parameters": ["Player fights alone: Blue leaves before the battle (follower removed, partner deregistered, 628 OFF), the calls vanilla 757 E10/E16 use when he leaves."]},
+                    {"code": 355, "indent": 1, "parameters": ["ev = $game_map.events[29]"]},
+                    {"code": 655, "indent": 1, "parameters": ["pbRemoveDependency(ev) if ev && pbGetDependency(\"Blue\")"]},
                     {"code": 355, "indent": 1, "parameters": ["pbDeregisterPartner"]},
+                    {"code": 121, "indent": 1, "parameters": [628, 628, 1]},
                     {"code": 355, "indent": 1, "parameters": ["$PokemonGlobal.nextBattleBGM=\"Team Rocket Battle\""]},
                     {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(:ROCKETEXEC_Archer,\"Archer\",_I(\"You shouldn't have come here.\"),false,1,false)"]},
 
@@ -278,7 +284,7 @@
 
                     {"code": 108, "indent": 2, "parameters": ["Battle lost - cleanup"]},
                     {"code": 355, "indent": 2, "parameters": ["ev = $game_map.events[29]"]},
-                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency(ev) if ev"]},
+                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency(ev) if ev && pbGetDependency(\"Blue\")"]},
                     {"code": 355, "indent": 2, "parameters": ["pbDeregisterPartner"]},
                     {"code": 121, "indent": 2, "parameters": [629, 629, 0]},
                     {"code": 121, "indent": 2, "parameters": [628, 628, 1]},
@@ -305,6 +311,16 @@
             "0": {
               "conditions": { "switch1_id": 228 },
               "dialogue_blocks": [
+                {
+                  "_comment": "Vanilla c23-24 removes Blue's follower. E4 already removed it before the fork battle, so only remove it if it is still there.",
+                  "start_index": 23,
+                  "end_index": 24,
+                  "type": "replace_commands",
+                  "commands": [
+                    {"code": 355, "indent": 0, "parameters": ["ev = $game_map.events[29]"]},
+                    {"code": 655, "indent": 0, "parameters": ["pbRemoveDependency(ev) if ev && pbGetDependency(\"Blue\")"]}
+                  ]
+                },
                 {
                   "_comment": "Replace commands 4-20 (all dialogue) with path-dependent branch on Switch 1131",
                   "start_index": 4,

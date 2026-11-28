@@ -175,6 +175,16 @@ battle_calls.each do |cmd, idx|
   prior = cmds[0...idx].reverse.find { |c| c.code == 355 && c.parameters[0].to_s =~ /pbDeregisterPartner|pbRegisterPartner/ }
   errors << "Event 4 cmd#{idx}: fork battle is a double battle (doubleBattle=#{double}); the player fights alone" unless double == "false"
   errors << "Event 4 cmd#{idx}: no pbDeregisterPartner before the fork battle" unless prior && prior.parameters[0].to_s.include?("pbDeregisterPartner")
+  # Blue is not visibly following either: between the choice branch (402) and
+  # the battle, the follower is removed and 628 ("Blue following") turned OFF.
+  branch_start = cmds[0...idx].rindex { |c| c.code == 402 } || 0
+  lead = cmds[branch_start...idx]
+  unless lead.any? { |c| [355, 655].include?(c.code) && c.parameters[0].to_s.include?("pbRemoveDependency") }
+    errors << "Event 4 cmd#{idx}: Blue's follower is not removed before the fork battle"
+  end
+  unless lead.any? { |c| c.code == 121 && c.parameters[0] <= 628 && c.parameters[1] >= 628 && c.parameters[2] == 1 }
+    errors << "Event 4 cmd#{idx}: switch 628 (Blue following) not turned OFF before the fork battle"
+  end
   if script.include?("ROCKETBOSS") && script.include?("Giovanni")
     puts "      ^ Giovanni battle (Oak Path)"
   elsif script.include?("ROCKETEXEC_Archer") && script.include?("Archer")
@@ -211,6 +221,15 @@ dep_remove = cmds.count { |c| [355, 655].include?(c.code) && c.parameters[0].to_
 puts "  pbRemoveDependency calls: #{dep_remove}"
 if dep_remove < 2
   errors << "Event 4: Expected pbRemoveDependency in both battle-lost branches, found #{dep_remove}"
+end
+# The follower is removed before the battle, so every later removal must be
+# guarded on the follower still being there (E4 loss branches, E10 cleanup).
+[[4, cmds], [10, modified.events[10].pages[0].list]].each do |eid, list|
+  list.each_with_index do |c, i|
+    next unless [355, 655].include?(c.code) && c.parameters[0].to_s.include?("pbRemoveDependency")
+    next if c.parameters[0].to_s.include?("pbGetDependency")
+    errors << "Event #{eid} cmd#{i}: pbRemoveDependency is not guarded by pbGetDependency (the follower may already be gone)"
+  end
 end
 
 # Check Switch 1130 is set ON in both paths
