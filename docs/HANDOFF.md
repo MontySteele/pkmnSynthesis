@@ -52,17 +52,19 @@ bug, now fixed: Blaine's gym post-battle branch read the path switch inverted.
 
 Not played in that run:
 
-- Giovanni path: Oak's scene at the cave mouth before Mewtwo (Map 106 E16 page 1). The
-  run skipped past it; the earlier scene-by-scene pass did play it. Whether the player
-  must pass Oak on foot, or can walk around him, is untested.
-- Oak-path Blaine gym after the fix, and Oak's shortened first postgame talk (Common
-  Event 50): both checked in the injected data only.
+- Nothing: a follow-up run played the Giovanni cave-mouth scene on foot, the Oak-path
+  Blaine gym and Oak's two postgame talks. Oak at the cave mouth could be walked past;
+  the cave door now starts his scene until it has played (commit 64c5e20).
 
 Never played: a run from a new game to Fuji; the naming and outfit screens; the Johto,
 Hoenn, Sinnoh and Kalos labs; the Champion rematch post-battle pages.
 
 ## Known gaps
 
+- **The epilogue cannot be finished straight after the credits.** Cerulean Cave is only
+  reached by climbing a waterfall, and the base game allows Waterfall at 9 badges (the
+  first Johto badge) or with the Jetpack. Both epilogue paths send the player to the
+  cave with 8 badges. Open decision for the owner.
 - **Alternate starter labs show a mix** of mod and base-game lines. Oak's opening and
   his fusion speech have no counterpart there. The Kanto starter set gives the full intro.
 - **Long boxes**: 172 were split. 20 still run to four rows (listed as known-open by the
@@ -98,6 +100,6 @@ the Mac again. Empo needs iOS 17 or later; the game is about 2 GB.
 ## Before a release build
 
 - Decide the open wording items above.
-- Play the Giovanni-path cave-mouth scene on foot.
+- Decide how the player reaches Cerulean Cave for the epilogue (see Known gaps).
 - Build the package only after that (`--mobile` is the JoiPlay/Android package; Empo
   takes the plain `game_data/` folder without `.git` and `.originals`).
