@@ -76,7 +76,7 @@
 | `silph_floors_fill_part1.json` | 121, 212, 660, 661, 662 | Ready |
 | `silph_floors_fill_part2.json` | 663, 758, 665 | Ready |
 | `silph_floors_fill_part3.json` | 666, 667, 668 | Ready |
-| `silph_fork.json` | 807 | Ready |
+| `silph_fork.json` | 757 | Ready (moved from 807, which the player never reaches) |
 | `lance_fill.json` | 318 | Ready |
 | `pokemon_tower_fill.json` | 400, 401, 402, 403, 467, 468, 469 | Ready |
 | `elite_four_fill.json` | 303, 314, 315, 316, 317, 341 | Ready |
@@ -552,7 +552,7 @@
 | 666 | 8F | 24 | 79 | READY |
 | 667 | 9F | 28 | 72 | READY |
 | 668 | 10F | 22 | 34 | READY |
-| 807 | 11F (alt/event) | 8 | 63 | READY |
+| 807 | 11F (alt/event) | 8 | 63 | DEAD TWIN: left vanilla (sealed region, no transfer reaches E4/E8/E10) |
 | 658 | new (Silph 1F) | 0 | 0 | SKIP |
 | 131 | 9F --old-- | 26 | 134 | SKIP |
 | 305 | 11F.old | 27 | 140 | SKIP |

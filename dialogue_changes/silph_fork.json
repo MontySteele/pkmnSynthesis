@@ -1,6 +1,6 @@
 {
   "_implementation_notes": [
-    "SILPH CO. 11F (MAP 807) -- THE FORK",
+    "SILPH CO. 11F (MAP 757) -- THE FORK",
     "",
     "This file implements the pivotal Synthesis choice on Silph Co 11F.",
     "The player decides whether to fight Giovanni (Oak Path) or chase",
@@ -41,7 +41,7 @@
     "Line length limit: ~42 characters per line."
   ],
   "maps": {
-    "807": {
+    "757": {
       "name": "11F",
       "events": {
         "8": {
@@ -108,13 +108,15 @@
                   ]
                 },
                 {
-                  "start_index": 29,
-                  "type": "text",
-                  "lines": [
-                    "Very well. But know this:",
-                    "three Master Balls will",
-                    "suffice for now. The League",
-                    "won't know what hit them."
+                  "start_index": 28,
+                  "type": "insert_commands",
+                  "_note": "Map 757 E8 has no Giovanni line after the chairman (Map 807 had one at c28-31). Inserted before the c28 move route, where 807 placed it.",
+                  "commands": [
+                    {"code": 355, "indent": 0, "parameters": ["pbCallBub(2,1,true) #GIOVANNI"]},
+                    {"code": 101, "indent": 0, "parameters": ["Very well. But know this:"]},
+                    {"code": 401, "indent": 0, "parameters": ["three Master Balls will"]},
+                    {"code": 401, "indent": 0, "parameters": ["suffice for now. The League"]},
+                    {"code": 401, "indent": 0, "parameters": ["won't know what hit them."]}
                   ]
                 }
               ]
