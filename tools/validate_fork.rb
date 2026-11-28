@@ -19,7 +19,13 @@ game_dir = ARGV[0] || abort("Usage: ruby tools/validate_fork.rb <game_root_dir>"
 data_dir = File.join(game_dir, "Data")
 map_path = File.join(data_dir, "Map807.rxdata")
 
+# Injection is not idempotent, so always validate against the pristine map.
+# game_data/Data is usually already injected; the build keeps originals here.
+pristine_path = File.join(game_dir, ".originals", "Map807.rxdata")
+map_path = pristine_path if File.exist?(pristine_path)
+
 abort("Map807.rxdata not found") unless File.exist?(map_path)
+puts "Validating against: #{map_path}"
 
 # Load original map
 original = Marshal.load(File.binread(map_path))
@@ -35,9 +41,10 @@ abort("silph_fork.json not found") unless File.exist?(fork_json)
 # Run injection
 inject_tool = File.join(File.dirname(__FILE__), "inject_dialogue.rb")
 require 'open3'
-result, _err, _st = Open3.capture3("ruby", inject_tool, tmp_dir, fork_json)
+result, inject_err, _st = Open3.capture3("ruby", inject_tool, tmp_dir, fork_json)
 puts "=== Injection Output ==="
 puts result
+puts inject_err
 puts
 
 # Load modified map
@@ -227,6 +234,63 @@ end
 switch_630 = cmds8.any? { |c| c.code == 121 && c.parameters[0] == 630 }
 puts "  Sets Switch 630: #{switch_630}"
 warnings << "Event 8: Missing Switch 630 set" unless switch_630
+
+# === VALIDATE SCRIPT REFERENCES RESOLVE AT RUNTIME ===
+# These are the checks that would have caught the original fork bug: the
+# Giovanni Path branch referenced a PBTrainers constant that does not exist,
+# so choosing it raised NameError in-game and only the Oak Path was playable.
+puts "\n=== Validating Script References ==="
+pbtrainers_path = File.join(data_dir, "Scripts", "049_Compatibility", "PBTrainers.rb")
+known_consts = File.exist?(pbtrainers_path) ? File.read(pbtrainers_path).scan(/^\s*([A-Z]\w*)\s*=/).flatten : nil
+
+module GameData
+  class TrainerType; end unless const_defined?(:TrainerType, false)
+  class Trainer; end unless const_defined?(:Trainer, false)
+  class Species; end unless const_defined?(:Species, false)
+end
+load_dat = lambda do |name|
+  path = File.join(data_dir, name)
+  File.exist?(path) ? (Marshal.load(File.binread(path)) rescue nil) : nil
+end
+trainer_types = load_dat.call("trainer_types.dat")
+trainers = load_dat.call("trainers.dat")
+
+[["Event 4", cmds], ["Event 10", cmds10]].each do |name, cmdlist|
+  cmdlist.each_with_index do |cmd, i|
+    script = if [355, 655].include?(cmd.code)
+               cmd.parameters[0].to_s
+             elsif cmd.code == 111 && cmd.parameters[0] == 12
+               cmd.parameters[1].to_s
+             end
+    if script
+      script.scan(/PBTrainers::(\w+)/).flatten.each do |const|
+        if known_consts && !known_consts.include?(const)
+          errors << "#{name} cmd#{i}: PBTrainers::#{const} is not defined (NameError at runtime)"
+        end
+      end
+      if script =~ /pbTrainerBattle\((:\w+|PBTrainers::\w+)\s*,\s*"([^"]+)"(?:\s*,[^,]*,[^,]*,\s*(\d+))?/
+        type_ref, tr_name, version = $1, $2, ($3 || 0).to_i
+        if type_ref.start_with?(":")
+          type_sym = type_ref[1..].to_sym
+          if trainer_types && !trainer_types.key?(type_sym)
+            errors << "#{name} cmd#{i}: trainer type #{type_ref} not in trainer_types.dat"
+          elsif trainers && !trainers.key?([type_sym, tr_name, version])
+            warnings << "#{name} cmd#{i}: trainer [#{type_ref}, #{tr_name}, #{version}] not in trainers.dat (run tools/add_trainer.rb first?)"
+          else
+            puts "  #{name} cmd#{i}: #{type_ref} \"#{tr_name}\" v#{version} resolves"
+          end
+        end
+      end
+    end
+
+    # A switch conditional needs [0, switch_id, 0=ON|1=OFF]. If the third
+    # parameter is missing the interpreter treats it as "is OFF", silently
+    # inverting the branch.
+    if cmd.code == 111 && cmd.parameters[0] == 0 && ![0, 1].include?(cmd.parameters[2])
+      errors << "#{name} cmd#{i}: switch conditional #{cmd.parameters.inspect} is missing its ON/OFF parameter (branch will be inverted)"
+    end
+  end
+end
 
 # === VALIDATE INDENT NESTING ===
 puts "\n=== Validating Command Nesting ==="

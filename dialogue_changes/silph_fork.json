@@ -12,7 +12,9 @@
     "    - replace_commands 28-58: replaces entire battle sequence with",
     "      a branching version based on player choice",
     "    - Oak Path: ROCKETBOSS Giovanni battle (same trainer call)",
-    "    - Giovanni Path: ROCKETEXEC_M Archer battle (existing trainer)",
+    "    - Giovanni Path: :ROCKETEXEC_Archer v1 battle (added by tools/add_trainer.rb).",
+    "      Must be the SYMBOL form -- PBTrainers::ROCKETEXEC_Archer is not a defined",
+    "      constant and raises NameError when the branch runs.",
     "    - Sets Switch 1130 (SYNTH_FORK_CHOSEN) = ON after battle",
     "    - Oak Path: Switch 1131 stays OFF (default)",
     "    - Giovanni Path: Switch 1131 = ON",
@@ -240,7 +242,7 @@
                     {"code": 401, "indent": 1, "parameters": ["prototype room."]},
 
                     {"code": 355, "indent": 1, "parameters": ["$PokemonGlobal.nextBattleBGM=\"Rocket Boss Giovanni\""]},
-                    {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(PBTrainers::ROCKETEXEC_Archer,\"Archer\",_I(\"You shouldn't have come here.\"),true,1,false)"]},
+                    {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(:ROCKETEXEC_Archer,\"Archer\",_I(\"You shouldn't have come here.\"),true,1,false)"]},
 
                     {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
                     {"code": 101, "indent": 2, "parameters": ["Giovanni was right about"]},
@@ -293,7 +295,7 @@
                   "end_index": 20,
                   "type": "replace_commands",
                   "commands": [
-                    {"code": 111, "indent": 0, "parameters": [0, 1131]},
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
 
                     {"code": 108, "indent": 1, "parameters": ["=== GIOVANNI PATH (Switch 1131 ON) ==="]},
 

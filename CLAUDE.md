@@ -4,6 +4,33 @@
 
 Pokemon: Synthesis is a narrative overhaul mod for **Pokemon Infinite Fusion** (an RPG Maker XP fangame). It replaces dialogue across 300+ maps with an original story. The mod works by injecting modified dialogue into the original game's `.rxdata` files using custom Ruby tooling.
 
+## How Claude Works Here (orchestrator and subagents)
+
+Adapted from the GItS repo's rules (owner, 2026-11-27).
+
+- **The main session orchestrates.** It holds the plan, makes story and design
+  judgements, briefs subagents, and reads their reports. It does not pull large
+  files, map dumps or long logs into its own context: that work is delegated and
+  only the conclusion comes back.
+- **Model routing. Every brief names its `model`.**
+  - **Fable agents: never without the owner's explicit approval.** Ask first.
+  - **Opus subagents do the coding jobs:** tools, the injector, validators, the
+    play harness, event and switch wiring, builds, and anything that decides how
+    the game behaves.
+  - **Sonnet is preferred for well-scoped work:** doc sync, censuses and counts,
+    log reads, mechanical JSON edits with a stated rule, and playtest seats.
+  - **Haiku** only for single-value lookups or running one named script.
+- **Story writing is not delegated.** New dialogue, route design and tone calls
+  belong to the main session with the owner. Subagents wire text that exists.
+- **Briefs** state the goal, what done looks like, what is already ruled out,
+  which files to read, and the checks to run. A subagent has no other context.
+- **Reports** say what was run against what was only read, and state a failure
+  as plainly as a success. The main session verifies before relaying.
+- **Do not commit or push unless the owner asks.** Stage files by name.
+- **Playtest seats** play through `tools/harness/` on a disposable lane. A seat
+  never touches the owner's real saves in `%APPDATA%\infinitefusion`, and a
+  seat's run is evidence about the build, not a save of record.
+
 ## Repository Layout
 
 ```
