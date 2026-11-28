@@ -1,4 +1,14 @@
 {
+  "_implementation_notes": [
+    "CHAMPION (Map 328 E2). Every page branches on switch 1131 (Giovanni path ON).",
+    "Pages: 0 first fight, 1 rematch (sw12), 2/3 postgame (sw918), 4 hard mode (sw850, overrides 0-3),",
+    "5 first post-battle (sw425, autorun), 6 rematch post (sw425+sw12), 7/8 postgame post.",
+    "pbCallBub(2,@event_id) = the rival, pbCallBub(2,3) = Oak.",
+    "Oak path: the rival hands the player the Master Ball after the first loss, guarded by",
+    "switch 1173 (SYNTH_MASTERBALL_RECEIVED), which the Giovanni-path grant at Silph also sets.",
+    "The grant is silent ($PokemonBag.pbStoreItem + the Item get ME) because the two system",
+    "boxes that follow are the obtain message; pbReceiveItem would print a second one."
+  ],
   "maps": {
     "328": {
       "name": "Champion",
@@ -10,205 +20,266 @@
               "conditions": {},
               "dialogue_blocks": [
                 {
-                  "start_index": 4,
-                  "type": "text",
-                  "lines": [
-                    "\\PN. You made it."
-                  ]
-                },
-                {
-                  "start_index": 7,
-                  "type": "text",
-                  "lines": [
-                    "I've been thinking about what to say",
-                    "since Victory Road. Since Saffron.",
-                    "Since Pallet Town, honestly."
-                  ]
-                },
-                {
-                  "start_index": 11,
-                  "type": "text",
-                  "lines": [
-                    "I have the Master Ball. I have the",
-                    "Championship. And I have a plan."
-                  ]
-                },
-                {
-                  "start_index": 13,
-                  "type": "text",
-                  "lines": [
-                    "Reform the League. No more secrets.",
-                    "No more sealed caves and hidden gods.",
-                    "And deal with Mewtwo -- openly,",
-                    "honestly, with the authority to act."
+                  "start_index": 3,
+                  "end_index": 14,
+                  "type": "replace_commands",
+                  "_note": "Pre-battle: Giovanni path (1131 ON) / Oak path. Replaces the four vanilla boxes c3-c14. Giovanni text was on page 2 (postgame) by mistake.",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\PN."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I became Champion for one reason."]},
+                    {"code": 401, "indent": 1, "parameters": ["To be the last person standing"]},
+                    {"code": 401, "indent": 1, "parameters": ["between you and Cerulean Cave."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Not because I hate you. Because I"]},
+                    {"code": 401, "indent": 1, "parameters": ["love you, and I watched someone just"]},
+                    {"code": 401, "indent": 1, "parameters": ["like you destroy himself."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Does this feel like the right choice?"]},
+                    {"code": 401, "indent": 1, "parameters": ["Because it felt like the right choice"]},
+                    {"code": 401, "indent": 1, "parameters": ["to Giovanni, too. Every single time."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\PN. You made it."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I've been thinking about what to say"]},
+                    {"code": 401, "indent": 1, "parameters": ["since Victory Road. Since Saffron."]},
+                    {"code": 401, "indent": 1, "parameters": ["Since Pallet Town, honestly."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I have the Master Ball. I have the"]},
+                    {"code": 401, "indent": 1, "parameters": ["Championship. And I have a plan."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Reform the League. No more secrets."]},
+                    {"code": 401, "indent": 1, "parameters": ["No more sealed caves and hidden gods."]},
+                    {"code": 401, "indent": 1, "parameters": ["And deal with Mewtwo -- openly,"]},
+                    {"code": 401, "indent": 1, "parameters": ["honestly, with the authority to act."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
                   ]
                 }
               ]
             },
             "1": {
-              "conditions": {"switch1_id": 12},
+              "conditions": {
+                "switch1_id": 12
+              },
               "dialogue_blocks": [
                 {
-                  "start_index": 4,
-                  "type": "text",
-                  "lines": [
-                    "\\PN. You came back."
-                  ]
-                },
-                {
-                  "start_index": 7,
-                  "type": "text",
-                  "lines": [
-                    "I knew you would. The difference",
-                    "between me and Giovanni is that I'm",
-                    "asking you to stop me if I'm wrong."
-                  ]
-                },
-                {
-                  "start_index": 11,
-                  "type": "text",
-                  "lines": [
-                    "He never gave anyone that option."
-                  ]
-                },
-                {
-                  "start_index": 13,
-                  "type": "text",
-                  "lines": [
-                    "So if you still think I shouldn't",
-                    "have this -- come take it from me.",
-                    "That's how we'll know."
+                  "start_index": 3,
+                  "end_index": 14,
+                  "type": "replace_commands",
+                  "_note": "Pre-battle: Giovanni path (1131 ON) / Oak path. Replaces the four vanilla boxes c3-c14. Rematch. Oak branch implies the rival still holds the Ball (awaiting rewrite).",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\PN. Again."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You keep coming back. I don't know"]},
+                    {"code": 401, "indent": 1, "parameters": ["if that's courage or stubbornness."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["It doesn't matter. I'll fight you"]},
+                    {"code": 401, "indent": 1, "parameters": ["every time. As many times as it takes."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Because that's what you do for someone"]},
+                    {"code": 401, "indent": 1, "parameters": ["you love."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\PN. You came back."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I knew you would. The difference"]},
+                    {"code": 401, "indent": 1, "parameters": ["between me and Giovanni is that I'm"]},
+                    {"code": 401, "indent": 1, "parameters": ["asking you to stop me if I'm wrong."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["He never gave anyone that option."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["So if you still think I shouldn't"]},
+                    {"code": 401, "indent": 1, "parameters": ["have this -- come take it from me."]},
+                    {"code": 401, "indent": 1, "parameters": ["That's how we'll know."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
                   ]
                 }
               ]
             },
             "2": {
-              "conditions": {"switch1_id": 918},
+              "conditions": {
+                "switch1_id": 918
+              },
               "dialogue_blocks": [
                 {
-                  "start_index": 4,
-                  "type": "text",
-                  "lines": [
-                    "\\PN."
-                  ]
-                },
-                {
-                  "start_index": 7,
-                  "type": "text",
-                  "lines": [
-                    "I became Champion for one reason.",
-                    "To be the last person standing",
-                    "between you and Cerulean Cave."
-                  ]
-                },
-                {
-                  "start_index": 11,
-                  "type": "text",
-                  "lines": [
-                    "Not because I hate you. Because I",
-                    "love you, and I watched someone just",
-                    "like you destroy himself."
-                  ]
-                },
-                {
-                  "start_index": 13,
-                  "type": "text",
-                  "lines": [
-                    "Does this feel like the right choice?",
-                    "Because it felt like the right choice",
-                    "to Giovanni, too. Every single time."
+                  "start_index": 3,
+                  "end_index": 14,
+                  "type": "replace_commands",
+                  "_note": "Pre-battle: Giovanni path (1131 ON) / Oak path. Replaces the four vanilla boxes c3-c14. Postgame (sw918). Oak branch reuses the page 1 rematch text.",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\PN."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I became Champion for one reason."]},
+                    {"code": 401, "indent": 1, "parameters": ["To be the last person standing"]},
+                    {"code": 401, "indent": 1, "parameters": ["between you and Cerulean Cave."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Not because I hate you. Because I"]},
+                    {"code": 401, "indent": 1, "parameters": ["love you, and I watched someone just"]},
+                    {"code": 401, "indent": 1, "parameters": ["like you destroy himself."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Does this feel like the right choice?"]},
+                    {"code": 401, "indent": 1, "parameters": ["Because it felt like the right choice"]},
+                    {"code": 401, "indent": 1, "parameters": ["to Giovanni, too. Every single time."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\PN. You came back."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I knew you would. The difference"]},
+                    {"code": 401, "indent": 1, "parameters": ["between me and Giovanni is that I'm"]},
+                    {"code": 401, "indent": 1, "parameters": ["asking you to stop me if I'm wrong."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["He never gave anyone that option."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["So if you still think I shouldn't"]},
+                    {"code": 401, "indent": 1, "parameters": ["have this -- come take it from me."]},
+                    {"code": 401, "indent": 1, "parameters": ["That's how we'll know."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
                   ]
                 }
               ]
             },
             "3": {
-              "conditions": {"switch1_id": 918, "variable_id": 162, "variable_value": 12},
+              "conditions": {
+                "switch1_id": 918,
+                "variable_id": 162,
+                "variable_value": 12
+              },
               "dialogue_blocks": [
                 {
-                  "start_index": 4,
-                  "type": "text",
-                  "lines": [
-                    "\\PN. Again."
-                  ]
-                },
-                {
-                  "start_index": 7,
-                  "type": "text",
-                  "lines": [
-                    "You keep coming back. I don't know",
-                    "if that's courage or stubbornness."
-                  ]
-                },
-                {
-                  "start_index": 11,
-                  "type": "text",
-                  "lines": [
-                    "It doesn't matter. I'll fight you",
-                    "every time. As many times as it takes."
-                  ]
-                },
-                {
-                  "start_index": 13,
-                  "type": "text",
-                  "lines": [
-                    "Because that's what you do for someone",
-                    "you love."
+                  "start_index": 3,
+                  "end_index": 14,
+                  "type": "replace_commands",
+                  "_note": "Pre-battle: Giovanni path (1131 ON) / Oak path. Replaces the four vanilla boxes c3-c14. Late postgame. Oak branch reuses the page 1 rematch text.",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\PN. Again."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You keep coming back. I don't know"]},
+                    {"code": 401, "indent": 1, "parameters": ["if that's courage or stubbornness."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["It doesn't matter. I'll fight you"]},
+                    {"code": 401, "indent": 1, "parameters": ["every time. As many times as it takes."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Because that's what you do for someone"]},
+                    {"code": 401, "indent": 1, "parameters": ["you love."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\PN. You came back."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I knew you would. The difference"]},
+                    {"code": 401, "indent": 1, "parameters": ["between me and Giovanni is that I'm"]},
+                    {"code": 401, "indent": 1, "parameters": ["asking you to stop me if I'm wrong."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["He never gave anyone that option."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["So if you still think I shouldn't"]},
+                    {"code": 401, "indent": 1, "parameters": ["have this -- come take it from me."]},
+                    {"code": 401, "indent": 1, "parameters": ["That's how we'll know."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
                   ]
                 }
               ]
             },
             "4": {
-              "conditions": {"switch1_id": 850},
+              "conditions": {
+                "switch1_id": 850
+              },
               "dialogue_blocks": [
                 {
-                  "start_index": 7,
-                  "type": "text",
-                  "lines": [
-                    "\\PN. You're back."
-                  ]
-                },
-                {
-                  "start_index": 10,
-                  "type": "text",
-                  "lines": [
-                    "The plan hasn't changed. The League",
-                    "is different now -- more honest.",
-                    "Cerulean Cave is on the agenda."
-                  ]
-                },
-                {
-                  "start_index": 14,
-                  "type": "text",
-                  "lines": [
-                    "But you still want the Ball."
-                  ]
-                },
-                {
-                  "start_index": 16,
-                  "type": "text",
-                  "lines": [
-                    "Alright. Same terms. Come take it."
+                  "start_index": 6,
+                  "end_index": 17,
+                  "type": "replace_commands",
+                  "_note": "Hard mode overrides pages 0-3, so it carries both the first fight and rematches: path, then switch 12 (Hall of Fame done) = rematch.",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 111, "indent": 1, "parameters": [0, 12, 0]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["\\PN. Again."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["You keep coming back. I don't know"]},
+                    {"code": 401, "indent": 2, "parameters": ["if that's courage or stubbornness."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["It doesn't matter. I'll fight you"]},
+                    {"code": 401, "indent": 2, "parameters": ["every time. As many times as it takes."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["Because that's what you do for someone"]},
+                    {"code": 401, "indent": 2, "parameters": ["you love."]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 411, "indent": 1, "parameters": []},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["\\PN."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["I became Champion for one reason."]},
+                    {"code": 401, "indent": 2, "parameters": ["To be the last person standing"]},
+                    {"code": 401, "indent": 2, "parameters": ["between you and Cerulean Cave."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["Not because I hate you. Because I"]},
+                    {"code": 401, "indent": 2, "parameters": ["love you, and I watched someone just"]},
+                    {"code": 401, "indent": 2, "parameters": ["like you destroy himself."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["Does this feel like the right choice?"]},
+                    {"code": 401, "indent": 2, "parameters": ["Because it felt like the right choice"]},
+                    {"code": 401, "indent": 2, "parameters": ["to Giovanni, too. Every single time."]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 111, "indent": 1, "parameters": [0, 12, 0]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["\\PN. You're back."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["The plan hasn't changed. The League"]},
+                    {"code": 401, "indent": 2, "parameters": ["is different now -- more honest."]},
+                    {"code": 401, "indent": 2, "parameters": ["Cerulean Cave is on the agenda."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["But you still want the Ball."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["Alright. Same terms. Come take it."]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 411, "indent": 1, "parameters": []},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["\\PN. You made it."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["I've been thinking about what to say"]},
+                    {"code": 401, "indent": 2, "parameters": ["since Victory Road. Since Saffron."]},
+                    {"code": 401, "indent": 2, "parameters": ["Since Pallet Town, honestly."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["I have the Master Ball. I have the"]},
+                    {"code": 401, "indent": 2, "parameters": ["Championship. And I have a plan."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["Reform the League. No more secrets."]},
+                    {"code": 401, "indent": 2, "parameters": ["No more sealed caves and hidden gods."]},
+                    {"code": 401, "indent": 2, "parameters": ["And deal with Mewtwo -- openly,"]},
+                    {"code": 401, "indent": 2, "parameters": ["honestly, with the authority to act."]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
                   ]
                 }
               ]
             },
             "5": {
-              "conditions": {"switch1_id": 425},
+              "conditions": {
+                "switch1_id": 425
+              },
               "dialogue_blocks": [
-                {
-                  "start_index": 1,
-                  "type": "text",
-                  "lines": [
-                    "..."
-                  ]
-                },
-                {
-                  "start_index": 4,
-                  "type": "text",
-                  "lines": [
-                    "You win."
-                  ]
-                },
                 {
                   "start_index": 9,
                   "type": "text",
@@ -233,30 +304,6 @@
                   ]
                 },
                 {
-                  "start_index": 32,
-                  "type": "text",
-                  "lines": [
-                    "\\V[12]... I know what you were trying",
-                    "to do. And I understand why."
-                  ]
-                },
-                {
-                  "start_index": 35,
-                  "type": "text",
-                  "lines": [
-                    "You wanted to protect people. That's",
-                    "never wrong. But the way matters as",
-                    "much as the reason."
-                  ]
-                },
-                {
-                  "start_index": 38,
-                  "type": "text",
-                  "lines": [
-                    "Remember that. Both of you."
-                  ]
-                },
-                {
                   "start_index": 43,
                   "type": "text",
                   "lines": [
@@ -271,26 +318,99 @@
                   "lines": [
                     "\\PN. Come with me."
                   ]
+                },
+                {
+                  "start_index": 31,
+                  "end_index": 38,
+                  "type": "replace_commands",
+                  "_note": "Oak to the rival (and, Giovanni path, to the player). Path branch.",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\V[12]... you fought well. I'm proud"]},
+                    {"code": 401, "indent": 1, "parameters": ["of you. And I'm sorry."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\PN. You've done what no"]},
+                    {"code": 401, "indent": 1, "parameters": ["one else in Kanto could."]},
+                    {"code": 401, "indent": 1, "parameters": ["I won't pretend otherwise."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I have watched someone"]},
+                    {"code": 401, "indent": 1, "parameters": ["stand where you stand,"]},
+                    {"code": 401, "indent": 1, "parameters": ["holding what you hold."]},
+                    {"code": 401, "indent": 1, "parameters": ["I said nothing then."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I am saying something now."]},
+                    {"code": 401, "indent": 1, "parameters": ["Be careful with it."]},
+                    {"code": 401, "indent": 1, "parameters": ["Please."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\V[12]... I know what you were trying"]},
+                    {"code": 401, "indent": 1, "parameters": ["to do. And I understand why."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You wanted to protect people. That's"]},
+                    {"code": 401, "indent": 1, "parameters": ["never wrong. But the way matters as"]},
+                    {"code": 401, "indent": 1, "parameters": ["much as the reason."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Remember that. Both of you."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
+                  ]
+                },
+                {
+                  "start_index": 0,
+                  "end_index": 5,
+                  "type": "replace_commands",
+                  "_note": "The rival after losing. Oak path: hands over the Master Ball once (switch 1173).",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["..."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I couldn't stop you. I tried."]},
+                    {"code": 106, "indent": 1, "parameters": [40]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Promise me something. When you open"]},
+                    {"code": 401, "indent": 1, "parameters": ["that cave... if you catch yourself"]},
+                    {"code": 401, "indent": 1, "parameters": ["sounding like Giovanni --"]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Please stop. Even if it feels right."]},
+                    {"code": 401, "indent": 1, "parameters": ["Especially if it feels right."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["..."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You win."]},
+                    {"code": 111, "indent": 1, "parameters": [0, 1173, 1]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["Here. Those were the"]},
+                    {"code": 401, "indent": 2, "parameters": ["terms. You took it"]},
+                    {"code": 401, "indent": 2, "parameters": ["from me."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["So what are you going to"]},
+                    {"code": 401, "indent": 2, "parameters": ["do with it?"]},
+                    {"code": 355, "indent": 2, "parameters": ["pbMEPlay(\"Item get\")"]},
+                    {"code": 355, "indent": 2, "parameters": ["$PokemonBag.pbStoreItem(:MASTERBALL)"]},
+                    {"code": 101, "indent": 2, "parameters": ["\\PN obtained the"]},
+                    {"code": 401, "indent": 2, "parameters": ["Master Ball."]},
+                    {"code": 101, "indent": 2, "parameters": ["The only device capable"]},
+                    {"code": 401, "indent": 2, "parameters": ["of capturing a god."]},
+                    {"code": 121, "indent": 2, "parameters": [1173, 1173, 0]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
+                  ]
                 }
               ]
             },
             "6": {
-              "conditions": {"switch1_id": 425, "switch2_id": 12},
+              "conditions": {
+                "switch1_id": 425,
+                "switch2_id": 12
+              },
               "dialogue_blocks": [
-                {
-                  "start_index": 2,
-                  "type": "text",
-                  "lines": [
-                    "..."
-                  ]
-                },
-                {
-                  "start_index": 5,
-                  "type": "text",
-                  "lines": [
-                    "I couldn't stop you. I tried."
-                  ]
-                },
                 {
                   "start_index": 10,
                   "type": "text",
@@ -315,31 +435,6 @@
                   ]
                 },
                 {
-                  "start_index": 33,
-                  "type": "text",
-                  "lines": [
-                    "\\V[12]... you fought well. I'm proud",
-                    "of you. And I'm sorry."
-                  ]
-                },
-                {
-                  "start_index": 36,
-                  "type": "text",
-                  "lines": [
-                    "Promise me something. When you open",
-                    "that cave... if you catch yourself",
-                    "sounding like Giovanni --"
-                  ]
-                },
-                {
-                  "start_index": 39,
-                  "type": "text",
-                  "lines": [
-                    "Please stop. Even if it feels right.",
-                    "Especially if it feels right."
-                  ]
-                },
-                {
                   "start_index": 44,
                   "type": "text",
                   "lines": [
@@ -353,26 +448,83 @@
                   "lines": [
                     "\\PN. Come with me."
                   ]
+                },
+                {
+                  "start_index": 32,
+                  "end_index": 39,
+                  "type": "replace_commands",
+                  "_note": "Oak to the rival (and, Giovanni path, to the player). Path branch.",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\V[12]... you did your best. That's"]},
+                    {"code": 401, "indent": 1, "parameters": ["all anyone can ask."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Some battles can't be won by fighting."]},
+                    {"code": 401, "indent": 1, "parameters": ["Some people have to find their own way."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I still believe \\PN will. Eventually."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\V[12]... I know what you were trying"]},
+                    {"code": 401, "indent": 1, "parameters": ["to do. And I understand why."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You wanted to protect people. That's"]},
+                    {"code": 401, "indent": 1, "parameters": ["never wrong. But the way matters as"]},
+                    {"code": 401, "indent": 1, "parameters": ["much as the reason."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Remember that. Both of you."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
+                  ]
+                },
+                {
+                  "start_index": 1,
+                  "end_index": 6,
+                  "type": "replace_commands",
+                  "_note": "The rival after losing. Oak path: hands over the Master Ball once (switch 1173).",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["..."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I couldn't stop you. Again."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["..."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You win."]},
+                    {"code": 111, "indent": 1, "parameters": [0, 1173, 1]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["Here. Those were the"]},
+                    {"code": 401, "indent": 2, "parameters": ["terms. You took it"]},
+                    {"code": 401, "indent": 2, "parameters": ["from me."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["So what are you going to"]},
+                    {"code": 401, "indent": 2, "parameters": ["do with it?"]},
+                    {"code": 355, "indent": 2, "parameters": ["pbMEPlay(\"Item get\")"]},
+                    {"code": 355, "indent": 2, "parameters": ["$PokemonBag.pbStoreItem(:MASTERBALL)"]},
+                    {"code": 101, "indent": 2, "parameters": ["\\PN obtained the"]},
+                    {"code": 401, "indent": 2, "parameters": ["Master Ball."]},
+                    {"code": 101, "indent": 2, "parameters": ["The only device capable"]},
+                    {"code": 401, "indent": 2, "parameters": ["of capturing a god."]},
+                    {"code": 121, "indent": 2, "parameters": [1173, 1173, 0]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
+                  ]
                 }
               ]
             },
             "7": {
-              "conditions": {"switch1_id": 425, "switch2_id": 918},
+              "conditions": {
+                "switch1_id": 425,
+                "switch2_id": 918
+              },
               "dialogue_blocks": [
-                {
-                  "start_index": 2,
-                  "type": "text",
-                  "lines": [
-                    "..."
-                  ]
-                },
-                {
-                  "start_index": 5,
-                  "type": "text",
-                  "lines": [
-                    "I couldn't stop you. Again."
-                  ]
-                },
                 {
                   "start_index": 10,
                   "type": "text",
@@ -395,29 +547,6 @@
                   ]
                 },
                 {
-                  "start_index": 33,
-                  "type": "text",
-                  "lines": [
-                    "\\V[12]... you did your best. That's",
-                    "all anyone can ask."
-                  ]
-                },
-                {
-                  "start_index": 36,
-                  "type": "text",
-                  "lines": [
-                    "Some battles can't be won by fighting.",
-                    "Some people have to find their own way."
-                  ]
-                },
-                {
-                  "start_index": 39,
-                  "type": "text",
-                  "lines": [
-                    "I still believe \\PN will. Eventually."
-                  ]
-                },
-                {
                   "start_index": 44,
                   "type": "text",
                   "lines": [
@@ -431,26 +560,85 @@
                   "lines": [
                     "\\PN. Come with me."
                   ]
+                },
+                {
+                  "start_index": 32,
+                  "end_index": 39,
+                  "type": "replace_commands",
+                  "_note": "Oak to the rival (and, Giovanni path, to the player). Path branch.",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\V[12]... you did your best. That's"]},
+                    {"code": 401, "indent": 1, "parameters": ["all anyone can ask."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Some battles can't be won by fighting."]},
+                    {"code": 401, "indent": 1, "parameters": ["Some people have to find their own way."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I still believe \\PN will. Eventually."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\V[12]... I know what you were trying"]},
+                    {"code": 401, "indent": 1, "parameters": ["to do. And I understand why."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You wanted to protect people. That's"]},
+                    {"code": 401, "indent": 1, "parameters": ["never wrong. But the way matters as"]},
+                    {"code": 401, "indent": 1, "parameters": ["much as the reason."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Remember that. Both of you."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
+                  ]
+                },
+                {
+                  "start_index": 1,
+                  "end_index": 6,
+                  "type": "replace_commands",
+                  "_note": "The rival after losing. Oak path: hands over the Master Ball once (switch 1173).",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["..."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I couldn't stop you. Again."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["..."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You win."]},
+                    {"code": 111, "indent": 1, "parameters": [0, 1173, 1]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["Here. Those were the"]},
+                    {"code": 401, "indent": 2, "parameters": ["terms. You took it"]},
+                    {"code": 401, "indent": 2, "parameters": ["from me."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["So what are you going to"]},
+                    {"code": 401, "indent": 2, "parameters": ["do with it?"]},
+                    {"code": 355, "indent": 2, "parameters": ["pbMEPlay(\"Item get\")"]},
+                    {"code": 355, "indent": 2, "parameters": ["$PokemonBag.pbStoreItem(:MASTERBALL)"]},
+                    {"code": 101, "indent": 2, "parameters": ["\\PN obtained the"]},
+                    {"code": 401, "indent": 2, "parameters": ["Master Ball."]},
+                    {"code": 101, "indent": 2, "parameters": ["The only device capable"]},
+                    {"code": 401, "indent": 2, "parameters": ["of capturing a god."]},
+                    {"code": 121, "indent": 2, "parameters": [1173, 1173, 0]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
+                  ]
                 }
               ]
             },
             "8": {
-              "conditions": {"switch1_id": 425, "switch2_id": 918, "variable_id": 162, "variable_value": 12},
+              "conditions": {
+                "switch1_id": 425,
+                "switch2_id": 918,
+                "variable_id": 162,
+                "variable_value": 12
+              },
               "dialogue_blocks": [
-                {
-                  "start_index": 2,
-                  "type": "text",
-                  "lines": [
-                    "..."
-                  ]
-                },
-                {
-                  "start_index": 5,
-                  "type": "text",
-                  "lines": [
-                    "I couldn't stop you. I never could."
-                  ]
-                },
                 {
                   "start_index": 10,
                   "type": "text",
@@ -474,28 +662,6 @@
                   ]
                 },
                 {
-                  "start_index": 33,
-                  "type": "text",
-                  "lines": [
-                    "\\V[12]... thank you for trying."
-                  ]
-                },
-                {
-                  "start_index": 36,
-                  "type": "text",
-                  "lines": [
-                    "You fought for what you believed in.",
-                    "Nobody can fault you for that."
-                  ]
-                },
-                {
-                  "start_index": 39,
-                  "type": "text",
-                  "lines": [
-                    "Not even me."
-                  ]
-                },
-                {
                   "start_index": 44,
                   "type": "text",
                   "lines": [
@@ -508,6 +674,73 @@
                   "type": "text",
                   "lines": [
                     "\\PN. Come with me."
+                  ]
+                },
+                {
+                  "start_index": 32,
+                  "end_index": 39,
+                  "type": "replace_commands",
+                  "_note": "Oak to the rival (and, Giovanni path, to the player). Path branch.",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\V[12]... thank you for trying."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You fought for what you believed in."]},
+                    {"code": 401, "indent": 1, "parameters": ["Nobody can fault you for that."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Not even me."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\\V[12]... I know what you were trying"]},
+                    {"code": 401, "indent": 1, "parameters": ["to do. And I understand why."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You wanted to protect people. That's"]},
+                    {"code": 401, "indent": 1, "parameters": ["never wrong. But the way matters as"]},
+                    {"code": 401, "indent": 1, "parameters": ["much as the reason."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,3)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Remember that. Both of you."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
+                  ]
+                },
+                {
+                  "start_index": 1,
+                  "end_index": 6,
+                  "type": "replace_commands",
+                  "_note": "The rival after losing. Oak path: hands over the Master Ball once (switch 1173).",
+                  "commands": [
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["..."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I couldn't stop you. I never could."]},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["..."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You win."]},
+                    {"code": 111, "indent": 1, "parameters": [0, 1173, 1]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["Here. Those were the"]},
+                    {"code": 401, "indent": 2, "parameters": ["terms. You took it"]},
+                    {"code": 401, "indent": 2, "parameters": ["from me."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["So what are you going to"]},
+                    {"code": 401, "indent": 2, "parameters": ["do with it?"]},
+                    {"code": 355, "indent": 2, "parameters": ["pbMEPlay(\"Item get\")"]},
+                    {"code": 355, "indent": 2, "parameters": ["$PokemonBag.pbStoreItem(:MASTERBALL)"]},
+                    {"code": 101, "indent": 2, "parameters": ["\\PN obtained the"]},
+                    {"code": 401, "indent": 2, "parameters": ["Master Ball."]},
+                    {"code": 101, "indent": 2, "parameters": ["The only device capable"]},
+                    {"code": 401, "indent": 2, "parameters": ["of capturing a god."]},
+                    {"code": 121, "indent": 2, "parameters": [1173, 1173, 0]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []}
                   ]
                 }
               ]

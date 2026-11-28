@@ -59,9 +59,9 @@ The Mansion reads 1135–1138 before anything sets them, so today it always take
 | 1144 | `SYNTH_SURGE_AGREED` | Map 24 E2 P0 ("Yes, sir.") | - | set only |
 | 1145 | `SYNTH_SURGE_DISAGREED` | Map 24 E2 P0 ("No. I don't.") | - | set only |
 | 1146 | `SYNTH_SURGE_COMPLICATED` | Map 24 E2 P0 ("It's more complicated than that.") | - | set only |
-| 1147 | `SYNTH_VROAD_TRUST` | Route 22 rival, Map 171 E7 P0 | - | planned |
-| 1148 | `SYNTH_VROAD_CHALLENGE` | Map 171 E7 P0 | - | planned |
-| 1149 | `SYNTH_VROAD_MIRROR` | Map 171 E7 P0 | - | planned |
+| 1147 | `SYNTH_VROAD_TRUST` | Route 22 rival, Map 171 E7 P0 (option 1: "I trust you." / "Maybe you're right -- but I need to try.") | - | set only |
+| 1148 | `SYNTH_VROAD_CHALLENGE` | Map 171 E7 P0 (option 2: "I'll come take it." / "You can't stop me.") | - | set only |
+| 1149 | `SYNTH_VROAD_MIRROR` | Map 171 E7 P0 (option 3: "You sound like him." / "This is different and you know it.") | - | set only |
 
 The "Victory Road" conversation (Encounter 10 in `docs/blue_dialogue_track.md`) is carried
 by the Route 22 rival event, Map 171 E7, because the injector cannot add an event inside
@@ -109,6 +109,7 @@ the question never appeared.
 | 1155 | `SYNTH_MANSION_JOURNALS` | Map 187 E13 P0 | - | set only |
 | 1156 | `SYNTH_CHAMPION_DEFEATED` | - | - | **retired**: base switches 425 (Champion beaten) and 12 (Hall of Fame) record it |
 | 1157 | `SYNTH_CAVE_ENTERED` | - | - | planned |
+| 1173 | `SYNTH_MASTERBALL_RECEIVED` | Champion, Map 328 E2 P5-P8 (Oak-path hand-over) | Map 328 E2 P5-P8 (guards the hand-over) | live |
 | 1160 | `SYNTH_FUCHSIA_RIVAL_SEEN` | Fuchsia rival, Map 472 | - | planned (see `docs/city_plans/08_fuchsia_city.md`) |
 
 ---
@@ -121,7 +122,7 @@ the question never appeared.
 | 341 | `SYNTH_FUJI_CHOICE` | not built (1=ban, 2=free, 3=oversight, 4=unsure) | planned |
 | 342 | `SYNTH_MISTY_CHOICE` | Map 4 E3 P0 (1=reform, 2=caution, 3=undecided) | set only |
 | 343 | `SYNTH_SURGE_CHOICE` | Map 24 E2 P0 (1=agree, 2=disagree, 3=complicated) | set only |
-| 344 | `SYNTH_VROAD_CHOICE` | Map 171 E7 P0 (1-4, varies by path) | planned |
+| 344 | `SYNTH_VROAD_CHOICE` | Map 171 E7 P0 (the option number, 1-4, on either path) | set only |
 | 345 | `SYNTH_SABRINA_CHOICE` | Map 152 E92 P1 (1-3) | set only |
 | 346 | `SYNTH_KOGA_CHOICE` | Map 479 E1 P0 (1-3) | set only |
 | 347 | `SYNTH_BLAINE_CHOICE` | Map 221 E2 P0 (1-3) | set only |
@@ -157,5 +158,5 @@ SYNTH_MEWTWO_KNOWN (1153)
 
 ## Free Range
 
-Switches 1126–1129, 1158–1159 and 1173–1201, and variables 334–339 and 349 up, are free.
+Switches 1126–1129, 1158–1159 and 1174–1201, and variables 334–339 and 349 up, are free.
 Allocate here first, then use.

@@ -227,21 +227,21 @@
                       "code": 401,
                       "indent": 2,
                       "parameters": [
-                        "If they become Champion with"
+                        "If he becomes Champion with"
                       ]
                     },
                     {
                       "code": 401,
                       "indent": 2,
                       "parameters": [
-                        "that in their pocket..."
+                        "that in his pocket..."
                       ]
                     },
                     {
                       "code": 101,
                       "indent": 2,
                       "parameters": [
-                        "They'll control everything."
+                        "He'll control everything."
                       ]
                     },
                     {
@@ -255,7 +255,7 @@
                       "code": 401,
                       "indent": 2,
                       "parameters": [
-                        "Cave. Do you trust them that"
+                        "Cave. Do you trust him that"
                       ]
                     },
                     {
@@ -931,13 +931,14 @@
                   ]
                 },
                 {
-                  "start_index": 2,
-                  "type": "text",
-                  "lines": [
-                    "The Mew DNA sample has been",
-                    "successfully extracted and",
-                    "sequenced. Preliminary fusion",
-                    "trials with common species"
+                  "start_index": 3,
+                  "type": "insert_commands",
+                  "_note": "Journal has 2 vanilla text slots for 3 authored boxes; the rest are appended here (were fuzzy-matched onto one slot and lost).",
+                  "commands": [
+                    {"code": 101, "indent": 0, "parameters": ["The Mew DNA sample has been"]},
+                    {"code": 401, "indent": 0, "parameters": ["successfully extracted and"]},
+                    {"code": 401, "indent": 0, "parameters": ["sequenced. Preliminary fusion"]},
+                    {"code": 401, "indent": 0, "parameters": ["trials with common species"]}
                   ]
                 }
               ]
@@ -1061,694 +1062,263 @@
           "_comment": "MAJOR REWRITE. Path-variant with Fuji callbacks. Checks Sw 1130/1131/1153/1135-1138. Sets Sw 1155 ON. Preserves base trigger: Blaine moves to gym after dialogue.",
           "pages": {
             "0": {
-              "conditions": {
-              },
-              "_comment": "Page 0: Oak Path (Sw 1130 ON, 1131 OFF). In implementation, this page's condition should be switch1_id:1130. The 1131 OFF check is implicit (page 1 takes priority when 1131 is also ON).",
+              "conditions": {},
               "dialogue_blocks": [
                 {
-                  "start_index": 1,
-                  "type": "text",
-                  "lines": [
-                    "You made it down here. Most",
-                    "people turn back on the second",
-                    "floor."
-                  ]
-                },
-                {
-                  "start_index": 3,
-                  "type": "text",
-                  "lines": [
-                    "You've been reading the",
-                    "journals, haven't you? I can",
-                    "tell. You have that look."
-                  ]
-                },
-                {
-                  "start_index": 5,
-                  "type": "text",
-                  "lines": [
-                    "The one where the pieces are",
-                    "almost fitting together but",
-                    "the picture doesn't make",
-                    "sense yet."
-                  ]
-                },
-                {
-                  "start_index": 7,
-                  "type": "text",
-                  "lines": [
-                    "This is where we made it.",
-                    "Right here, in this room.",
-                    "Oak, myself, and a team of",
-                    "twelve. Fifteen years ago."
-                  ]
-                },
-                {
-                  "start_index": 9,
-                  "type": "text",
-                  "lines": [
-                    "The greatest scientific",
-                    "achievement in human history.",
-                    "And also the worst mistake",
-                    "anyone has ever made."
-                  ]
-                },
-                {
-                  "start_index": 11,
-                  "type": "text",
-                  "lines": [
-                    "Those held the early attempts.",
-                    "Most didn't survive. The one",
-                    "that did... well. You can see",
-                    "what it did to the room."
-                  ]
-                },
-                {
-                  "start_index": 13,
-                  "type": "insert_commands",
-                  "_comment": "MEWTWO_KNOWN check (Sw 1153), then Oak Path dialogue with Fuji callbacks.",
+                  "start_index": 0,
+                  "end_index": 14,
+                  "type": "replace_commands",
+                  "_note": "Whole basement talk, c0-c14 (vanilla bub+text pairs at 1,3,6,9,12,14 and the wait at 10). Opening, Mewtwo check (1153), path branch (1131 ON = Giovanni path, from docs/city_plans/09_cinnabar_island.md), Fuji callbacks (1135-1138), closing, sets 1155. c15+ (Blaine walks to the gym, sw273) kept.",
                   "commands": [
-                    {
-                      "code": 111,
-                      "indent": 1,
-                      "parameters": [
-                        0,
-                        1153,
-                        0
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "You already know its name,"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "don't you? Mewtwo. Good."
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "That saves us both some time."
-                      ]
-                    },
-                    {
-                      "code": 411,
-                      "indent": 1,
-                      "parameters": [
-
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "Its name is Mewtwo. We made"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "it from Mew's DNA. A new"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "species. The first and last"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "of its kind."
-                      ]
-                    },
-                    {
-                      "code": 121,
-                      "indent": 2,
-                      "parameters": [
-                        1153,
-                        1153,
-                        0
-                      ]
-                    },
-                    {
-                      "code": 412,
-                      "indent": 1,
-                      "parameters": [
-
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "So you're the one who fought"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "Giovanni at Silph Co. And"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "your rival -- they took the"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "Master Ball."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "Oak built a leash for a god"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "and called it a safety measure."
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "Your friend took that leash"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "and called it responsibility."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "Different words. Same"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "arrogance."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "I don't blame them. I blame"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "the impulse -- the one that"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "says the answer to something"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "you don't understand is a cage."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "I had that impulse once. I"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "helped build the cage. And"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "then the thing inside it woke"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "up and burned my hands off."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "I rebuilt them. Mostly. Oak"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "rebuilt his reputation. The"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "League rebuilt their story."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "Everyone rebuilt everything"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "except the thing that actually"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "mattered -- the relationship"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "with the creature we'd made."
-                      ]
-                    },
-                    {
-                      "code": 111,
-                      "indent": 1,
-                      "parameters": [
-                        0,
-                        1135,
-                        0
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "You told Fuji fusion should"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "be banned. I respect the"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "honesty. But you're standing"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "in the room where the most"
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "important fusion ever attempted"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "took place. The question was"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "never whether to do it. It was"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "whether to do it well."
-                      ]
-                    },
-                    {
-                      "code": 412,
-                      "indent": 1,
-                      "parameters": [
-
-                      ]
-                    },
-                    {
-                      "code": 111,
-                      "indent": 1,
-                      "parameters": [
-                        0,
-                        1136,
-                        0
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "You told Fuji fusion should"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "be free. I used to believe"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "that too. Then I watched what"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "\"free\" looks like when someone"
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "with money and ambition gets"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "hold of it. Giovanni didn't"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "pervert my research."
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "He applied it."
-                      ]
-                    },
-                    {
-                      "code": 412,
-                      "indent": 1,
-                      "parameters": [
-
-                      ]
-                    },
-                    {
-                      "code": 111,
-                      "indent": 1,
-                      "parameters": [
-                        0,
-                        1137,
-                        0
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "You told Fuji fusion needs"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "oversight. Sensible. But who"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "watches the watchers? The"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "League oversees fusion."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "The League also buried Mewtwo."
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "Oversight is just power with"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "better manners."
-                      ]
-                    },
-                    {
-                      "code": 412,
-                      "indent": 1,
-                      "parameters": [
-
-                      ]
-                    },
-                    {
-                      "code": 111,
-                      "indent": 1,
-                      "parameters": [
-                        0,
-                        1138,
-                        0
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "You told Fuji you didn't know"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "what to do about fusion. That"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "might be the most honest"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "answer in fifteen years."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 2,
-                      "parameters": [
-                        "Hold onto that uncertainty."
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "Everyone who was certain --"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "Oak, Giovanni, the League,"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 2,
-                      "parameters": [
-                        "me -- all made the same mistake."
-                      ]
-                    },
-                    {
-                      "code": 412,
-                      "indent": 1,
-                      "parameters": [
-
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "If you want to challenge my"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "gym, I'll be there. I still"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "believe in testing trainers."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "Not because badges matter --"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "they don't. But watching"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "someone fight tells you who"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "they are."
-                      ]
-                    },
-                    {
-                      "code": 101,
-                      "indent": 1,
-                      "parameters": [
-                        "And I want to know who you"
-                      ]
-                    },
-                    {
-                      "code": 401,
-                      "indent": 1,
-                      "parameters": [
-                        "are. Before the end."
-                      ]
-                    },
-                    {
-                      "code": 121,
-                      "indent": 1,
-                      "parameters": [
-                        1155,
-                        1155,
-                        0
-                      ]
-                    }
+                    {"code": 355, "indent": 0, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 0, "parameters": ["You made it down here. Most"]},
+                    {"code": 401, "indent": 0, "parameters": ["people turn back on the second"]},
+                    {"code": 401, "indent": 0, "parameters": ["floor."]},
+                    {"code": 355, "indent": 0, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 0, "parameters": ["You've been reading the"]},
+                    {"code": 401, "indent": 0, "parameters": ["journals, haven't you? I can"]},
+                    {"code": 401, "indent": 0, "parameters": ["tell. You have that look."]},
+                    {"code": 355, "indent": 0, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 0, "parameters": ["The one where the pieces are"]},
+                    {"code": 401, "indent": 0, "parameters": ["almost fitting together but"]},
+                    {"code": 401, "indent": 0, "parameters": ["the picture doesn't make"]},
+                    {"code": 401, "indent": 0, "parameters": ["sense yet."]},
+                    {"code": 355, "indent": 0, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 0, "parameters": ["This is where we made it."]},
+                    {"code": 401, "indent": 0, "parameters": ["Right here, in this room."]},
+                    {"code": 401, "indent": 0, "parameters": ["Oak, myself, and a team of"]},
+                    {"code": 401, "indent": 0, "parameters": ["twelve. Fifteen years ago."]},
+                    {"code": 355, "indent": 0, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 0, "parameters": ["The greatest scientific"]},
+                    {"code": 401, "indent": 0, "parameters": ["achievement in human history."]},
+                    {"code": 401, "indent": 0, "parameters": ["And also the worst mistake"]},
+                    {"code": 401, "indent": 0, "parameters": ["anyone has ever made."]},
+                    {"code": 106, "indent": 0, "parameters": [10]},
+                    {"code": 355, "indent": 0, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 0, "parameters": ["Those held the early attempts."]},
+                    {"code": 401, "indent": 0, "parameters": ["Most didn't survive. The one"]},
+                    {"code": 401, "indent": 0, "parameters": ["that did... well. You can see"]},
+                    {"code": 401, "indent": 0, "parameters": ["what it did to the room."]},
+                    {"code": 111, "indent": 0, "parameters": [0, 1153, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You already know its name,"]},
+                    {"code": 401, "indent": 1, "parameters": ["don't you? Mewtwo. Good."]},
+                    {"code": 401, "indent": 1, "parameters": ["That saves us both some time."]},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Its name is Mewtwo. We made"]},
+                    {"code": 401, "indent": 1, "parameters": ["it from Mew's DNA. A new"]},
+                    {"code": 401, "indent": 1, "parameters": ["species. The first and last"]},
+                    {"code": 401, "indent": 1, "parameters": ["of its kind."]},
+                    {"code": 121, "indent": 1, "parameters": [1153, 1153, 0]},
+                    {"code": 412, "indent": 0, "parameters": []},
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["You have it, don't you? The"]},
+                    {"code": 401, "indent": 1, "parameters": ["Ball."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I can tell. You carry yourself"]},
+                    {"code": 401, "indent": 1, "parameters": ["differently from the trainers"]},
+                    {"code": 401, "indent": 1, "parameters": ["who come through here. There's"]},
+                    {"code": 401, "indent": 1, "parameters": ["a weight."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I spent my life arguing that"]},
+                    {"code": 401, "indent": 1, "parameters": ["we shouldn't be afraid of what"]},
+                    {"code": 401, "indent": 1, "parameters": ["fusion can create."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["But there's a difference"]},
+                    {"code": 401, "indent": 1, "parameters": ["between not being afraid and"]},
+                    {"code": 401, "indent": 1, "parameters": ["thinking you can control it."]},
+                    {"code": 401, "indent": 1, "parameters": ["Oak made that mistake."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Giovanni made that mistake."]},
+                    {"code": 401, "indent": 1, "parameters": ["Are you going to be the third?"]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Giovanni and I worked"]},
+                    {"code": 401, "indent": 1, "parameters": ["together, once."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Before he was a crime lord --"]},
+                    {"code": 401, "indent": 1, "parameters": ["back when he was just a man"]},
+                    {"code": 401, "indent": 1, "parameters": ["with money and convictions,"]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["funding research the League"]},
+                    {"code": 401, "indent": 1, "parameters": ["wouldn't touch."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I took his money. I won't"]},
+                    {"code": 401, "indent": 1, "parameters": ["pretend I didn't know what he"]},
+                    {"code": 401, "indent": 1, "parameters": ["wanted."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I just told myself it didn't"]},
+                    {"code": 401, "indent": 1, "parameters": ["matter, because the science"]},
+                    {"code": 401, "indent": 1, "parameters": ["was what mattered."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Sound familiar? It should."]},
+                    {"code": 401, "indent": 1, "parameters": ["You're doing the same"]},
+                    {"code": 401, "indent": 1, "parameters": ["calculation right now."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["\"I have the Ball, and I'll use"]},
+                    {"code": 401, "indent": 1, "parameters": ["it better than he would.\""]},
+                    {"code": 401, "indent": 1, "parameters": ["That's what Giovanni said"]},
+                    {"code": 401, "indent": 1, "parameters": ["about Oak."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["That's what Oak said about the"]},
+                    {"code": 401, "indent": 1, "parameters": ["League. The chain doesn't"]},
+                    {"code": 401, "indent": 1, "parameters": ["break. It just adds links."]},
+                    {"code": 111, "indent": 1, "parameters": [0, 1135, 0]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["You told Fuji fusion should be"]},
+                    {"code": 401, "indent": 2, "parameters": ["banned -- and then you took"]},
+                    {"code": 401, "indent": 2, "parameters": ["the one tool capable of"]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["controlling the most powerful"]},
+                    {"code": 401, "indent": 2, "parameters": ["fusion ever created."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["I'm not judging. I'm just"]},
+                    {"code": 401, "indent": 2, "parameters": ["noting the distance between"]},
+                    {"code": 401, "indent": 2, "parameters": ["what people say and what they"]},
+                    {"code": 401, "indent": 2, "parameters": ["do when the moment arrives."]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 111, "indent": 1, "parameters": [0, 1136, 0]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["You told Fuji fusion should be"]},
+                    {"code": 401, "indent": 2, "parameters": ["free. And now you have the"]},
+                    {"code": 401, "indent": 2, "parameters": ["instrument of ultimate"]},
+                    {"code": 401, "indent": 2, "parameters": ["control."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["The irony isn't lost on me."]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 111, "indent": 1, "parameters": [0, 1137, 0]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["You told Fuji fusion needs"]},
+                    {"code": 401, "indent": 2, "parameters": ["oversight. And now you're"]},
+                    {"code": 401, "indent": 2, "parameters": ["carrying the Master Ball with"]},
+                    {"code": 401, "indent": 2, "parameters": ["no oversight at all."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["Who checks your work?"]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 111, "indent": 1, "parameters": [0, 1138, 0]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["You told Fuji you didn't know."]},
+                    {"code": 401, "indent": 2, "parameters": ["Maybe that's still true."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["But you're holding the Ball"]},
+                    {"code": 401, "indent": 2, "parameters": ["anyway, and not knowing while"]},
+                    {"code": 401, "indent": 2, "parameters": ["holding it is just as"]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["dangerous as knowing and being"]},
+                    {"code": 401, "indent": 2, "parameters": ["wrong."]},
+                    {"code": 0, "indent": 2, "parameters": []},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 411, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["So you're the one who fought"]},
+                    {"code": 401, "indent": 1, "parameters": ["Giovanni at Silph Co. And"]},
+                    {"code": 401, "indent": 1, "parameters": ["your rival -- he took the"]},
+                    {"code": 401, "indent": 1, "parameters": ["Master Ball."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Oak built a leash for a god"]},
+                    {"code": 401, "indent": 1, "parameters": ["and called it a safety measure."]},
+                    {"code": 401, "indent": 1, "parameters": ["Your friend took that leash"]},
+                    {"code": 401, "indent": 1, "parameters": ["and called it responsibility."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Different words. Same"]},
+                    {"code": 401, "indent": 1, "parameters": ["arrogance."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I don't blame them. I blame"]},
+                    {"code": 401, "indent": 1, "parameters": ["the impulse -- the one that"]},
+                    {"code": 401, "indent": 1, "parameters": ["says the answer to something"]},
+                    {"code": 401, "indent": 1, "parameters": ["you don't understand is a cage."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I had that impulse once. I"]},
+                    {"code": 401, "indent": 1, "parameters": ["helped build the cage. And"]},
+                    {"code": 401, "indent": 1, "parameters": ["then the thing inside it woke"]},
+                    {"code": 401, "indent": 1, "parameters": ["up and burned my hands off."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["I rebuilt them. Mostly. Oak"]},
+                    {"code": 401, "indent": 1, "parameters": ["rebuilt his reputation. The"]},
+                    {"code": 401, "indent": 1, "parameters": ["League rebuilt their story."]},
+                    {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 1, "parameters": ["Everyone rebuilt everything"]},
+                    {"code": 401, "indent": 1, "parameters": ["except the thing that actually"]},
+                    {"code": 401, "indent": 1, "parameters": ["mattered -- the relationship"]},
+                    {"code": 401, "indent": 1, "parameters": ["with the creature we'd made."]},
+                    {"code": 111, "indent": 1, "parameters": [0, 1135, 0]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["You told Fuji fusion should"]},
+                    {"code": 401, "indent": 2, "parameters": ["be banned. I respect the"]},
+                    {"code": 401, "indent": 2, "parameters": ["honesty. But you're standing"]},
+                    {"code": 401, "indent": 2, "parameters": ["in the room where the most"]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["important fusion ever attempted"]},
+                    {"code": 401, "indent": 2, "parameters": ["took place. The question was"]},
+                    {"code": 401, "indent": 2, "parameters": ["never whether to do it. It was"]},
+                    {"code": 401, "indent": 2, "parameters": ["whether to do it well."]},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 111, "indent": 1, "parameters": [0, 1136, 0]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["You told Fuji fusion should"]},
+                    {"code": 401, "indent": 2, "parameters": ["be free. I used to believe"]},
+                    {"code": 401, "indent": 2, "parameters": ["that too. Then I watched what"]},
+                    {"code": 401, "indent": 2, "parameters": ["\"free\" looks like when someone"]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["with money and ambition gets"]},
+                    {"code": 401, "indent": 2, "parameters": ["hold of it. Giovanni didn't"]},
+                    {"code": 401, "indent": 2, "parameters": ["pervert my research."]},
+                    {"code": 401, "indent": 2, "parameters": ["He applied it."]},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 111, "indent": 1, "parameters": [0, 1137, 0]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["You told Fuji fusion needs"]},
+                    {"code": 401, "indent": 2, "parameters": ["oversight. Sensible. But who"]},
+                    {"code": 401, "indent": 2, "parameters": ["watches the watchers? The"]},
+                    {"code": 401, "indent": 2, "parameters": ["League oversees fusion."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["The League also buried Mewtwo."]},
+                    {"code": 401, "indent": 2, "parameters": ["Oversight is just power with"]},
+                    {"code": 401, "indent": 2, "parameters": ["better manners."]},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 111, "indent": 1, "parameters": [0, 1138, 0]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["You told Fuji you didn't know"]},
+                    {"code": 401, "indent": 2, "parameters": ["what to do about fusion. That"]},
+                    {"code": 401, "indent": 2, "parameters": ["might be the most honest"]},
+                    {"code": 401, "indent": 2, "parameters": ["answer in fifteen years."]},
+                    {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 2, "parameters": ["Hold onto that uncertainty."]},
+                    {"code": 401, "indent": 2, "parameters": ["Everyone who was certain --"]},
+                    {"code": 401, "indent": 2, "parameters": ["Oak, Giovanni, the League,"]},
+                    {"code": 401, "indent": 2, "parameters": ["me -- all made the same mistake."]},
+                    {"code": 412, "indent": 1, "parameters": []},
+                    {"code": 0, "indent": 1, "parameters": []},
+                    {"code": 412, "indent": 0, "parameters": []},
+                    {"code": 355, "indent": 0, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 0, "parameters": ["If you want to challenge my"]},
+                    {"code": 401, "indent": 0, "parameters": ["gym, I'll be there. I still"]},
+                    {"code": 401, "indent": 0, "parameters": ["believe in testing trainers."]},
+                    {"code": 355, "indent": 0, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 0, "parameters": ["Not because badges matter --"]},
+                    {"code": 401, "indent": 0, "parameters": ["they don't. But watching"]},
+                    {"code": 401, "indent": 0, "parameters": ["someone fight tells you who"]},
+                    {"code": 401, "indent": 0, "parameters": ["they are."]},
+                    {"code": 355, "indent": 0, "parameters": ["pbCallBub(2,@event_id)"]},
+                    {"code": 101, "indent": 0, "parameters": ["And I want to know who you"]},
+                    {"code": 401, "indent": 0, "parameters": ["are. Before the end."]},
+                    {"code": 121, "indent": 0, "parameters": [1155, 1155, 0]}
                   ]
                 }
-              ]
+              ],
+              "_comment": "Path branch is in-page (switch 1131). Page 1 is the vanilla empty page on switch 273 (after Blaine leaves); the injector cannot add pages."
             },
             "1": {
               "conditions": {
-                "switch1_id": 1131
+                "switch1_id": 273
               },
-              "_comment": "Page 1: Giovanni Path (Sw 1130 ON, 1131 ON). Takes priority over page 0 when 1131 is ON.",
-              "dialogue_blocks": [
-
-              ]
+              "_comment": "Vanilla empty page (switch 273). Not path-related; earlier notes calling it the Giovanni-path page were wrong.",
+              "dialogue_blocks": []
             }
           }
         },
