@@ -123,11 +123,11 @@ Dir.mktmpdir("inject_struct") do |dir|
   puts "Valid structure changes"
   make_map(dir)
   before = File.binread(File.join(dir, "Map001.rxdata"))
-  out, code = run(dir, GOOD, "--strict", "--dry-run")
+  out, code = run(dir, GOOD, "--dry-run")
   check("dry run exits 0", code == 0, out.lines.grep(/ERROR|Warning/).join.strip)
   check("dry run writes nothing", File.binread(File.join(dir, "Map001.rxdata")) == before)
 
-  out, code = run(dir, GOOD, "--strict")
+  out, code = run(dir, GOOD)
   check("real run exits 0", code == 0, out.lines.grep(/ERROR|Warning/).join.strip)
   m = load(dir)
   ev = m.events[5]
@@ -162,7 +162,7 @@ end
 def expect_error(name, changes, pattern)
   Dir.mktmpdir("inject_struct") do |dir|
     make_map(dir)
-    out, code = run(dir, changes, "--strict")
+    out, code = run(dir, changes)
     check("#{name}: exits non-zero", code != 0, "exit #{code}")
     check("#{name}: says why", out =~ pattern, out.lines.last(4).join.strip)
   end
@@ -190,10 +190,24 @@ expect_error("missing event",
 expect_error("missing map",
              { "maps" => { "2" => { "events" => {} } } },
              /not found, skipping map 2/)
-expect_error("fuzzy hit under --strict",
+expect_error("fuzzy hit (strict by default)",
              { "maps" => { "1" => { "events" => { "5" => { "pages" => { "0" => { "dialogue_blocks" => [
                { "start_index" => 2, "type" => "text", "lines" => ["x"] }] } } } } } } },
              /did not land on its exact index/)
+
+expect_error("two blocks on one command",
+             { "maps" => { "1" => { "events" => { "5" => { "pages" => { "0" => { "dialogue_blocks" => [
+               { "start_index" => 0, "type" => "text", "lines" => ["a"] },
+               { "start_index" => 2, "type" => "text", "lines" => ["b"] }] } } } } } } },
+             /edit the same command|did not land/)
+
+puts "Lenient mode"
+Dir.mktmpdir("inject_struct") do |dir|
+  make_map(dir)
+  out, code = run(dir, { "maps" => { "1" => { "events" => { "5" => { "pages" => { "0" => { "dialogue_blocks" => [
+    { "start_index" => 2, "type" => "text", "lines" => ["x"] }] } } } } } } }, "--lenient")
+  check("--lenient lets a near miss through", code == 0, out.lines.last(3).join.strip)
+end
 
 puts ""
 puts "#{$count - $fails}/#{$count} passed"

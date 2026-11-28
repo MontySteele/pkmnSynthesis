@@ -2,7 +2,7 @@
 # inject_dialogue.rb — Injects modified dialogue back into .rxdata map files.
 #
 # Usage:
-#   ruby inject_dialogue.rb <data_dir> <changes.json> [--dry-run] [--strict]
+#   ruby inject_dialogue.rb <data_dir> <changes.json> [--dry-run] [--lenient]
 #
 # Arguments:
 #   data_dir     - Path to the Data/ directory containing MapXXX.rxdata files
@@ -39,7 +39,7 @@
 #   maps.N.new_events      — add an event at an unused id.
 #
 # Exit status is 1 on any failure: a missing map, event or page, a block that
-# could not be applied, a structural error, or (with --strict) a block that
+# could not be applied, a structural error, or (unless --lenient) a block that
 # missed its exact index or two blocks that edit one command.
 
 require "json"
@@ -779,10 +779,13 @@ def main
   data_dir = args[0]
   changes_file = args[1]
   dry_run = ARGV.include?("--dry-run")
-  strict = ARGV.include?("--strict")
+  # Strict is the default: a block that misses its exact index, or two blocks
+  # that edit one command, is a failure. --lenient restores the old fuzzy
+  # behaviour (warnings only) for experiments; never use it in a build.
+  strict = !ARGV.include?("--lenient")
 
   unless data_dir && changes_file
-    $stderr.puts "Usage: ruby inject_dialogue.rb <data_dir> <changes.json> [--dry-run] [--strict]"
+    $stderr.puts "Usage: ruby inject_dialogue.rb <data_dir> <changes.json> [--dry-run] [--lenient]"
     exit 1
   end
 
