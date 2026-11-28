@@ -32,6 +32,8 @@
 #               maps the plan does not list
 #   variant     a "_variant": GIOVANNI/OAK block not inside the matching 1131 branch
 #   beat        a required story beat without a 1131 branch holding text on both sides
+#   masterball  a Master Ball grant outside an "if 1173 OFF, set 1173" guard, or a
+#               path (1131 ON / OFF) with no guarded grant: the game has exactly one
 #   autorun     an injected early exit (115) inside an autorun page that has not
 #               changed the page's condition first (freezes the player)
 #   escape      text with stray escapes the message box shows literally
@@ -930,6 +932,58 @@ REQUIRED_BEATS.each do |m, e, p, desc|
     then_text && else_text
   end
   fail!("beat", "#{m},#{e},#{p}", "Map%03d E%d P%d (%s): no switch %d branch with text on both sides; both paths see the same scene" % [m, e, p, desc, PATH_SWITCH]) unless ok
+end
+
+# ─── Check: exactly one Master Ball per path ─────────────────────────────────
+#
+# Owner decision: one Master Ball. Every grant must sit inside "if 1173 OFF"
+# and set 1173 in that branch, so at most one can ever run; and each path
+# (switch 1131 ON / OFF) must have at least one such grant.
+
+MB_SWITCH = 1173
+MB_GRANT = /(pbItemBall|pbReceiveItem|pbStoreItem|pbAddItem|pbStoreItemOrPC|pbPurchaseItem|storeItem)\s*\(\s*(PBItems::MASTERBALL|:MASTERBALL)\b/
+mb_paths = { :giovanni => [], :oak => [] }
+mb_lists = []
+all_map_ids.each do |m|
+  mp = final_map.call(m)
+  next unless mp && mp.respond_to?(:events)
+  mp.events.each { |e, ev| ev.pages.each_with_index { |pg, p| mb_lists << ["Map%03d E%d P%d" % [m, e, p], pg.list] } }
+end
+common_events.each { |ce| mb_lists << ["CommonEvent #{ce.id}", ce.list] }
+mb_lists.each do |where, list|
+  list.each_index do |i|
+    s = script_at(list, i)
+    s = "item #{list[i].parameters.inspect}" if list[i].code == 126 && list[i].parameters[0] == 1 # Change Items: Master Ball is item 1
+    next unless s && (s =~ MB_GRANT || s.start_with?("item [1, 0"))
+    encl = enclosing(list, i)
+    guard = encl.find { |ci, side| c = list[ci]; c.code == 111 && c.parameters[0] == 0 && c.parameters[1] == MB_SWITCH && c.parameters[2] == 1 && side == :then }
+    sets = guard && begin
+      gi = guard[0]
+      j = gi + 1
+      found = false
+      while j < list.length && !(list[j].indent == list[gi].indent && [411, 412].include?(list[j].code))
+        found = true if list[j].code == 121 && list[j].parameters[0] <= MB_SWITCH && list[j].parameters[1] >= MB_SWITCH && list[j].parameters[2] == 0
+        j += 1
+      end
+      found
+    end
+    unless guard && sets
+      fail!("masterball", "#{where}|#{i}", "#{where} c#{i}: gives a Master Ball outside an \"if #{MB_SWITCH} OFF ... set #{MB_SWITCH} ON\" guard; the game has exactly one (#{s.strip[0, 60]})")
+      next
+    end
+    side = encl.find { |ci, _| c = list[ci]; c.code == 111 && c.parameters[0] == 0 && c.parameters[1] == PATH_SWITCH }
+    if side.nil?
+      mb_paths[:giovanni] << where
+      mb_paths[:oak] << where
+    else
+      on = list[side[0]].parameters[2] == 0
+      giov = (side[1] == :then) == on
+      mb_paths[giov ? :giovanni : :oak] << where
+    end
+  end
+end
+mb_paths.each do |path, wh|
+  fail!("masterball", "none|#{path}", "the #{path == :giovanni ? 'Giovanni' : 'Oak'} path has no guarded Master Ball grant") if wh.empty?
 end
 
 # ─── Report ───────────────────────────────────────────────────────────────────

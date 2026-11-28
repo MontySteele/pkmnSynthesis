@@ -1,0 +1,158 @@
+{
+  "_implementation_notes": [
+    "Owner decision: there is exactly ONE Master Ball. Giovanni path: Archer hands it over at Silph 11F (silph_fork.json, Map 757 E4). Oak path: the rival hands it over after his first Champion loss (champion_blue.json, Map 328 E2). Switch 1173 records it.",
+    "Every other vanilla grant gives a comparable base-game item instead (below). Lines that still imply more than one Master Ball are open text slots (not rewritten here)."
+  ],
+  "maps": {
+    "159": {
+      "name": "Route 12",
+      "events": {
+        "36": {
+          "pages": {
+            "0": {
+              "dialogue_blocks": [
+                {
+                  "start_index": 5,
+                  "end_index": 5,
+                  "type": "replace_commands",
+                  "_note": "Out-of-bounds easter-egg NPC (\"You glitched through the walls...\").",
+                  "commands": [
+                    {"code": 355, "indent": 0, "parameters": ["Kernel.pbReceiveItem(PBItems::RARECANDY,3)"]}
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "246": {
+      "name": "Radio Tower",
+      "events": {
+        "6": {
+          "pages": {
+            "0": {
+              "dialogue_blocks": [
+                {
+                  "start_index": 34,
+                  "end_index": 34,
+                  "type": "replace_commands",
+                  "_note": "Loto jackpot (5 digits). First prize is an Exp. Share; the jackpot stays above it.",
+                  "commands": [
+                    {"code": 355, "indent": 3, "parameters": ["Kernel.pbReceiveItem(PBItems::RARECANDY,5)"]}
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "247": {
+      "name": "Radio Tower",
+      "events": {
+        "4": {
+          "pages": {
+            "2": {
+              "dialogue_blocks": [
+                {
+                  "start_index": 147,
+                  "end_index": 147,
+                  "type": "replace_commands",
+                  "_note": "Guess That Fusion grand prize, 25,000 points.",
+                  "commands": [
+                    {"code": 355, "indent": 3, "parameters": ["Kernel.pbReceiveItem(:ULTRABALL,10)"]}
+                  ]
+                },
+                {
+                  "start_index": 162,
+                  "end_index": 162,
+                  "type": "replace_commands",
+                  "_note": "Guess That Fusion grand prize, 35,000 points.",
+                  "commands": [
+                    {"code": 355, "indent": 3, "parameters": ["Kernel.pbReceiveItem(:ULTRABALL,10)"]}
+                  ]
+                },
+                {
+                  "start_index": 173,
+                  "end_index": 173,
+                  "type": "replace_commands",
+                  "_note": "Guess That Fusion perfect game on the highest difficulty.",
+                  "commands": [
+                    {"code": 355, "indent": 3, "parameters": ["Kernel.pbReceiveItem(:ULTRABALL,10)"]}
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "305": {
+      "name": "11F.old",
+      "events": {
+        "27": {
+          "pages": {
+            "0": {
+              "dialogue_blocks": [
+                {
+                  "start_index": 0,
+                  "end_index": 0,
+                  "type": "replace_commands",
+                  "_note": "Item ball on the old 11F (reached only from the 7F pad with sw825 OFF, so not in a normal game); swapped so no path can reach a second Ball.",
+                  "commands": [
+                    {"code": 355, "indent": 0, "parameters": ["Kernel.pbItemBall(PBItems::ULTRABALL,5)"]}
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "630": {
+      "name": "Resort Gorgeous",
+      "events": {
+        "4": {
+          "pages": {
+            "0": {
+              "dialogue_blocks": [
+                {
+                  "start_index": 42,
+                  "end_index": 42,
+                  "type": "replace_commands",
+                  "_note": "Resort Gorgeous Selphy, every tenth fusion shown (the other branch gives Rare Candy).",
+                  "commands": [
+                    {"code": 655, "indent": 1, "parameters": ["   Kernel.pbReceiveItem(PBItems::ULTRABALL,5)"]}
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "758": {
+      "name": "Silph Co. 6F",
+      "events": {
+        "22": {
+          "pages": {
+            "0": {
+              "dialogue_blocks": [
+                {
+                  "start_index": 0,
+                  "end_index": 0,
+                  "type": "replace_commands",
+                  "_note": "Silph 6F item ball behind the fabricator (sw228, both paths). The one Master Ball comes from Archer (Giovanni path) or the rival (Oak path).",
+                  "commands": [
+                    {"code": 355, "indent": 0, "parameters": ["Kernel.pbItemBall(PBItems::ULTRABALL,5)"]}
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

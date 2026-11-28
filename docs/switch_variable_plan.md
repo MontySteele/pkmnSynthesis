@@ -109,7 +109,8 @@ the question never appeared.
 | 1155 | `SYNTH_MANSION_JOURNALS` | Map 187 E13 P0 | - | set only |
 | 1156 | `SYNTH_CHAMPION_DEFEATED` | - | - | **retired**: base switches 425 (Champion beaten) and 12 (Hall of Fame) record it |
 | 1157 | `SYNTH_CAVE_ENTERED` | - | - | planned |
-| 1173 | `SYNTH_MASTERBALL_RECEIVED` | Champion, Map 328 E2 P5-P8 (Oak-path hand-over) | Map 328 E2 P5-P8 (guards the hand-over) | live |
+| 1173 | `SYNTH_MASTERBALL_RECEIVED` | Giovanni path: Silph 11F, Map 757 E4 P0 (after Archer). Oak path: Champion, Map 328 E2 P5-P8 (the rival's hand-over after his first loss) | the same places (each grant sits inside "if 1173 OFF") | live |
+| 1173 note | | **One Master Ball.** These are the only two grants; `validate_paths` (check `masterball`) fails on any other Master Ball grant and on a path with none. The other vanilla grants give base-game items instead (`dialogue_changes/master_ball_one.json`). | | |
 | 1160 | `SYNTH_FUCHSIA_RIVAL_SEEN` | Fuchsia rival, end of Map 472 E76 P4 | condition of Map 472 E76 P5 (empty page that retires the scene) | live |
 | 1174 | `SYNTH_FUCHSIA_RIVAL_ARMED` | Fuchsia Pokemon Center door, Map 472 E18 P0, when 1130 is ON; cleared at the end of E76 P4 | condition of Map 472 E76 P4 (the Encounter 9 scene) | live |
 
