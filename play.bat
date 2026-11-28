@@ -96,11 +96,11 @@ if exist "%GAME_DIR%\Game.rgss3a" (
     rename "%GAME_DIR%\Game.rgss3a" "Game.rgss3a.bak"
 )
 
-REM -- Back up originals (every map, CommonEvents, trainers.dat) --
+REM -- Back up originals (every map, CommonEvents, the three trainer files) --
 REM A file is only backed up if it is unmodified: injected data is never an original.
 if not exist "%GAME_DIR%\.originals" mkdir "%GAME_DIR%\.originals"
 set "REFUSED=0"
-for %%f in ("%DATA_DIR%\Map*.rxdata" "%DATA_DIR%\CommonEvents.rxdata" "%DATA_DIR%\trainers.dat") do (
+for %%f in ("%DATA_DIR%\Map*.rxdata" "%DATA_DIR%\CommonEvents.rxdata" "%DATA_DIR%\trainers.dat" "%DATA_DIR%\trainers_expert.dat" "%DATA_DIR%\trainers_remix.dat") do (
     if exist "%%~f" if not exist "%GAME_DIR%\.originals\%%~nxf" call :backup_one "%%~nxf"
 )
 if not "!REFUSED!"=="0" (
@@ -113,7 +113,7 @@ if not "!REFUSED!"=="0" (
 REM -- Restore originals before injection --
 echo [INFO] Restoring original files before injection...
 for %%f in ("%GAME_DIR%\.originals\*.rxdata") do copy /y "%%f" "%DATA_DIR%\%%~nxf" >nul
-if exist "%GAME_DIR%\.originals\trainers.dat" copy /y "%GAME_DIR%\.originals\trainers.dat" "%DATA_DIR%\trainers.dat" >nul
+for %%f in ("%GAME_DIR%\.originals\trainers*.dat") do copy /y "%%f" "%DATA_DIR%\%%~nxf" >nul
 REM Marker: Data now holds (or is about to hold) injected files.
 type nul > "%DATA_DIR%\.synthesis_injected"
 

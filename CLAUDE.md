@@ -131,7 +131,7 @@ The root cause: JoiPlay may load **`libmkxp30.so` (Ruby 3.0)**, not just `libmkx
 | `tools/pre_validate.rb` | Event/page/index existence; with `--game-root game_data` also runs test_inject_structure, validate_paths and validate_fork (CI does) |
 | `tools/smoke_test.rb` | Quick smoke test of core functionality |
 | `tools/reindex_dialogue.rb` | Reindexes dialogue entries |
-| `tools/add_trainer.rb` | Trainer editing utility |
+| `tools/add_trainer.rb` | Adds Silph Archer (ROCKETEXEC_Archer v1) to trainers.dat, trainers_expert.dat and trainers_remix.dat (run by the build) |
 | `tools/rpgmaker_stubs.rb` | RGSS class stubs for loading .rxdata outside RPG Maker |
 
 ## Running Validators

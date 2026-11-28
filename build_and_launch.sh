@@ -314,12 +314,12 @@ inject_dialogue() {
 # ─── Originals: back up once, refuse injected data, restore before injecting ──
 #
 # Everything injection or add_trainer.rb writes is backed up: every map, the
-# common events and trainers.dat. A file is only accepted as an original if it
+# common events and the three trainer files. A file is only accepted as an original if it
 # is unmodified (git checkout of the pinned commit) and no injection marker is
 # present; injected data is never copied into .originals.
 
 INJECTED_MARKER=".synthesis_injected"
-BACKUP_FILES_GLOB=("Map[0-9]*.rxdata" "CommonEvents.rxdata" "trainers.dat")
+BACKUP_FILES_GLOB=("Map[0-9]*.rxdata" "CommonEvents.rxdata" "trainers.dat" "trainers_expert.dat" "trainers_remix.dat")
 
 is_pristine() {
   # $1 = file name inside Data/
@@ -359,7 +359,7 @@ restore_originals() {
   local backup_dir="$GAME_DIR/.originals"
   info "Restoring original files before injection..."
   local bak n=0
-  for bak in "$backup_dir"/*.rxdata "$backup_dir"/trainers.dat; do
+  for bak in "$backup_dir"/*.rxdata "$backup_dir"/trainers*.dat; do
     [ -f "$bak" ] || continue
     cp "$bak" "$DATA_DIR/$(basename "$bak")" || error "Could not restore $(basename "$bak")."
     n=$((n + 1))
