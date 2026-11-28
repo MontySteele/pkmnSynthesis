@@ -42,6 +42,8 @@
 #   autorun     an injected early exit (115) inside an autorun page that has not
 #               changed the page's condition first (freezes the player)
 #   escape      text with stray escapes the message box shows literally
+#   boxlen      a mod text box that wraps to 4+ rows in the 2-row message window
+#               (the game's font widths and wrap rule; see the check)
 #
 # Items listed in KNOWN_OPEN are reported but do not fail the run. Keep that list
 # short and explained; an entry that no longer fires is reported as stale.
@@ -96,6 +98,23 @@ REACH_ASSUME = {
 KNOWN_OPEN = {
   "cond|8,12,1|selfD" => "Vanilla: Nugget Bridge recruiter P1 needs self switch D, which nothing in 6.4.5 sets (the live recruiter is E16). cerulean_city.json also sets 1134 on the live E16 P0, so no story effect; the E12 P1 text is dead.",
 }
+# Boxes still four rows long after the 2026-11-28 split pass: wording for the owner.
+BOXLEN_ONE_SENTENCE = "One sentence (or a verse/joke whose lines belong together): no sentence boundary to split at without rewording. Owner to reword or accept."
+BOXLEN_HALF = "Split once at its best sentence boundary; this half is still 4 rows (one long sentence, or a third box would be needed). Owner to reword or accept."
+[
+  "boxlen|314,17,2|He protec, he attac, but most ", "boxlen|314,17,2|He protec, he attack, but most",
+  "boxlen|105,43,0|It takes a tremendous amount o", "boxlen|105,43,1|It takes a tremendous amount o",
+  "boxlen|106,5,0|According to my field data, th", "boxlen|401,2,0|I saw a lot of Rockets loiteri",
+  "boxlen|469,16,0|\\C[1]Where first moonlight bat", "boxlen|469,17,0|\\C[1]Where first moonlight bat",
+].each { |k| KNOWN_OPEN[k] = BOXLEN_ONE_SENTENCE }
+[
+  "boxlen|6,2,0|2. Monitor local trainers to i", "boxlen|181,24,0|Mewtwo responds to speech. Nov",
+  "boxlen|481,5,0|Hidden ability Pokémon rarely ", "boxlen|318,3,0|My \\V[5]s are not simply stron",
+  "boxlen|318,3,1|My \\V[5]s are not simply stron", "boxlen|318,3,2|My \\V[5]s are not simply stron",
+  "boxlen|318,3,3|My \\V[5]s are not simply stron", "boxlen|318,3,4|My Dragons are not simply stro",
+  "boxlen|469,8,0|Beat my team using only \\V[2]-", "boxlen|409,21,0|Don't mess with bikers. We run",
+  "boxlen|825,24,2|There's also a \\C[1]Johto\\C[0]", "boxlen|825,24,3|There's also a \\C[1]Johto\\C[0]",
+].each { |k| KNOWN_OPEN[k] = BOXLEN_HALF }
 
 # ─── Arguments ────────────────────────────────────────────────────────────────
 
@@ -606,6 +625,70 @@ ctx.edited_pages.each do |m, e, p|
       bad ||= "a stray escape #{left[/\\.?/]}" if left.include?("\\")
       fail!("escape", "#{m},#{e},#{p}|#{t[0, 30]}", "Map%03d E%d P%d c%d (%s): %s, shown literally: %s" % [m, e, p, i, ctx.page_files[[m, e, p]].join(", "), bad, t.inspect]) if bad
     end
+  end
+end
+
+# ─── Check: boxes too long for the message window ────────────────────────────
+# The speech-bubble window (SpeechBubbles.rb: 512 x 102, frlgtextskin) shows two
+# rows of text. The engine joins a 101 and its 401s with spaces and re-wraps them
+# to the window (a "\n" in a line is a hard break); every row past the second
+# costs a pause and a one-row scroll. Vanilla boxes are at most three rows 98% of
+# the time, so a mod box that needs four or more rows fails; split it into two
+# boxes at a sentence boundary. Rows are counted with the game's own wrap rule
+# (getFormattedText: a word moves down when x + 2 > 444) and the per-character
+# widths of its message font (Power Green 29, read in-game with text_size). The
+# count matched the game's own wrap for all 4,813 mod boxes of 2026-11-28.
+BOX_ROWS_MAX = 3
+BOX_TEXT_WIDTH = 444
+BOX_CHAR_W = [6, 6, 8, 18, 12, 12, 12, 6, 6, 8, 12, 12, 6, 12, 6, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 6, 6, 12, 14, 12, 12,
+              18, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 14, 12, 12, 12, 12, 12, 12, 12, 12, 12, 8, 12, 8, 12, 12,
+              8, 12, 12, 12, 12, 12, 12, 12, 12, 6, 10, 12, 6, 12, 12, 12, 12, 12, 10, 12, 12, 12, 12, 12, 12, 12, 12, 8, 6, 8, 14].freeze # " ".."~"; others 12
+box_rows = lambda do |t|
+  t = t.gsub(/\\pn/i, "Red").gsub(/\\v\[(\d+)\]/i) { $1 == "12" ? "Blue" : "Bulbasaur" } # typical names
+  t = t.gsub(/\\n/i, "\n").gsub(/\\[a-z]+\[[^\]]*\]/i, "").gsub(/\\[.|!^<>]/, "")
+  rows = 0
+  t.split("\n", -1).each do |para|
+    rows += 1
+    x = 0
+    para.split(/(\s+)/).each do |tok|
+      next if tok.empty?
+      w = tok.each_char.sum { |ch| (o = ch.ord) >= 32 && o <= 126 ? BOX_CHAR_W[o - 32] : 12 }
+      if tok =~ /\A\s+\z/
+        x += w
+        next
+      end
+      if x > 0 && x + w + 2 > BOX_TEXT_WIDTH
+        rows += 1
+        x = 0
+      end
+      x += w
+    end
+  end
+  rows
+end
+box_text = lambda do |list, i|
+  msg = list[i].parameters[0].to_s.dup
+  j = i + 1
+  while list[j] && list[j].code == 401
+    t = list[j].parameters[0].to_s
+    msg << " " if t != "" && msg[-1] != " "
+    msg << t
+    j += 1
+  end
+  msg
+end
+ctx.edited_pages.each do |m, e, p|
+  next if m == :ce
+  pg = INJ[m].events[e].pages[p]
+  opg = orig_page(orig_dir, ctx, m, e, p)
+  orig_boxes = opg.list.each_index.select { |i| opg.list[i].code == 101 }.map { |i| box_text.call(opg.list, i) }.to_set
+  pg.list.each_with_index do |c, i|
+    next unless c.code == 101
+    t = box_text.call(pg.list, i)
+    next if orig_boxes.include?(t)
+    r = box_rows.call(t.dup.force_encoding("UTF-8"))
+    next if r <= BOX_ROWS_MAX
+    fail!("boxlen", "#{m},#{e},#{p}|#{t[0, 30].tr("\n", " ")}","Map%03d E%d P%d c%d (%s): %d rows (window shows 2; max %d): %s" % [m, e, p, i, ctx.page_files[[m, e, p]].join(", "), r, BOX_ROWS_MAX, t[0, 70].inspect])
   end
 end
 

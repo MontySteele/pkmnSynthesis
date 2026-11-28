@@ -59,7 +59,15 @@ end
 puts "=== Cross-File Target Conflicts ==="
 conflict_count = 0
 targets.each do |key, sources|
-  if sources.length > 1
+  # One file inserting commands right before a command it also edits in place
+  # (text/choices) is deterministic: the injector applies the in-place edit
+  # first and the insert after it (BLOCK_SORT in inject_dialogue.rb). A box
+  # split for length inserts its second half that way, before the choice that
+  # follows the box.
+  same_file_insert = sources.map(&:first).uniq.length == 1 &&
+                     sources.count { |_, t| t == "insert_commands" } == 1 &&
+                     sources.all? { |_, t| %w[insert_commands text choices].include?(t) }
+  if sources.length > 1 && !same_file_insert
     conflict_count += 1
     files = sources.map { |f, t| "#{f} (#{t})" }.join(", ")
     errors << "CONFLICT at #{key}: targeted by #{files}"
