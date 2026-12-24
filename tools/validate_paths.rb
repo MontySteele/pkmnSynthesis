@@ -501,7 +501,7 @@ known_pbt = File.exist?(pbtrainers) ? File.read(pbtrainers).scan(/^\s*([A-Z]\w*)
 trainer_types = load_marshal_loose(File.join(data_dir, "trainer_types.dat"))
 trainers = load_marshal_loose(File.join(data_dir, "trainers.dat"))
 added_trainers = File.exist?(File.join(REPO, "tools", "add_trainer.rb")) ?
-  File.read(File.join(REPO, "tools", "add_trainer.rb")).scan(/^key\s*=\s*\[:(\w+),\s*"([^"]+)",\s*(\d+)\]/).map { |t, n, v| [t.to_sym, n, v.to_i] } : []
+  File.read(File.join(REPO, "tools", "add_trainer.rb")).scan(/^KEY\s*=\s*\[:(\w+),\s*"([^"]+)",\s*(\d+)\]/).map { |t, n, v| [t.to_sym, n, v.to_i] } : []
 warn!("trainers.dat not loadable; trainer keys not checked") unless trainers
 
 page_of = lambda { |maps, m, e, p| (mm = maps.call(m)) && mm.events[e] && mm.events[e].pages[p] }
