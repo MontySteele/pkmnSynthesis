@@ -3,7 +3,8 @@
 # tools/validate_fork.rb
 #
 # Validates the Silph Co fork injection by:
-# 1. Applying the injection to a copy of Map807
+# 0. Checking the fork map is where the 7F warp pad really sends the player
+# 1. Applying the injection to a copy of the fork map (from .originals)
 # 2. Checking conditional branch nesting is valid
 # 3. Verifying all switch operations reference correct IDs
 # 4. Confirming battle calls reference valid trainer types
@@ -17,9 +18,65 @@ require 'fileutils'
 
 game_dir = ARGV[0] || abort("Usage: ruby tools/validate_fork.rb <game_root_dir>")
 data_dir = File.join(game_dir, "Data")
-map_path = File.join(data_dir, "Map807.rxdata")
+orig_dir = File.join(game_dir, ".originals")
+# Injection is not idempotent, so always validate against pristine maps.
+# game_data/Data is usually already injected; the build keeps originals here.
+src_dir = File.directory?(orig_dir) ? orig_dir : data_dir
 
-abort("Map807.rxdata not found") unless File.exist?(map_path)
+errors = []
+warnings = []
+
+fork_json = File.join(File.dirname(__FILE__), "..", "dialogue_changes", "silph_fork.json")
+abort("silph_fork.json not found") unless File.exist?(fork_json)
+fork_data = JSON.parse(File.read(fork_json))
+fork_maps = (fork_data["maps"] || {}).keys.map(&:to_i)
+abort("silph_fork.json must target exactly one map, has #{fork_maps.inspect}") unless fork_maps.size == 1
+FORK_MAP = fork_maps.first
+map_name = "Map%03d.rxdata" % FORK_MAP
+map_path = File.join(src_dir, map_name)
+abort("#{map_name} not found") unless File.exist?(map_path)
+puts "Validating against: #{map_path}"
+
+# === VALIDATE THE FORK MAP IS THE ONE THE PLAYER REACHES ===
+# The Giovanni half of Silph 11F is entered only by the 7F warp pad
+# (Map 665 E4). It branches on switch 825, which the new-game intro
+# (Map 295 E4) turns ON unconditionally, so the ON branch is the live one.
+# The fork was once injected into Map 807, a sealed copy of 11F the player
+# never reaches, and this validator passed because it only looked at 807.
+puts "=== Validating Fork Map Is The Pad Destination ==="
+PAD_MAP, PAD_EVENT, LIVE_SWITCH = 665, 4, 825
+pad_path = File.join(src_dir, "Map%03d.rxdata" % PAD_MAP)
+if File.exist?(pad_path)
+  pad = Marshal.load(File.binread(pad_path)).events[PAD_EVENT]
+  live_dest = nil
+  (pad ? pad.pages : []).each do |pg|
+    list = pg.list
+    list.each_with_index do |c, i|
+      next unless c.code == 111 && c.parameters[0] == 0 && c.parameters[1] == LIVE_SWITCH
+      want_then = c.parameters[2] == 0 # "if 825 is ON" -> then-branch is live
+      j = i + 1
+      while j < list.length && !([411, 412].include?(list[j].code) && list[j].indent == c.indent)
+        live_dest = list[j].parameters[1] if want_then && list[j].code == 201 && list[j].parameters[0] == 0
+        j += 1
+      end
+      next if want_then || !(list[j] && list[j].code == 411)
+      k = j + 1
+      while k < list.length && !(list[k].code == 412 && list[k].indent == c.indent)
+        live_dest = list[k].parameters[1] if list[k].code == 201 && list[k].parameters[0] == 0
+        k += 1
+      end
+    end
+  end
+  if live_dest.nil?
+    errors << "Map #{PAD_MAP} E#{PAD_EVENT}: no transfer found on the switch-#{LIVE_SWITCH}-ON branch"
+  elsif live_dest != FORK_MAP
+    errors << "Fork is injected into Map #{FORK_MAP}, but the 7F pad (Map #{PAD_MAP} E#{PAD_EVENT}) sends the player to Map #{live_dest}"
+  else
+    puts "  7F pad (Map #{PAD_MAP} E#{PAD_EVENT}, sw#{LIVE_SWITCH} ON) -> Map #{live_dest}: matches fork map"
+  end
+else
+  errors << "Map #{PAD_MAP} not found in #{src_dir}; cannot check that the fork map is reachable"
+end
 
 # Load original map
 original = Marshal.load(File.binread(map_path))
@@ -27,24 +84,26 @@ original = Marshal.load(File.binread(map_path))
 # Apply injection to a temp copy
 require 'tmpdir'
 tmp_dir = Dir.mktmpdir("fork_validate_")
-FileUtils.cp(map_path, File.join(tmp_dir, "Map807.rxdata"))
-
-fork_json = File.join(File.dirname(__FILE__), "..", "dialogue_changes", "silph_fork.json")
-abort("silph_fork.json not found") unless File.exist?(fork_json)
+FileUtils.cp(map_path, File.join(tmp_dir, map_name))
 
 # Run injection
 inject_tool = File.join(File.dirname(__FILE__), "inject_dialogue.rb")
 require 'open3'
-result, _err, _st = Open3.capture3("ruby", inject_tool, tmp_dir, fork_json)
+result, inject_err, inject_st = Open3.capture3("ruby", inject_tool, tmp_dir, fork_json)
 puts "=== Injection Output ==="
 puts result
+puts inject_err
 puts
+if inject_err =~ /^Failures:\s+(\d+)/ && $1.to_i > 0
+  errors << "Injection reported #{$1} failures"
+end
+if inject_err =~ /Adjusted (text|choice|script) index/
+  errors << "Injection used fuzzy index matching (a block did not land on its exact index)"
+end
+errors << "Injector exited with status #{inject_st.exitstatus}" unless inject_st.success?
 
 # Load modified map
-modified = Marshal.load(File.binread(File.join(tmp_dir, "Map807.rxdata")))
-
-errors = []
-warnings = []
+modified = Marshal.load(File.binread(File.join(tmp_dir, map_name)))
 
 # === VALIDATE EVENT 4 (Giovanni/Archer battle fork) ===
 puts "=== Validating Event 4 (Battle Fork) ==="
@@ -109,12 +168,28 @@ battle_calls.each do |cmd, idx|
   script = cmd.parameters[1]
   puts "    cmd#{idx}: #{script}"
 
+  # The player fights the fork battles alone: single battle, and the partner
+  # deregistered before it (Blue says he is off handling the other side).
+  args = script[/pbTrainerBattle\((.*)\)\s*\z/m, 1].to_s.split(",").map(&:strip)
+  double = args[-3]
+  prior = cmds[0...idx].reverse.find { |c| c.code == 355 && c.parameters[0].to_s =~ /pbDeregisterPartner|pbRegisterPartner/ }
+  errors << "Event 4 cmd#{idx}: fork battle is a double battle (doubleBattle=#{double}); the player fights alone" unless double == "false"
+  errors << "Event 4 cmd#{idx}: no pbDeregisterPartner before the fork battle" unless prior && prior.parameters[0].to_s.include?("pbDeregisterPartner")
+  # Blue is not visibly following either: between the choice branch (402) and
+  # the battle, the follower is removed and 628 ("Blue following") turned OFF.
+  branch_start = cmds[0...idx].rindex { |c| c.code == 402 } || 0
+  lead = cmds[branch_start...idx]
+  unless lead.any? { |c| [355, 655].include?(c.code) && c.parameters[0].to_s.include?("pbRemoveDependency") }
+    errors << "Event 4 cmd#{idx}: Blue's follower is not removed before the fork battle"
+  end
+  unless lead.any? { |c| c.code == 121 && c.parameters[0] <= 628 && c.parameters[1] >= 628 && c.parameters[2] == 1 }
+    errors << "Event 4 cmd#{idx}: switch 628 (Blue following) not turned OFF before the fork battle"
+  end
   if script.include?("ROCKETBOSS") && script.include?("Giovanni")
     puts "      ^ Giovanni battle (Oak Path)"
   elsif script.include?("ROCKETEXEC_Archer") && script.include?("Archer")
     puts "      ^ Archer battle (Giovanni Path)"
-    # Verify battle index
-    if script.include?(",true,1,false")
+    if args[-2] == "1"
       puts "      ^ Battle index 1 (correct)"
     else
       errors << "Event 4: Archer battle index doesn't match version 1"
@@ -146,6 +221,15 @@ dep_remove = cmds.count { |c| [355, 655].include?(c.code) && c.parameters[0].to_
 puts "  pbRemoveDependency calls: #{dep_remove}"
 if dep_remove < 2
   errors << "Event 4: Expected pbRemoveDependency in both battle-lost branches, found #{dep_remove}"
+end
+# The follower is removed before the battle, so every later removal must be
+# guarded on the follower still being there (E4 loss branches, E10 cleanup).
+[[4, cmds], [10, modified.events[10].pages[0].list]].each do |eid, list|
+  list.each_with_index do |c, i|
+    next unless [355, 655].include?(c.code) && c.parameters[0].to_s.include?("pbRemoveDependency")
+    next if c.parameters[0].to_s.include?("pbGetDependency")
+    errors << "Event #{eid} cmd#{i}: pbRemoveDependency is not guarded by pbGetDependency (the follower may already be gone)"
+  end
 end
 
 # Check Switch 1130 is set ON in both paths
@@ -227,6 +311,84 @@ end
 switch_630 = cmds8.any? { |c| c.code == 121 && c.parameters[0] == 630 }
 puts "  Sets Switch 630: #{switch_630}"
 warnings << "Event 8: Missing Switch 630 set" unless switch_630
+
+# === VALIDATE SCRIPT REFERENCES RESOLVE AT RUNTIME ===
+# These are the checks that would have caught the original fork bug: the
+# Giovanni Path branch referenced a PBTrainers constant that does not exist,
+# so choosing it raised NameError in-game and only the Oak Path was playable.
+puts "\n=== Validating Script References ==="
+pbtrainers_path = File.join(data_dir, "Scripts", "049_Compatibility", "PBTrainers.rb")
+known_consts = File.exist?(pbtrainers_path) ? File.read(pbtrainers_path).scan(/^\s*([A-Z]\w*)\s*=/).flatten : nil
+
+module GameData
+  class TrainerType; end unless const_defined?(:TrainerType, false)
+  class Trainer; end unless const_defined?(:Trainer, false)
+  class Species; end unless const_defined?(:Species, false)
+end
+load_dat = lambda do |name|
+  path = File.join(data_dir, name)
+  File.exist?(path) ? (Marshal.load(File.binread(path)) rescue nil) : nil
+end
+trainer_types = load_dat.call("trainer_types.dat")
+trainers = load_dat.call("trainers.dat")
+
+[["Event 4", cmds], ["Event 10", cmds10]].each do |name, cmdlist|
+  cmdlist.each_with_index do |cmd, i|
+    script = if [355, 655].include?(cmd.code)
+               cmd.parameters[0].to_s
+             elsif cmd.code == 111 && cmd.parameters[0] == 12
+               cmd.parameters[1].to_s
+             end
+    if script
+      script.scan(/PBTrainers::(\w+)/).flatten.each do |const|
+        if known_consts && !known_consts.include?(const)
+          errors << "#{name} cmd#{i}: PBTrainers::#{const} is not defined (NameError at runtime)"
+        end
+      end
+      if script =~ /pbTrainerBattle\((:\w+|PBTrainers::\w+)\s*,\s*"([^"]+)"(?:\s*,[^,]*,[^,]*,\s*(\d+))?/
+        type_ref, tr_name, version = $1, $2, ($3 || 0).to_i
+        if type_ref.start_with?(":")
+          type_sym = type_ref[1..].to_sym
+          if trainer_types && !trainer_types.key?(type_sym)
+            errors << "#{name} cmd#{i}: trainer type #{type_ref} not in trainer_types.dat"
+          elsif trainers && !trainers.key?([type_sym, tr_name, version])
+            warnings << "#{name} cmd#{i}: trainer [#{type_ref}, #{tr_name}, #{version}] not in trainers.dat (run tools/add_trainer.rb first?)"
+          else
+            puts "  #{name} cmd#{i}: #{type_ref} \"#{tr_name}\" v#{version} resolves"
+          end
+        end
+      end
+    end
+
+    # A switch conditional needs [0, switch_id, 0=ON|1=OFF]. If the third
+    # parameter is missing the interpreter treats it as "is OFF", silently
+    # inverting the branch.
+    if cmd.code == 111 && cmd.parameters[0] == 0 && ![0, 1].include?(cmd.parameters[2])
+      errors << "#{name} cmd#{i}: switch conditional #{cmd.parameters.inspect} is missing its ON/OFF parameter (branch will be inverted)"
+    end
+  end
+end
+
+# === VALIDATE EVENT IDS REFERENCED BY SCRIPTS EXIST ON THE FORK MAP ===
+# pbCallBub(2,N) silently shows no bubble when event N is missing, and
+# pbRemoveDependency($game_map.events[N]) receives nil. Map 807 lacks
+# both Blue events (21, 29), so this matters whenever the fork map changes.
+puts "\n=== Validating Event References ==="
+[["Event 4", cmds], ["Event 8", cmds8], ["Event 10", cmds10]].each do |name, cmdlist|
+  cmdlist.each_with_index do |cmd, i|
+    next unless [355, 655].include?(cmd.code)
+    text = cmd.parameters[0].to_s
+    ids = text.scan(/pbCallBub\(\s*\d+\s*,\s*(\d+)/).flatten + text.scan(/eventID\s*=\s*(\d+)/).flatten +
+          text.scan(/\$game_map\.events\[(\d+)\]/).flatten
+    ids.map(&:to_i).uniq.each do |eid|
+      if modified.events[eid]
+        puts "  #{name} cmd#{i}: event #{eid} (#{modified.events[eid].name}) exists"
+      else
+        errors << "#{name} cmd#{i}: script references event #{eid}, which does not exist on Map #{FORK_MAP}"
+      end
+    end
+  end
+end
 
 # === VALIDATE INDENT NESTING ===
 puts "\n=== Validating Command Nesting ==="

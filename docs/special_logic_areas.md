@@ -49,7 +49,7 @@ These areas require scripting beyond simple dialogue replacement. Per project di
 **What needs scripting:**
 - Existing Rocket events reframed (dialogue-only for most)
 - The record-destruction sequence: Rockets destroying evidence. Player finds a "Project M" reference before it's destroyed. This can be a dialogue event with a timed reveal.
-- Mr. Fuji's positional choice (Switch 1150): 4-option choice box affecting later dialogue
+- Mr. Fuji's positional choice (Switches 1135-1138, Variable 341): 4-option choice box affecting later dialogue
 
 **Simplified approach:**
 - Keep existing Tower structure and ghost/Channeler encounters
@@ -67,7 +67,7 @@ Rival dialogue splits after Saffron. Encounters at:
 - **Victory Road** — Oak Path vs Giovanni Path + player choice
 - **Champion's Chamber** — Two complete dialogue tracks
 
-**Scripting:** Each uses the main path switch (Switch 1200 = Oak Path, Switch 1201 = Giovanni Path) to select between page variants. The existing rival events likely already have multi-page structures.
+**Scripting:** Each branches in-page on the path switch: `111 [0, 1131, 0]` (Switch 1131 `SYNTH_GIOVANNI_PATH` ON = Giovanni Path, else Oak Path). There is no separate Oak-path switch. The injector cannot add pages, so the branch lives inside the page the player actually triggers. See `docs/switch_variable_plan.md`.
 
 **Simplified approach:** Use page conditions based on the path switch. Each rival event gets two pages: one for Oak Path, one for Giovanni Path. Standard RPG Maker page-switching, no custom scripts needed.
 
@@ -93,7 +93,7 @@ Rival dialogue splits after Saffron. Encounters at:
 **The game's defining moment.** The player chooses between fighting Giovanni or chasing the Master Ball.
 
 **Core mechanics needed:**
-1. **The choice event:** Show Choices command setting the path switch (Switch 1200/1201)
+1. **The choice event:** Show Choices command setting the path switches (1130 `SYNTH_FORK_CHOSEN` ON on both branches, 1131 `SYNTH_GIOVANNI_PATH` ON on the Giovanni branch); implemented on Map 757 E4
 2. **Route divergence:** After the choice, the player is directed to one of two rooms/events:
    - Oak Path: Giovanni boss fight (existing boss, new dialogue)
    - Giovanni Path: Archer boss fight (NEW boss trainer)

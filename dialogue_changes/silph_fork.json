@@ -1,6 +1,6 @@
 {
   "_implementation_notes": [
-    "SILPH CO. 11F (MAP 807) -- THE FORK",
+    "SILPH CO. 11F (MAP 757) -- THE FORK",
     "",
     "This file implements the pivotal Synthesis choice on Silph Co 11F.",
     "The player decides whether to fight Giovanni (Oak Path) or chase",
@@ -12,7 +12,9 @@
     "    - replace_commands 28-58: replaces entire battle sequence with",
     "      a branching version based on player choice",
     "    - Oak Path: ROCKETBOSS Giovanni battle (same trainer call)",
-    "    - Giovanni Path: ROCKETEXEC_M Archer battle (existing trainer)",
+    "    - Giovanni Path: :ROCKETEXEC_Archer v1 battle (added by tools/add_trainer.rb).",
+    "      Must be the SYMBOL form -- PBTrainers::ROCKETEXEC_Archer is not a defined",
+    "      constant and raises NameError when the branch runs.",
     "    - Sets Switch 1130 (SYNTH_FORK_CHOSEN) = ON after battle",
     "    - Oak Path: Switch 1131 stays OFF (default)",
     "    - Giovanni Path: Switch 1131 = ON",
@@ -39,7 +41,7 @@
     "Line length limit: ~42 characters per line."
   ],
   "maps": {
-    "807": {
+    "757": {
       "name": "11F",
       "events": {
         "8": {
@@ -52,9 +54,9 @@
                   "start_index": 2,
                   "type": "text",
                   "lines": [
-                    "The machine produced three",
-                    "Master Balls before it",
-                    "seized. Three. You promised",
+                    "The machine produced one",
+                    "Master Ball before it",
+                    "seized. One. You promised",
                     "hundreds."
                   ]
                 },
@@ -106,13 +108,15 @@
                   ]
                 },
                 {
-                  "start_index": 29,
-                  "type": "text",
-                  "lines": [
-                    "Very well. But know this:",
-                    "three Master Balls will",
-                    "suffice for now. The League",
-                    "won't know what hit them."
+                  "start_index": 28,
+                  "type": "insert_commands",
+                  "_note": "Map 757 E8 has no Giovanni line after the chairman (Map 807 had one at c28-31). Inserted before the c28 move route, where 807 placed it.",
+                  "commands": [
+                    {"code": 355, "indent": 0, "parameters": ["pbCallBub(2,1,true) #GIOVANNI"]},
+                    {"code": 101, "indent": 0, "parameters": ["Very well. But know this:"]},
+                    {"code": 401, "indent": 0, "parameters": ["one Master Ball will"]},
+                    {"code": 401, "indent": 0, "parameters": ["suffice for now. The League"]},
+                    {"code": 401, "indent": 0, "parameters": ["won't know what hit them."]}
                   ]
                 }
               ]
@@ -187,8 +191,13 @@
                     {"code": 101, "indent": 1, "parameters": ["Admirable. Let me show you"]},
                     {"code": 401, "indent": 1, "parameters": ["what conviction looks like."]},
 
+                    {"code": 108, "indent": 1, "parameters": ["Player fights alone: Blue leaves before the battle (follower removed, partner deregistered, 628 OFF), the calls vanilla 757 E10/E16 use when he leaves."]},
+                    {"code": 355, "indent": 1, "parameters": ["ev = $game_map.events[29]"]},
+                    {"code": 655, "indent": 1, "parameters": ["pbRemoveDependency(ev) if ev && pbGetDependency(\"Blue\")"]},
+                    {"code": 355, "indent": 1, "parameters": ["pbDeregisterPartner"]},
+                    {"code": 121, "indent": 1, "parameters": [628, 628, 1]},
                     {"code": 355, "indent": 1, "parameters": ["$PokemonGlobal.nextBattleBGM=\"Rocket Boss Giovanni\""]},
-                    {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(PBTrainers::ROCKETBOSS,\"Giovanni\",_I(\"...You fight like someone who believes.\"),true,4,false)"]},
+                    {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(PBTrainers::ROCKETBOSS,\"Giovanni\",_I(\"...You fight like someone who believes.\"),false,4,false)"]},
 
                     {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,1) #GIOVANNI"]},
                     {"code": 101, "indent": 2, "parameters": ["You chose to face me"]},
@@ -196,9 +205,7 @@
                     {"code": 401, "indent": 2, "parameters": ["everything I need to know."]},
 
                     {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,1) #GIOVANNI"]},
-                    {"code": 101, "indent": 2, "parameters": ["Three Master Balls. That"]},
-                    {"code": 401, "indent": 2, "parameters": ["was always enough. The"]},
-                    {"code": 401, "indent": 2, "parameters": ["League won't see us coming."]},
+                    {"code": 101, "indent": 2, "parameters": ["One Master Ball. One"]}, {"code": 401, "indent": 2, "parameters": ["was always enough. Ask"]}, {"code": 401, "indent": 2, "parameters": ["your friend what it weighs."]},
 
                     {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,1) #GIOVANNI"]},
                     {"code": 101, "indent": 2, "parameters": ["We'll meet again, \\PN."]},
@@ -213,8 +220,8 @@
                     {"code": 411, "indent": 1, "parameters": []},
 
                     {"code": 108, "indent": 2, "parameters": ["Battle lost - cleanup"]},
-                    {"code": 355, "indent": 2, "parameters": ["eventID=29"]},
-                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency($game_map.events[eventID])"]},
+                    {"code": 355, "indent": 2, "parameters": ["ev = $game_map.events[29]"]},
+                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency(ev) if ev && pbGetDependency(\"Blue\")"]},
                     {"code": 355, "indent": 2, "parameters": ["pbDeregisterPartner"]},
                     {"code": 121, "indent": 2, "parameters": [629, 629, 0]},
                     {"code": 121, "indent": 2, "parameters": [628, 628, 1]},
@@ -239,8 +246,13 @@
                     {"code": 401, "indent": 1, "parameters": ["escort our guest to the"]},
                     {"code": 401, "indent": 1, "parameters": ["prototype room."]},
 
-                    {"code": 355, "indent": 1, "parameters": ["$PokemonGlobal.nextBattleBGM=\"Rocket Boss Giovanni\""]},
-                    {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(PBTrainers::ROCKETEXEC_Archer,\"Archer\",_I(\"You shouldn't have come here.\"),true,1,false)"]},
+                    {"code": 108, "indent": 1, "parameters": ["Player fights alone: Blue leaves before the battle (follower removed, partner deregistered, 628 OFF), the calls vanilla 757 E10/E16 use when he leaves."]},
+                    {"code": 355, "indent": 1, "parameters": ["ev = $game_map.events[29]"]},
+                    {"code": 655, "indent": 1, "parameters": ["pbRemoveDependency(ev) if ev && pbGetDependency(\"Blue\")"]},
+                    {"code": 355, "indent": 1, "parameters": ["pbDeregisterPartner"]},
+                    {"code": 121, "indent": 1, "parameters": [628, 628, 1]},
+                    {"code": 355, "indent": 1, "parameters": ["$PokemonGlobal.nextBattleBGM=\"Team Rocket Battle\""]},
+                    {"code": 111, "indent": 1, "parameters": [12, "pbTrainerBattle(:ROCKETEXEC_Archer,\"Archer\",_I(\"You shouldn't have come here.\"),false,1,false)"]},
 
                     {"code": 355, "indent": 2, "parameters": ["pbCallBub(2,@event_id)"]},
                     {"code": 101, "indent": 2, "parameters": ["Giovanni was right about"]},
@@ -251,6 +263,18 @@
                     {"code": 401, "indent": 2, "parameters": ["is yours. I hope you know"]},
                     {"code": 401, "indent": 2, "parameters": ["what you're doing with it."]},
 
+                    {"code": 108, "indent": 2, "parameters": ["Giovanni path: the one Master Ball (1173 guards it; the Oak path gets it from the rival at the Champion)."]},
+                    {"code": 111, "indent": 2, "parameters": [0, 1173, 1]},
+                    {"code": 355, "indent": 3, "parameters": ["pbMEPlay(\"Item get\")"]},
+                    {"code": 355, "indent": 3, "parameters": ["$PokemonBag.pbStoreItem(:MASTERBALL)"]},
+                    {"code": 101, "indent": 3, "parameters": ["\\PN obtained the"]},
+                    {"code": 401, "indent": 3, "parameters": ["Master Ball."]},
+                    {"code": 101, "indent": 3, "parameters": ["The only device capable"]},
+                    {"code": 401, "indent": 3, "parameters": ["of capturing a god."]},
+                    {"code": 121, "indent": 3, "parameters": [1173, 1173, 0]},
+                    {"code": 0, "indent": 3, "parameters": []},
+                    {"code": 412, "indent": 2, "parameters": []},
+
                     {"code": 121, "indent": 2, "parameters": [1130, 1130, 0]},
                     {"code": 355, "indent": 2, "parameters": ["pbSEPlay(\"BW_flee\",65,60)"]},
                     {"code": 121, "indent": 2, "parameters": [228, 228, 0]},
@@ -259,8 +283,8 @@
                     {"code": 411, "indent": 1, "parameters": []},
 
                     {"code": 108, "indent": 2, "parameters": ["Battle lost - cleanup"]},
-                    {"code": 355, "indent": 2, "parameters": ["eventID=29"]},
-                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency($game_map.events[eventID])"]},
+                    {"code": 355, "indent": 2, "parameters": ["ev = $game_map.events[29]"]},
+                    {"code": 655, "indent": 2, "parameters": ["pbRemoveDependency(ev) if ev && pbGetDependency(\"Blue\")"]},
                     {"code": 355, "indent": 2, "parameters": ["pbDeregisterPartner"]},
                     {"code": 121, "indent": 2, "parameters": [629, 629, 0]},
                     {"code": 121, "indent": 2, "parameters": [628, 628, 1]},
@@ -288,12 +312,22 @@
               "conditions": { "switch1_id": 228 },
               "dialogue_blocks": [
                 {
+                  "_comment": "Vanilla c23-24 removes Blue's follower. E4 already removed it before the fork battle, so only remove it if it is still there.",
+                  "start_index": 23,
+                  "end_index": 24,
+                  "type": "replace_commands",
+                  "commands": [
+                    {"code": 355, "indent": 0, "parameters": ["ev = $game_map.events[29]"]},
+                    {"code": 655, "indent": 0, "parameters": ["pbRemoveDependency(ev) if ev && pbGetDependency(\"Blue\")"]}
+                  ]
+                },
+                {
                   "_comment": "Replace commands 4-20 (all dialogue) with path-dependent branch on Switch 1131",
                   "start_index": 4,
                   "end_index": 20,
                   "type": "replace_commands",
                   "commands": [
-                    {"code": 111, "indent": 0, "parameters": [0, 1131]},
+                    {"code": 111, "indent": 0, "parameters": [0, 1131, 0]},
 
                     {"code": 108, "indent": 1, "parameters": ["=== GIOVANNI PATH (Switch 1131 ON) ==="]},
 
@@ -340,10 +374,7 @@
                     {"code": 401, "indent": 1, "parameters": ["looked... shaken."]},
 
                     {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,21) #BLUE"]},
-                    {"code": 101, "indent": 1, "parameters": ["I grabbed the Master Ball"]},
-                    {"code": 401, "indent": 1, "parameters": ["prototype. Only three"]},
-                    {"code": 401, "indent": 1, "parameters": ["were made. The chairman"]},
-                    {"code": 401, "indent": 1, "parameters": ["says it's safer with us."]},
+                    {"code": 101, "indent": 1, "parameters": ["I grabbed the Master Ball."]}, {"code": 401, "indent": 1, "parameters": ["The only one. The chairman"]}, {"code": 401, "indent": 1, "parameters": ["says it's safer with me."]},
 
                     {"code": 355, "indent": 1, "parameters": ["pbCallBub(2,21) #BLUE"]},
                     {"code": 101, "indent": 1, "parameters": ["Fusions, Master Balls,"]},

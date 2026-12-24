@@ -244,9 +244,20 @@ end
 def main
   # --all mode: validate all dialogue_changes/*.json files against a data dir
   if ARGV[0] == "--all"
+    # Retired. It read an injected Data/ at the JSON's start_index values, but
+    # those are indices into the ORIGINAL pages; every insert or replace shifts
+    # the commands after it, so a clean build reported ~300 false failures.
+    # tools/validate_paths.rb injects every file in memory from the originals
+    # and checks where each block really lands (plus much more).
+    unless ARGV.include?("--legacy")
+      $stderr.puts "validate_injection.rb --all is retired (it compared injected maps at original"
+      $stderr.puts "indices and gave false failures). Use instead:"
+      $stderr.puts "  ruby tools/validate_paths.rb <game_root>"
+      exit 2
+    end
     data_dir = ARGV[1]
     unless data_dir && Dir.exist?(data_dir)
-      $stderr.puts "Usage: ruby tools/validate_injection.rb --all <data_dir>"
+      $stderr.puts "Usage: ruby tools/validate_injection.rb --all <data_dir> --legacy"
       exit 1
     end
     dialogue_dir = File.join(File.dirname(__FILE__), "..", "dialogue_changes")

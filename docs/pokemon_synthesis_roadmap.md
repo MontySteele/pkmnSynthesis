@@ -143,7 +143,7 @@ Emotionally critical. ~5,000–8,000 words.
 
 The journals are a unique writing challenge — they need to tell a compelling story in scattered, out-of-order fragments that reward exploration. ~5,000–8,000 words.
 
-**Status:** Dialogue JSON written (`cinnabar_island.json` — 6 maps, 21 events). Covers gym, mansion, lab, and town NPCs. Blaine framed as haunted Mewtwo project leader. Gym has insert_commands choice block (Switches 1156-1158, Var 347).
+**Status:** Dialogue JSON written (`cinnabar_island.json` — 6 maps, 21 events). Covers gym, mansion, lab, and town NPCs. Blaine framed as haunted Mewtwo project leader. Gym has insert_commands choice block (Switches 1170-1172, Var 347).
 
 ### 2D. Indigo Plateau + Endings
 - Elite Four pre-battle dialogue (Agatha's Mewtwo awareness)
@@ -183,7 +183,7 @@ The "tutorial" section. Tonally the simplest — warm, innocent, small cracks. ~
 
 ~3,000–5,000 words.
 
-**Status:** Dialogue JSON written (`celadon_city.json` — 9 maps, 39 events). Covers gym, Game Corner, Dept Store, Route 7. Erika gym has insert_commands choice block (Switches 1147-1149, Var 344). Rocket Hideout and Sewers not yet covered.
+**Status:** Dialogue JSON written (`celadon_city.json` — 9 maps, 39 events). Covers gym, Game Corner, Dept Store, Route 7. Erika gym has insert_commands choice block (Switches 1161-1163, Var 348). Rocket Hideout and Sewers not yet covered.
 
 ### 2I. Fuchsia City + Safari Zone
 - Koga's gym dialogue
@@ -193,7 +193,7 @@ The "tutorial" section. Tonally the simplest — warm, innocent, small cracks. ~
 
 ~2,000–4,000 words.
 
-**Status:** Dialogue JSON written (`fuchsia_city.json` — 6 maps, 21 events). Covers city, gym, Safari Zone gate, Routes 12-13. Koga gym has insert_commands choice block (Switches 1153-1155, Var 346). Rival path-variant encounter still needs SPECIAL_LOGIC handling.
+**Status:** Dialogue JSON written (`fuchsia_city.json` — 6 maps, 21 events). Covers city, gym, Safari Zone gate, Routes 12-13. Koga gym has insert_commands choice block (Switches 1167-1169, Var 346). Rival path-variant encounter still needs SPECIAL_LOGIC handling.
 
 ### 2J. Viridian City (return)
 - Giovanni's gym (both paths — already drafted in 1C)

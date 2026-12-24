@@ -12,8 +12,8 @@
     "",
     "Map 152: Saffron City Gym. Sabrina (event 92) fully rewritten.",
     "Pre-battle: prophet/test framing. Post-battle: Mewtwo hint.",
-    "Post-Silph page (switch 1152) added via insert_commands at",
-    "index 10 on page 1. Uses Switches 1150-1152, Variable 345.",
+    "Post-Silph branch (switch 1130, SYNTH_FORK_CHOSEN) added via insert_commands at",
+    "index 10 on page 1. Sets Switches 1164-1166, Variable 345.",
     "Gym trainers rewritten to reflect Sabrina's anti-fusion stance.",
     "",
     "Map 191: Fighting Dojo. Karate Master and fighters rewritten",
@@ -1172,9 +1172,9 @@
                 {
                   "start_index": 10,
                   "type": "insert_commands",
-                  "_comment": "Post-Silph: Sabrina senses Mewtwo. Checks Switch 1152 (SYNTH_SILPH_COMPLETE). If ON, she speaks about what she's always known. Includes a choice: what does the player think drives Sabrina's isolation? Sets Variable 345 (SYNTH_SABRINA_INSIGHT) and Switches 1150-1152.",
+                  "_comment": "Post-Silph: Sabrina senses Mewtwo. Checks Switch 1130 (SYNTH_FORK_CHOSEN: Silph done, either path). If ON, she speaks about what she's always known. Includes a choice: what does the player think drives Sabrina's isolation? Sets Variable 345 (SYNTH_SABRINA_INSIGHT) and Switches 1150-1152.",
                   "commands": [
-                    {"code": 111, "indent": 0, "parameters": [0, 1152, 0]},
+                    {"code": 111, "indent": 0, "parameters": [0, 1130, 0]},
 
                     {"code": 101, "indent": 1, "parameters": ["You came back. I knew you"]},
                     {"code": 401, "indent": 1, "parameters": ["would. The noise has changed."]},
@@ -1203,7 +1203,7 @@
 
                     {"code": 402, "indent": 1, "parameters": [0, "Fear."]},
                     {"code": 122, "indent": 2, "parameters": [345, 345, 0, 0, 1]},
-                    {"code": 121, "indent": 2, "parameters": [1150, 1150, 0]},
+                    {"code": 121, "indent": 2, "parameters": [1164, 1164, 0]},
                     {"code": 101, "indent": 2, "parameters": ["Fear. Yes. I am afraid of"]},
                     {"code": 401, "indent": 2, "parameters": ["what I feel in that cave."]},
                     {"code": 401, "indent": 2, "parameters": ["Anyone who could sense it"]},
@@ -1211,7 +1211,7 @@
 
                     {"code": 402, "indent": 1, "parameters": [1, "Responsibility."]},
                     {"code": 122, "indent": 2, "parameters": [345, 345, 0, 0, 2]},
-                    {"code": 121, "indent": 2, "parameters": [1151, 1151, 0]},
+                    {"code": 121, "indent": 2, "parameters": [1165, 1165, 0]},
                     {"code": 101, "indent": 2, "parameters": ["Responsibility. You think I"]},
                     {"code": 401, "indent": 2, "parameters": ["owed someone a warning. Maybe"]},
                     {"code": 401, "indent": 2, "parameters": ["you're right. Maybe I failed"]},
@@ -1219,7 +1219,7 @@
 
                     {"code": 402, "indent": 1, "parameters": [2, "You were protecting it."]},
                     {"code": 122, "indent": 2, "parameters": [345, 345, 0, 0, 3]},
-                    {"code": 121, "indent": 2, "parameters": [1152, 1152, 0]},
+                    {"code": 121, "indent": 2, "parameters": [1166, 1166, 0]},
                     {"code": 101, "indent": 2, "parameters": ["...Protecting it. That is"]},
                     {"code": 401, "indent": 2, "parameters": ["closer to the truth than you"]},
                     {"code": 401, "indent": 2, "parameters": ["know. It is suffering. It did"]},

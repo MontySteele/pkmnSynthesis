@@ -4,6 +4,33 @@
 
 Pokemon: Synthesis is a narrative overhaul mod for **Pokemon Infinite Fusion** (an RPG Maker XP fangame). It replaces dialogue across 300+ maps with an original story. The mod works by injecting modified dialogue into the original game's `.rxdata` files using custom Ruby tooling.
 
+## How Claude Works Here (orchestrator and subagents)
+
+Adapted from the GItS repo's rules (owner, 2026-11-27).
+
+- **The main session orchestrates.** It holds the plan, makes story and design
+  judgements, briefs subagents, and reads their reports. It does not pull large
+  files, map dumps or long logs into its own context: that work is delegated and
+  only the conclusion comes back.
+- **Model routing. Every brief names its `model`.**
+  - **Fable agents: never without the owner's explicit approval.** Ask first.
+  - **Opus subagents do the coding jobs:** tools, the injector, validators, the
+    play harness, event and switch wiring, builds, and anything that decides how
+    the game behaves.
+  - **Sonnet is preferred for well-scoped work:** doc sync, censuses and counts,
+    log reads, mechanical JSON edits with a stated rule, and playtest seats.
+  - **Haiku** only for single-value lookups or running one named script.
+- **Story writing is not delegated.** New dialogue, route design and tone calls
+  belong to the main session with the owner. Subagents wire text that exists.
+- **Briefs** state the goal, what done looks like, what is already ruled out,
+  which files to read, and the checks to run. A subagent has no other context.
+- **Reports** say what was run against what was only read, and state a failure
+  as plainly as a success. The main session verifies before relaying.
+- **Do not commit or push unless the owner asks.** Stage files by name.
+- **Playtest seats** play through `tools/harness/` on a disposable lane. A seat
+  never touches the owner's real saves in `%APPDATA%\infinitefusion`, and a
+  seat's run is evidence about the build, not a save of record.
+
 ## Repository Layout
 
 ```
@@ -11,7 +38,9 @@ dialogue_changes/       # 59 JSON files defining dialogue modifications per map/
 tools/                  # Ruby scripts for injection, validation, patching, and testing
 docs/                   # Story bible, city plans, roadmap, technical reference
 game_data/              # CLONED AT BUILD TIME — the original Pokemon Infinite Fusion repo
-                        #   (git clone --depth 1 from infinitefusion/infinitefusion-e18)
+                        #   (infinitefusion/infinitefusion-e18, pinned to commit 064a0966 and
+                        #   fetched by sha; .originals/ holds every map, CommonEvents and
+                        #   trainers.dat as shipped, and injected data is never backed up)
                         #   This is the working copy that gets modified by injection.
 build_and_launch.sh     # Main entry point: clone game, build mkxp-z, inject dialogue, launch
 play.bat                # Windows: auto-installs deps + runs build_and_launch.sh
@@ -26,7 +55,7 @@ play.bat                # Windows: auto-installs deps + runs build_and_launch.sh
 4. **Inject** all dialogue from `dialogue_changes/*.json` into `game_data/Data/`
 5. **Launch** the game
 
-Key flags: `--inject` (re-inject only), `--launch` (launch only), `--build-only`, `--dry-run`, `--mobile`
+Key flags: `--inject` (re-inject only; clones the pinned game first if `game_data/` is missing), `--launch` (launch only), `--build-only`, `--dry-run`, `--mobile`
 
 ## Mobile Build (JoiPlay / Android)
 
@@ -88,19 +117,21 @@ The root cause: JoiPlay may load **`libmkxp30.so` (Ruby 3.0)**, not just `libmkx
 
 | Tool | Purpose |
 |------|---------|
-| `tools/inject_dialogue.rb` | Injects dialogue JSON into .rxdata map files |
+| `tools/inject_dialogue.rb` | Injects dialogue JSON into .rxdata map files; also set_condition, append_pages, new_events (see its header) |
+| `tools/test_inject_structure.rb` | Unit tests for the injector page-structure features |
 | `tools/extract_dialogue.rb` | Extracts all dialogue from .rxdata to JSON |
 | `tools/patch_scripts_for_joiplay.rb` | Patches Ruby 2.0+ syntax → Ruby 1.9 for JoiPlay |
 | `tools/validate_ruby18_compat.rb` | Validates patched scripts for Ruby 1.9 compatibility |
 | `tools/test_joiplay_patches.rb` | Unit tests for the JoiPlay patcher transforms |
 | `tools/validate_conflicts.rb` | Checks for cross-file dialogue injection conflicts |
-| `tools/validate_fork.rb` | Verifies Silph Co. story fork logic |
-| `tools/validate_switches.rb` | Checks switch/variable collision safety |
-| `tools/validate_injection.rb` | Validates injection JSON structure |
-| `tools/pre_validate.rb` | Pre-commit validation |
+| `tools/validate_fork.rb` | Verifies Silph Co. story fork logic (and that the fork map is the 7F pad destination) |
+| `tools/validate_paths.rb` | Story-path validator over a full in-memory injection (see Running Validators) |
+| `tools/validate_switches.rb` | Base game (originals, all maps, common events, scripts) never uses switches 1126-1201 or variables 334+ |
+| `tools/validate_injection.rb` | Per-file check of an injected map; `--all` is retired (wrong indices), use validate_paths |
+| `tools/pre_validate.rb` | Event/page/index existence; with `--game-root game_data` also runs test_inject_structure, validate_paths and validate_fork (CI does) |
 | `tools/smoke_test.rb` | Quick smoke test of core functionality |
 | `tools/reindex_dialogue.rb` | Reindexes dialogue entries |
-| `tools/add_trainer.rb` | Trainer editing utility |
+| `tools/add_trainer.rb` | Adds Silph Archer (ROCKETEXEC_Archer v1) to trainers.dat, trainers_expert.dat and trainers_remix.dat (run by the build) |
 | `tools/rpgmaker_stubs.rb` | RGSS class stubs for loading .rxdata outside RPG Maker |
 
 ## Running Validators
@@ -112,6 +143,9 @@ ruby tools/validate_ruby18_compat.rb game_data/Data/Scripts
 # JoiPlay patcher unit tests
 ruby tools/test_joiplay_patches.rb
 
+# Injector page-structure unit tests
+ruby tools/test_inject_structure.rb
+
 # Dialogue conflict check
 ruby tools/validate_conflicts.rb
 
@@ -120,6 +154,13 @@ ruby tools/validate_fork.rb game_data
 
 # Switch collision safety
 ruby tools/validate_switches.rb game_data
+
+# Story paths: injects ALL JSON into an in-memory copy of game_data/.originals and
+# checks block landing (no fuzzy hits, no collisions), reachability with switch 825 ON,
+# page shadowing, unsatisfiable conditions, scripts/trainers, the switch registry in
+# docs/switch_variable_plan.md, _variant blocks, required 1131 beats, autorun exits and
+# stray message escapes. Read-only; known-open items are listed in KNOWN_OPEN.
+ruby tools/validate_paths.rb game_data [--verbose]
 
 # Full dry-run injection
 ./build_and_launch.sh --dry-run

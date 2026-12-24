@@ -51,7 +51,7 @@
 | `vermilion_city.json` | 16, 19, 24, 25, 26, 27 | Ready |
 | `vermilion_fill.json` | 155, 161, 226, 394, 395, 463, 464, 546 | Ready |
 | `route8_fill.json` | 409, 410, 411 | Ready |
-| `celadon_city.json` | 95, 405, 413, 414, 432-436 | Ready |
+| `celadon_city.json` | 95, 405, 413, 542, 432-436 | Ready |
 | `saffron_city.json` | 108, 152, 191 | Ready |
 | `fuchsia_city.json` | 159, 437, 445, 472, 473, 479 | Ready |
 | `cinnabar_island.json` | 98, 173, 187, 206, 209, 221 | Ready |
@@ -76,7 +76,7 @@
 | `silph_floors_fill_part1.json` | 121, 212, 660, 661, 662 | Ready |
 | `silph_floors_fill_part2.json` | 663, 758, 665 | Ready |
 | `silph_floors_fill_part3.json` | 666, 667, 668 | Ready |
-| `silph_fork.json` | 807 | Ready |
+| `silph_fork.json` | 757 | Ready (moved from 807, which the player never reaches) |
 | `lance_fill.json` | 318 | Ready |
 | `pokemon_tower_fill.json` | 400, 401, 402, 403, 467, 468, 469 | Ready |
 | `elite_four_fill.json` | 303, 314, 315, 316, 317, 341 | Ready |
@@ -423,8 +423,8 @@
 |--------|------|----------|----------|--------|
 | 095 | Celadon City (overworld) | 55 | 266 | READY |
 | 408 | Pokemon Center | 9 | 80 | READY |
-| 414 | Celadon City Gym | 9 | 104 | READY |
-| 542 | Celadon City Gym (rematch) | 9 | 118 | READY |
+| 414 | Celadon City Gym (unreachable copy, left vanilla) | 9 | 104 | - |
+| 542 | Celadon City Gym (the live gym; first fight and after) | 9 | 118 | READY |
 | 405 | Game Corner | 39 | 91 | READY |
 | 510 | Game Corner (basement) | 2 | 102 | READY |
 | 406 | Celadon Cafe | 9 | 170 | READY |
@@ -552,7 +552,7 @@
 | 666 | 8F | 24 | 79 | READY |
 | 667 | 9F | 28 | 72 | READY |
 | 668 | 10F | 22 | 34 | READY |
-| 807 | 11F (alt/event) | 8 | 63 | READY |
+| 807 | 11F (alt/event) | 8 | 63 | DEAD TWIN: left vanilla (sealed region, no transfer reaches E4/E8/E10) |
 | 658 | new (Silph 1F) | 0 | 0 | SKIP |
 | 131 | 9F --old-- | 26 | 134 | SKIP |
 | 305 | 11F.old | 27 | 140 | SKIP |
@@ -847,8 +847,8 @@ Maps: 033, 067-071, 073, 094, 100, 118, 129, 131, 134, 139, 150, 157, 160,
 
 | Area | Maps | Scripting Needed |
 |------|------|-----------------|
-| Pokemon Tower | 400-403, 467-469 | Mr. Fuji choice (Switch 1150), Project M journal event |
-| Rival Path-Variants | Fuchsia (472), Victory Road (306), Champion (328) | Page conditions on path switch (1200/1201) |
+| Pokemon Tower | 400-403, 467-469 | Mr. Fuji choice (Switches 1135-1138, Var 341), Project M journal event |
+| Rival Path-Variants | Fuchsia (472), Victory Road (306), Champion (328) | In-page branch on path switch 1131 |
 | Giovanni's Gym | 085 | Two pages, path switch |
 | Blaine's Gym | 221 | Two pages, path switch |
 

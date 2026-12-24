@@ -596,7 +596,7 @@ The boss floor is the mechanical heart of the fork. Current events:
 | 37 | EV037 | Evaluate |
 | 60 | EV060 | Evaluate |
 
-**Map 807 (alternate 11F):** Contains a parallel set of events (giovanni-controller at event 8, Teleport_switch at event 16). This map may serve as the post-completion state of 11F or an alternate layout. Evaluate whether it can be used for one of the two fork paths (e.g., use Map 757 for Oak Path events and Map 807 for Giovanni Path events, with a transfer between them at the fork). This would simplify conditional branching by putting each path's events on a separate map entirely — but adds a map transfer, which may be more complex than in-event branching on a single map. **Decision deferred to implementation.**
+**Map 807 (alternate 11F):** Contains a parallel set of events (giovanni-controller at event 8, Teleport_switch at event 16). This map may serve as the post-completion state of 11F or an alternate layout. Evaluate whether it can be used for one of the two fork paths (e.g., use Map 757 for Oak Path events and Map 807 for Giovanni Path events, with a transfer between them at the fork). This would simplify conditional branching by putting each path's events on a separate map entirely — but adds a map transfer, which may be more complex than in-event branching on a single map. **Decided (2026-11-27): the fork lives on Map 757.** The 7F warp pad (Map 665 E4) sends the player to Map 757 whenever switch 825 is ON, and the new-game intro always sets 825. Map 807 is reached only by the elevator and the 10F stairs, which land in a region sealed off from its E4/E8/E10, and 807 lacks the Blue events 21 and 29 that the fork scripts address. Map 807 is left vanilla.
 
 ## Appendix B: Cross-References
 

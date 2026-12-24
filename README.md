@@ -48,7 +48,7 @@ This creates `PokemonSynthesis_Mobile.zip` — transfer it to your phone and ope
 ### Other Options
 
 ```bash
-# Re-inject dialogue only (after editing dialogue files)
+# Re-inject dialogue only (after editing dialogue files; clones the pinned game first if needed)
 ./build_and_launch.sh --inject
 
 # Launch without rebuilding or re-injecting
